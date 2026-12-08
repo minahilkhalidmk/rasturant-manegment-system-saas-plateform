@@ -1,0 +1,70 @@
+<section class="hero" (mouseenter)="stopAutoSlide()" (mouseleave)="startAutoSlide()">
+  <!-- Sliding Background Images in Motion (Crossfade & Ken Burns Zoom) -->
+  <div class="slides-wrapper">
+    @for (slide of slides; track slide.image; let idx = $index) {
+      <div
+        class="slide-item"
+        [class.active]="idx === currentSlideIndex()"
+      >
+        <img
+          class="bg-img"
+          [src]="slide.image"
+          alt="Mouth-Watering Asian Culinary Experience"
+        />
+      </div>
+    }
+  </div>
+
+  <!-- Crystal-Clear Subtle Ambient Gradient Overlay (No heavy blur over photos) -->
+  <div class="veil"></div>
+
+  <!-- Ambient Decorative Steam & Ring Overlay -->
+  <div class="deco" aria-hidden="true">
+    <span class="ring r1"></span>
+    <span class="ring r2"></span>
+    <span class="steam s1"></span>
+    <span class="steam s2"></span>
+    <span class="stick"></span>
+  </div>
+
+  <!-- Glassmorphic Card Container with Warm Neon Aura Glow -->
+  <div class="glass-card">
+    <img class="logo" src="images/top-wok-logo.png" alt="Top Wok" width="84" height="84" />
+    <p class="eyebrow">Deepcut  ·  Farnborough  ·  Surrey</p>
+    <h1 class="neon-title">Top Wok</h1>
+    <p class="tag">Authentic Asian Flavors, Crafted With Passion</p>
+    <div class="gold-rule center"></div>
+    <p class="lede">
+      Discover authentic handcrafted Asian delicacies — prepared fresh with premium ingredients and delivered to your door.
+    </p>
+
+    <div class="ctas">
+      <a routerLink="/menu" class="btn btn-gold neon-btn">Explore Menu</a>
+      <a routerLink="/menu" class="btn btn-ghost">Order Now</a>
+    </div>
+
+    <p class="meta">67 Deepcut Bridge Road  ·  Open 4:00 PM – 10:00 PM</p>
+  </div>
+
+  <!-- Slide Navigation Controls & Dynamic Dot Indicators with Neon Glow -->
+  <div class="slider-controls">
+    <button class="arrow-btn prev-btn" (click)="prevSlide()" aria-label="Previous Slide">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+
+    <div class="dots-row">
+      @for (slide of slides; track slide.image; let idx = $index) {
+        <button
+          class="dot-pill"
+          [class.active]="idx === currentSlideIndex()"
+          (click)="goToSlide(idx)"
+          [attr.aria-label]="'Go to slide ' + (idx + 1)"
+        ></button>
+      }
+    </div>
+
+    <button class="arrow-btn next-btn" (click)="nextSlide()" aria-label="Next Slide">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+</section>

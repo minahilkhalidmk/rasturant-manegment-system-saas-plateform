@@ -1,0 +1,181 @@
+<section class="section page-enter account-page">
+  <div class="container">
+    <p class="eyebrow">Your account</p>
+    <h1 class="section-title">Hello{{ user()?.name ? ', ' + user()!.name.split(' ')[0] : '' }}</h1>
+    <div class="gold-rule"></div>
+
+    <div class="account-grid">
+      <aside class="profile-card glass-card">
+        <h2>Personal details</h2>
+        <label class="field">
+          <span>Name</span>
+          <input [(ngModel)]="name" autocomplete="name" />
+        </label>
+        <label class="field">
+          <span>Email</span>
+          <input [value]="user()?.email || ''" disabled />
+        </label>
+        <label class="field">
+          <span>Phone</span>
+          <div class="phone-input-wrap">
+            <span class="phone-prefix-tag">+44</span>
+            <input [(ngModel)]="phone" autocomplete="tel" placeholder="7123 456789" />
+          </div>
+        </label>
+        <button type="button" class="btn btn-gold" [disabled]="saving()" (click)="saveDetails()">
+          {{ saving() ? 'Saving…' : 'Save details' }}
+        </button>
+        <a routerLink="/menu" class="btn btn-ghost">Order now</a>
+        <button type="button" class="btn btn-ghost" (click)="promptLogout()">Sign out</button>
+      </aside>
+
+      <div class="profile-card glass-card">
+        <h2>Saved addresses</h2>
+        @if (!addresses().length) {
+          <p class="muted">No saved addresses yet.</p>
+        } @else {
+          <ul class="saved-list">
+            @for (address of addresses(); track address.id) {
+              <li>
+                <div>
+                  <strong>{{ address.label }}</strong>
+                  <span>{{ address.address }}{{ address.apartment ? ', ' + address.apartment : '' }}</span>
+                  <span>{{ formatCityLine(address) }}</span>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" (click)="removeAddress(address.id)">Remove</button>
+              </li>
+            }
+          </ul>
+        }
+        <div class="mini-form">
+          <input [(ngModel)]="addressLabel" placeholder="Label (Home, Work)" />
+          <input [(ngModel)]="addressLine" placeholder="Street address" />
+          <input [(ngModel)]="addressApartment" placeholder="Apartment / house" />
+          <input [(ngModel)]="addressArea" placeholder="Area" />
+          <input [(ngModel)]="addressCity" placeholder="City" />
+          <input [(ngModel)]="addressPostal" placeholder="Postal code" />
+          <button type="button" class="btn btn-gold" (click)="addAddress()">Save address</button>
+        </div>
+      </div>
+
+      <div class="profile-card glass-card">
+        <h2>Card details</h2>
+        <p class="muted">Payments still use Revolut checkout. Save a card nickname and last 4 digits for your own reference — full card numbers are never stored here.</p>
+        @if (!cards().length) {
+          <p class="muted">No saved card references yet.</p>
+        } @else {
+          <ul class="saved-list">
+            @for (card of cards(); track card.id) {
+              <li>
+                <div>
+                  <strong>{{ card.brand }} •••• {{ card.last4 }}</strong>
+                  <span>{{ card.holderName }}</span>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" (click)="removeCard(card.id)">Remove</button>
+              </li>
+            }
+          </ul>
+        }
+        <div class="mini-form">
+          <input [(ngModel)]="cardBrand" placeholder="Visa, Mastercard..." />
+          <input [(ngModel)]="cardHolder" placeholder="Name on card" />
+          <input [(ngModel)]="cardLast4" maxlength="4" placeholder="Last 4 digits" />
+          <button type="button" class="btn btn-gold" (click)="addCard()">Save card reference</button>
+        </div>
+      </div>
+
+      <!-- MY FAVORITE DISHES -->
+      <div class="favorites-panel">
+        <div class="favorites-header">
+          <div>
+            <h2>My Favorite Dishes</h2>
+            <p class="muted">Your saved dishes from Top Wok. Easily re-order or customize your favorites.</p>
+          </div>
+          @if (favoriteItems().length) {
+            <span class="fav-badge">
+              <app-icon name="heart-fill" [size]="14" />
+              {{ favoriteItems().length }} {{ favoriteItems().length === 1 ? 'Dish' : 'Dishes' }}
+            </span>
+          }
+        </div>
+
+        @if (!favoriteItems().length) {
+          <div class="empty-favorites glass-card">
+            <div class="empty-fav-icon">
+              <app-icon name="heart" [size]="32" />
+            </div>
+            <h3>No favorites saved yet</h3>
+            <p class="muted">Tap the heart button on any dish in the menu to save it here for quick re-ordering.</p>
+            <a routerLink="/menu" class="btn btn-gold">Explore Menu</a>
+          </div>
+        } @else {
+          <div class="favorites-grid">
+            @for (dish of favoriteItems(); track dish.id) {
+              <app-food-card [item]="dish" />
+            }
+          </div>
+        }
+      </div>
+
+      <div class="orders-panel">
+        <h2>Order history</h2>
+        @if (loading()) {
+          <p class="muted">Loading your orders…</p>
+        } @else if (!orders().length) {
+          <div class="empty-account glass-card">
+            <p>You have not placed an order yet.</p>
+            <a routerLink="/menu" class="btn btn-gold">Explore the menu</a>
+          </div>
+        } @else {
+          <ul class="order-list">
+            @for (order of orders(); track order.id) {
+              <li class="order-row glass-card">
+                <div>
+                  <strong>{{ order.orderNumber }}</strong>
+                  <span>{{ order.createdAt | date: 'medium' }}</span>
+                </div>
+                <div class="order-meta">
+                  <span>{{ order.status | orderStatusLabel }}</span>
+                  <span>{{ order.totalAmount | pkr }}</span>
+                </div>
+                <a [routerLink]="['/track', order.orderNumber]" class="btn btn-ghost btn-sm">Track</a>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    </div>
+  </div>
+
+  @if (showLogoutModal()) {
+    <div class="modal-backdrop" (click)="cancelLogout()">
+      <div class="modal-card logout-modal-card glass-card" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <div class="modal-title-row">
+            <div class="logout-icon-badge">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                <polyline points="16 17 21 12 16 7"/>
+                <line x1="21" y1="12" x2="9" y2="12"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Sign Out</h3>
+              <p class="modal-sub">Confirm you want to leave your session</p>
+            </div>
+          </div>
+          <button class="btn-close" (click)="cancelLogout()" aria-label="Close modal">×</button>
+        </div>
+
+        <div class="modal-body">
+          <p class="confirm-text">Are you sure you want to sign out of your TopWok account?</p>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" (click)="cancelLogout()">Cancel</button>
+          <button type="button" class="btn btn-gold" (click)="confirmLogout()">Yes, Sign Out</button>
+        </div>
+      </div>
+    </div>
+  }
+</section>

@@ -1,0 +1,112 @@
+.foot {
+  margin-top: 40px;
+  padding: 72px 0 0;
+  background:
+    radial-gradient(600px 200px at 50% 0%, rgba(181, 18, 27, 0.18), transparent 70%),
+    #0a0909;
+  border-top: 1px solid rgba(212, 175, 55, 0.14);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1.3fr 1fr;
+  gap: 36px;
+  padding-bottom: 48px;
+}
+
+.brand-col img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  border: none;
+  background: transparent;
+  filter: drop-shadow(0 6px 18px rgba(209, 18, 29, 0.45));
+  margin-bottom: 14px;
+}
+
+.brand-col h3 {
+  font-size: 1.8rem;
+}
+
+h4 {
+  font-family: var(--tw-serif);
+  font-size: 1.2rem;
+  margin-bottom: 14px;
+}
+
+.grid a,
+.grid p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 248, 238, 0.7);
+  margin-bottom: 8px;
+}
+
+.social {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.social a {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  color: rgba(255, 248, 238, 0.78);
+  background: rgba(255, 255, 255, 0.04);
+  transition: all 0.28s ease;
+}
+
+.social a:hover {
+  border-color: var(--tw-gold);
+  color: var(--tw-gold);
+  background: rgba(212, 175, 55, 0.14);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(212, 175, 55, 0.25);
+}
+
+.social a.facebook-link,
+.social a[aria-label="Facebook"] {
+  color: #1877f2;
+  border-color: rgba(24, 119, 242, 0.38);
+  background: rgba(24, 119, 242, 0.1);
+}
+
+.social a.facebook-link:hover,
+.social a[aria-label="Facebook"]:hover {
+  color: #ffffff;
+  border-color: #1877f2;
+  background: #1877f2;
+  box-shadow: 0 6px 20px rgba(24, 119, 242, 0.5);
+}
+
+.copy {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 18px 0;
+  text-align: center;
+  color: rgba(255, 248, 238, 0.45);
+  font-size: 0.86rem;
+}
+
+.copy a {
+  color: var(--tw-gold);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

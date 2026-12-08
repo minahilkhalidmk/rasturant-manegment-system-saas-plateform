@@ -1,0 +1,86 @@
+<form class="form" [formGroup]="form" novalidate>
+  @if (submitted() && form.invalid) {
+    <div class="form-error-banner" role="alert">
+      <span>Please complete the required fields below.</span>
+    </div>
+  }
+
+  <h3>Customer information</h3>
+  @if (!auth.isLoggedIn()) {
+    <p class="auth-hint">
+      Have an account? <a routerLink="/login">Sign in</a> to save your details —
+      or <a routerLink="/signup">create one</a>. Guest checkout is also available.
+    </p>
+  }
+  <div class="types">
+    <button type="button" [class.on]="cart.orderType() === 'delivery'" (click)="setType('delivery')">
+      <app-icon name="truck" /> Delivery
+    </button>
+    <button type="button" [class.on]="cart.orderType() === 'pickup'" (click)="setType('pickup')">
+      <app-icon name="store" /> Pickup
+    </button>
+  </div>
+
+  <div class="grid">
+    <label class="field">
+      <span>Full Name</span>
+      <input formControlName="fullName" autocomplete="name" />
+      @if (invalid('fullName')) { <span class="error">Please enter your full name.</span> }
+    </label>
+    <label class="field">
+      <span>Phone Number</span>
+      <div class="phone-input-wrap">
+        <span class="phone-prefix-tag">+44</span>
+        <input formControlName="phone" autocomplete="tel" placeholder="7123 456789" />
+      </div>
+      @if (invalid('phone')) { <span class="error">Enter a valid phone number.</span> }
+    </label>
+    <label class="field span">
+      <span>Email</span>
+      <input formControlName="email" type="email" autocomplete="email" />
+      @if (invalid('email')) { <span class="error">Enter a valid email address.</span> }
+    </label>
+  </div>
+
+  @if (cart.orderType() === 'delivery') {
+    <div class="grid">
+      <label class="field span">
+        <span>Delivery Address</span>
+        <input formControlName="address" autocomplete="street-address" />
+        @if (invalid('address')) { <span class="error">Address is required for delivery.</span> }
+      </label>
+      <label class="field">
+        <span>Apartment / House</span>
+        <input formControlName="apartment" />
+      </label>
+      <label class="field">
+        <span>Area</span>
+        <input formControlName="area" />
+        @if (invalid('area')) { <span class="error">Area is required.</span> }
+      </label>
+      <label class="field">
+        <span>City</span>
+        <input formControlName="city" />
+        @if (invalid('city')) { <span class="error">City is required.</span> }
+      </label>
+      <label class="field">
+        <span>Postal Code</span>
+        <input formControlName="postalCode" />
+      </label>
+      <label class="field span">
+        <span>Delivery Instructions</span>
+        <textarea formControlName="instructions" rows="3"></textarea>
+      </label>
+    </div>
+  } @else {
+    <div class="pickup glass-card">
+      <p><strong>Pickup</strong></p>
+      <p>Our team will confirm which branch will prepare your order after it is received.</p>
+      @for (branch of branches(); track branch.id) {
+        <p>{{ branch.name }} · {{ branch.address }}</p>
+      }
+      <p>Hours: {{ restaurant.hours }}</p>
+      <p>Estimated pickup time: {{ restaurant.pickupTime }}</p>
+    </div>
+  }
+</form>

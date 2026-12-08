@@ -1,0 +1,51 @@
+<footer class="foot">
+  <div class="container grid">
+    <div class="brand-col">
+      <img src="images/top-wok-logo.png" alt="Top Wok" width="72" height="72" />
+      <h3>Top Wok</h3>
+      <p class="eyebrow">Authentic Asian Cuisine</p>
+      <p class="muted">Freshly prepared Chinese, Korean and Japanese dishes, delivered across Deepcut and Farnborough.</p>
+    </div>
+
+    <div>
+      <h4>Quick Links</h4>
+      <a routerLink="/home">Home</a>
+      <a routerLink="/menu">Menu</a>
+      @for (c of cuisines(); track c.id) {
+        <a [routerLink]="['/menu', c.id]">{{ c.name.replace(' Kitchen', '') }}</a>
+      }
+      <a routerLink="/privacy">Privacy Policy</a>
+      <a routerLink="/terms">Terms of Service</a>
+      <a routerLink="/login">Sign in</a>
+      <a routerLink="/signup">Create account</a>
+    </div>
+
+    <div>
+      <h4>Contact</h4>
+      <p><app-icon name="phone" [size]="16" /> <a [href]="telLink">{{ info.phone }}</a></p>
+      <p><app-icon name="mail" [size]="16" /> <a href="mailto:{{ info.email }}">{{ info.email }}</a></p>
+      <p><app-icon name="map" [size]="16" /> {{ info.venue }}</p>
+      <p>{{ info.address }}</p>
+    </div>
+
+    <div>
+      <h4>Opening Hours</h4>
+      <p>Open daily</p>
+      <p>4:00 PM – 10:00 PM</p>
+      @if (hasSocial()) {
+        <div class="social">
+          @if (info.social.instagram) {
+            <a [href]="info.social.instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><app-icon name="instagram" /></a>
+          }
+          @if (info.social.facebook) {
+            <a [href]="info.social.facebook" class="facebook-link" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><app-icon name="facebook" /></a>
+          }
+          @if (info.social.tiktok) {
+            <a [href]="info.social.tiktok" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><app-icon name="tiktok" /></a>
+          }
+        </div>
+      }
+    </div>
+  </div>
+  <div class="copy">© {{ year }} Top Wok, Farnborough. All rights reserved. Website by <a href="https://codrax.org" target="_blank" rel="noopener noreferrer">codrax.org</a></div>
+</footer>

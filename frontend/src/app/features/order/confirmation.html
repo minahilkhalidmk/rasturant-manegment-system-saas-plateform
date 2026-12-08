@@ -1,0 +1,99 @@
+<section class="section page-enter">
+  <div class="container narrow">
+    @if (loading() || verifying()) {
+      <div class="glass-card verifying-card">
+        <div class="spinner-gold" aria-hidden="true"></div>
+        <h2>{{ verifying() ? 'Confirming your payment' : 'Loading your order' }}</h2>
+        <p class="muted">Please wait a moment while we securely confirm your order.</p>
+      </div>
+    } @else if (verificationResult() === 'FAILED') {
+      <div class="apology-card glass-card">
+        <div class="apology-header">
+          <div class="apology-icon" aria-hidden="true">⚠️</div>
+          <p class="eyebrow-danger">Payment Not Completed</p>
+          <h1>Payment Could Not Be Confirmed</h1>
+        </div>
+        <p class="apology-message">
+          We could not confirm this card payment on our side yet. If your bank or Revolut already charged you, do not pay again. Call Top Wok on +44 1235 611707 and we will match the payment to your order.
+        </p>
+        <div class="ctas mt-4">
+          <a href="tel:+441235611707" class="btn btn-gold">Call Top Wok</a>
+          <a routerLink="/home" class="btn btn-ghost">Return to Home</a>
+        </div>
+      </div>
+    } @else if (order(); as o) {
+      @if (o.status === 'CANCELLED') {
+        <div class="apology-card glass-card">
+          <div class="apology-header">
+            <div class="apology-icon" aria-hidden="true">!</div>
+            <p class="eyebrow-danger">Notice from Top Wok Kitchen</p>
+            <h1>We Sincerely Apologize</h1>
+          </div>
+
+          <p class="apology-message">
+            We are deeply sorry, but your order <strong>#{{ o.orderNumber || o.id }}</strong> could not be prepared at this time and has been cancelled.
+          </p>
+
+          @if (getRejectionReason(o); as reason) {
+            <div class="reason-box">
+              <strong>Kitchen Note:</strong> {{ reason }}
+            </div>
+          }
+
+          <p class="apology-subtext">
+            If any payment was collected, a 100% full refund is being processed automatically. Our entire culinary team deeply apologizes for this inconvenience and hopes to serve you again very soon!
+          </p>
+
+          <div class="ctas mt-4">
+            <a routerLink="/menu" class="btn btn-gold">Explore Other Dishes</a>
+            <a routerLink="/home" class="btn btn-ghost">Return to Home Page</a>
+          </div>
+        </div>
+      } @else {
+        <div class="success">
+          <div class="mark" aria-hidden="true">
+            <svg viewBox="0 0 72 72">
+              <circle cx="36" cy="36" r="34" />
+              <path d="M22 37.5 32 47l20-24" />
+            </svg>
+          </div>
+          <p class="eyebrow">Top Wok</p>
+          <h1>Order Confirmed</h1>
+          <p class="muted">Thank you for ordering from Top Wok.</p>
+          <p class="oid">Order #{{ o.orderNumber || o.id }}</p>
+
+          @if (verificationResult() === 'PROCESSING' || o.paymentStatus === 'UNDER_PROCESSING' || o.paymentStatus === 'PENDING') {
+            <div class="status-notice glass-card">
+              <p>⏳ <strong>Payment Processing:</strong> Your payment is being finalized by your bank. Your order has been placed with the kitchen.</p>
+            </div>
+          }
+
+          <div class="facts">
+            <div><span>Order Type</span><strong>{{ o.orderType === 'pickup' || o.orderType === 'PICKUP' ? 'Pickup' : 'Delivery' }}</strong></div>
+            <div>
+              <span>Payment</span>
+              <strong>{{ paymentLabel(o.paymentMethod) }}</strong>
+              <small class="pay-status" [class.paid]="o.paymentStatus === 'PAID'">
+                {{ o.paymentStatus === 'PAID' ? '✓ Paid' : (o.paymentStatus || 'Pending') }}
+              </small>
+            </div>
+            <div><span>Estimated arrival</span><strong>{{ o.estimatedDeliveryTime || o.estimatedTime || '30-45 mins' }}</strong></div>
+            <div><span>Total</span><strong>{{ (o.totalAmount || o.grandTotal) | pkr }}</strong></div>
+          </div>
+          <div class="progress glass-card">
+            <h3>Kitchen progress</h3>
+            <app-order-tracking [stage]="orderStage()" [pickup]="o.orderType === 'pickup' || o.orderType === 'PICKUP'" />
+          </div>
+          <app-order-summary [order]="o" />
+          <div class="ctas">
+            <a class="btn btn-gold" [routerLink]="['/track', o.orderNumber || o.id]">Track Order</a>
+            <a class="btn btn-ghost" routerLink="/menu">Continue Shopping</a>
+          </div>
+        </div>
+      }
+    } @else {
+      <h1>No order found</h1>
+      <a routerLink="/menu" class="btn btn-gold">Explore Menu</a>
+    }
+  </div>
+</section>

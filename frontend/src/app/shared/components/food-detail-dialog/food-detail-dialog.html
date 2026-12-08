@@ -1,0 +1,158 @@
+@if (food(); as item) {
+  <div class="overlay-scrim dialog-scrim" (click)="close()"></div>
+  <div class="dialog" role="dialog" aria-modal="true" [attr.aria-labelledby]="'dish-' + item.id">
+    <div class="grabber" aria-hidden="true"></div>
+    <button
+      class="fav-dialog-btn"
+      type="button"
+      [class.on]="isFav()"
+      (click)="toggleFav($event)"
+      [attr.aria-label]="isFav() ? 'Remove from favorites' : 'Save to favorites'"
+    >
+      <app-icon [name]="isFav() ? 'heart-fill' : 'heart'" [size]="18" />
+    </button>
+    <button class="x btn-icon-close" type="button" aria-label="Close dish details" (click)="close()">
+      <app-icon name="close" [size]="16" />
+    </button>
+    <div class="dialog-body">
+    <div class="media">
+      <img #heroImg [src]="item.gallery[galleryIndex()] || item.image" [alt]="item.name" />
+      <div class="media-veil"></div>
+      <div class="media-copy">
+        <p class="eyebrow">{{ cuisineLabel() }}</p>
+        <h2 [id]="'dish-' + item.id">{{ item.name }}</h2>
+      </div>
+      @if (item.gallery.length > 1) {
+        <div class="thumbs">
+          @for (img of item.gallery; track img; let i = $index) {
+            <button type="button" [class.on]="galleryIndex() === i" (click)="galleryIndex.set(i)">
+              <img [src]="img" [alt]="item.name + ' photo ' + (i + 1)" />
+            </button>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="panel">
+      <div class="info">
+        <div class="stats">
+          <span><app-icon name="star" [size]="15" /> {{ item.rating.toFixed(1) }}</span>
+          <span><app-icon name="clock" [size]="15" /> {{ item.preparationTime }} min</span>
+          <span class="spice-meter" [attr.aria-label]="'Spice level ' + spiceLabel(item.spiceLevel)">
+            @for (dot of spiceDots(); track dot) {
+              <i [class.on]="dot <= item.spiceLevel"></i>
+            }
+            {{ spiceLabel(item.spiceLevel) }}
+          </span>
+        </div>
+
+        <p class="price">{{ basePrice() | pkr }}</p>
+        <p class="desc">{{ item.longDescription }}</p>
+
+        @if (!item.availability) {
+          <p class="warn"><app-icon name="alert" [size]="16" /> Sorry, this dish is currently unavailable.</p>
+        }
+
+        <div class="allergens">
+          <h4><app-icon name="alert" [size]="16" /> Allergens</h4>
+          @if (item.allergens.length) {
+            <p>Contains</p>
+            <div class="chips">
+              @for (a of item.allergens; track a) {
+                <span class="chip warn-chip">{{ a }}</span>
+              }
+            </div>
+          } @else {
+            <p class="muted">No listed allergens.</p>
+          }
+        </div>
+
+        @if (ingredientChoices().length) {
+          <h4>Ingredients</h4>
+          <p class="hint">Tap to keep the default mix or remove anything you do not want.</p>
+          <div class="chips">
+            @for (ing of ingredientChoices(); track ing.name) {
+              <button
+                type="button"
+                class="chip toggle-chip"
+                [class.on]="isIngredientOn(ing.name)"
+                [class.locked]="ing.removable === false"
+                [disabled]="ing.removable === false"
+                (click)="toggleIngredient(ing)"
+              >
+                <strong>{{ ing.name }}</strong>
+                <small>
+                  @if (ing.removable === false) {
+                    Included
+                  } @else if (isIngredientOn(ing.name)) {
+                    Default
+                  } @else {
+                    Removed
+                  }
+                </small>
+              </button>
+            }
+          </div>
+        }
+
+        @if (item.variants.length) {
+          <h4>Variant *</h4>
+          <p class="hint">Choose one option for this dish.</p>
+          <div class="pills">
+            @for (v of item.variants; track v.id) {
+              <button type="button" [class.on]="variant()?.id === v.id" (click)="selectVariant(v.id)">
+                <strong>{{ v.name }}</strong>
+                @if (v.priceDelta > 0) {
+                  <small>+ {{ v.priceDelta | pkr }}</small>
+                } @else {
+                  <small>Included</small>
+                }
+              </button>
+            }
+          </div>
+        }
+
+        @if (item.addOns.length) {
+          <h4>Add-ons</h4>
+          <div class="addons">
+            @for (a of item.addOns; track a.id) {
+              <button
+                type="button"
+                class="addon"
+                [class.on]="addOnIds().includes(a.id)"
+                (click)="toggleAddOn(a.id)"
+                [attr.aria-pressed]="addOnIds().includes(a.id)"
+              >
+                <span class="box" aria-hidden="true"><app-icon name="check" [size]="12" /></span>
+                <span>{{ a.name }}</span>
+                <em>+ {{ a.price | pkr }}</em>
+              </button>
+            }
+          </div>
+        }
+
+        <label class="note-field">
+          <h4>Additional note</h4>
+          <textarea
+            rows="3"
+            [value]="note()"
+            (input)="note.set($any($event.target).value)"
+            placeholder="Allergies, spice, extra sauce..."
+          ></textarea>
+        </label>
+      </div>
+
+      <div class="actions">
+        <div class="qty">
+          <button type="button" (click)="changeQty(-1)" aria-label="Decrease quantity"><app-icon name="minus" /></button>
+          <span>{{ qty() }}</span>
+          <button type="button" (click)="changeQty(1)" aria-label="Increase quantity"><app-icon name="plus" /></button>
+        </div>
+        <button class="btn btn-gold" type="button" [disabled]="!canAdd()" (click)="addToCart(heroImg)">
+          Add to cart · {{ liveTotal() | pkr }}
+        </button>
+      </div>
+    </div>
+    </div>
+  </div>
+}

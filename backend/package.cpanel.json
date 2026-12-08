@@ -1,0 +1,27 @@
+{
+  "name": "topwok-ordering-backend",
+  "version": "1.0.0",
+  "description": "Topwok production app for cPanel Node.js",
+  "main": "app.js",
+  "scripts": {
+    "start": "node dist/server.js",
+    "postinstall": "node -e \"try{require('child_process').execSync('npx prisma generate',{stdio:'inherit'})}catch(e){console.warn('[postinstall] prisma generate skipped:', e.message); process.exit(0)}\""
+  },
+  "prisma": {
+    "schema": "prisma/schema.prisma"
+  },
+  "dependencies": {
+    "@prisma/client": "5.22.0",
+    "cors": "2.8.5",
+    "dotenv": "16.4.7",
+    "express": "4.21.2",
+    "express-rate-limit": "8.6.2",
+    "helmet": "8.0.0",
+    "morgan": "1.10.0",
+    "mysql2": "3.24.2",
+    "prisma": "5.22.0",
+    "socket.io": "4.8.1",
+    "uuid": "11.0.5",
+    "zod": "3.24.2"
+  }
+}

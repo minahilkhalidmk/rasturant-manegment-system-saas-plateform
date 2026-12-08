@@ -1,0 +1,64 @@
+.form { display: grid; gap: 18px; }
+.auth-hint {
+  font-size: 0.9rem;
+  color: rgba(255, 248, 238, 0.62);
+  margin: -4px 0 4px;
+}
+.auth-hint a {
+  color: var(--tw-gold);
+  font-weight: 700;
+}
+.field span {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 248, 238, 0.62);
+}
+h3 { font-size: 1.8rem; }
+.types, .speeds {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.types button, .speeds button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(212,175,55,.18);
+  background: rgba(255,255,255,.03);
+  color: inherit;
+}
+.types button {
+  flex-direction: row;
+  align-items: center;
+}
+.types .on, .speeds .on {
+  border-color: var(--tw-gold);
+  box-shadow: 0 0 0 1px rgba(212,175,55,.28);
+}
+.types.branch-picks button {
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 4px;
+}
+.types.branch-picks small {
+  font-size: 0.78rem;
+  color: rgba(255, 248, 238, 0.62);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.span { grid-column: 1 / -1; }
+.pickup { padding: 16px; }
+small { color: rgba(255,248,238,.55); }
+@media (max-width: 700px) {
+  .grid, .types, .speeds { grid-template-columns: 1fr; }
+}

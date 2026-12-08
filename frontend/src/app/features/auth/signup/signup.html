@@ -1,0 +1,172 @@
+<section class="auth-page is-signup">
+  <aside class="auth-visual" aria-hidden="true">
+    <img class="visual-photo" src="images/hero-slide-1.jpg" alt="" />
+    <div class="visual-veil"></div>
+    <div class="visual-copy">
+      <div class="brand-lockup">
+        <img class="visual-logo" src="images/top-wok-logo.png" alt="" />
+        <div>
+          <p class="brand-name">Top Wok</p>
+          <p class="eyebrow">Member benefits</p>
+        </div>
+      </div>
+      <h2>Faster checkout, every time.</h2>
+      <p class="visual-lede">
+        Create an account once. Next time your name, phone and addresses are ready before you order.
+      </p>
+      <ul class="visual-points">
+        <li>Saved addresses and quicker payment at checkout</li>
+        <li>Order history you can track from the kitchen to the door</li>
+        <li>The same menu from Deepcut and Farnborough</li>
+      </ul>
+    </div>
+  </aside>
+
+  <div class="auth-panel">
+    <a routerLink="/home" class="auth-home">← Back to menu</a>
+
+    <div class="auth-body">
+      <div class="auth-copy">
+        <p class="eyebrow">Create account</p>
+        <h1>Join Top Wok</h1>
+        <p class="lede">A few details now. Quicker ordering next time, from either Surrey branch.</p>
+      </div>
+
+      <form (ngSubmit)="onSignup()" class="auth-form" novalidate>
+        @if (errorMessage()) {
+          <div class="form-error-banner" role="alert">{{ errorMessage() }}</div>
+        }
+
+        <label class="field">
+          <span>Full name</span>
+          <div class="input-wrap">
+            <app-icon name="user" [size]="16" />
+            <input
+              type="text"
+              name="name"
+              autocomplete="name"
+              placeholder="Your name"
+              [ngModel]="name()"
+              (ngModelChange)="name.set($event)"
+              required
+            />
+          </div>
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Email</span>
+            <div class="input-wrap">
+              <app-icon name="mail" [size]="16" />
+              <input
+                type="email"
+                name="email"
+                autocomplete="email"
+                placeholder="you@email.com"
+                [ngModel]="email()"
+                (ngModelChange)="email.set($event)"
+                required
+              />
+            </div>
+          </label>
+          <label class="field">
+            <span>Phone</span>
+            <div class="phone-input-wrap">
+              <span class="phone-prefix-tag">+44</span>
+              <input
+                type="tel"
+                name="phone"
+                autocomplete="tel"
+                placeholder="7123 456789"
+                [ngModel]="phoneLocal()"
+                (ngModelChange)="onPhoneChange($event)"
+                required
+              />
+            </div>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Password</span>
+          <div class="input-wrap">
+            <app-icon name="lock" [size]="16" />
+            <input
+              [type]="showPassword() ? 'text' : 'password'"
+              name="password"
+              autocomplete="new-password"
+              placeholder="At least 8 characters"
+              [ngModel]="password()"
+              (ngModelChange)="password.set($event)"
+              minlength="8"
+              required
+            />
+            <button
+              type="button"
+              class="reveal"
+              (click)="showPassword.set(!showPassword())"
+              [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+            >
+              <app-icon [name]="showPassword() ? 'eye-off' : 'eye'" [size]="16" />
+            </button>
+          </div>
+        </label>
+
+        @if (password()) {
+          <div class="password-strength" [attr.data-score]="passwordStrength().score" aria-live="polite">
+            <div class="strength-track" aria-hidden="true">
+              <span [class.filled]="passwordStrength().score >= 1"></span>
+              <span [class.filled]="passwordStrength().score >= 2"></span>
+              <span [class.filled]="passwordStrength().score >= 3"></span>
+              <span [class.filled]="passwordStrength().score >= 4"></span>
+            </div>
+            <p class="strength-meta">
+              <strong>{{ passwordStrength().label }}</strong>
+              <span>{{ passwordStrength().hint }}</span>
+            </p>
+          </div>
+        }
+
+        <label class="field">
+          <span>Confirm password</span>
+          <div
+            class="input-wrap"
+            [class.is-ok]="passwordsMatch()"
+            [class.is-bad]="confirmPassword() && !passwordsMatch()"
+          >
+            <app-icon name="lock" [size]="16" />
+            <input
+              [type]="showConfirmPassword() ? 'text' : 'password'"
+              name="confirmPassword"
+              autocomplete="new-password"
+              placeholder="Re-enter your password"
+              [ngModel]="confirmPassword()"
+              (ngModelChange)="confirmPassword.set($event)"
+              required
+            />
+            <button
+              type="button"
+              class="reveal"
+              (click)="showConfirmPassword.set(!showConfirmPassword())"
+              [attr.aria-label]="showConfirmPassword() ? 'Hide confirm password' : 'Show confirm password'"
+            >
+              <app-icon [name]="showConfirmPassword() ? 'eye-off' : 'eye'" [size]="16" />
+            </button>
+          </div>
+          @if (confirmPassword()) {
+            <p class="field-hint" [class.ok]="passwordsMatch()" [class.bad]="!passwordsMatch()">
+              {{ passwordsMatch() ? 'Passwords match' : 'Passwords do not match' }}
+            </p>
+          }
+        </label>
+
+        <button type="submit" class="btn btn-gold btn-full" [disabled]="submitting()">
+          {{ submitting() ? 'Creating account…' : 'Create account' }}
+        </button>
+      </form>
+    </div>
+
+    <p class="auth-switch">
+      Already have an account? <a routerLink="/login">Sign in</a>
+    </p>
+  </div>
+</section>

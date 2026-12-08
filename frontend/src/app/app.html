@@ -1,0 +1,21 @@
+<div class="app-shell" [class.admin-layout]="isAdminRoute()" [class.auth-layout]="isAuthRoute()">
+  <div class="grain" aria-hidden="true"></div>
+
+  @if (!isAdminRoute()) {
+    <app-header />
+  }
+
+  <main class="app-main" [class.has-cart-bar]="!isAdminRoute() && cart.itemCount() > 0" [class.admin-main]="isAdminRoute()">
+    <router-outlet />
+  </main>
+
+  @if (!isAdminRoute()) {
+    <app-footer />
+    <app-cart-drawer />
+    <app-food-detail-dialog />
+    <app-search-overlay />
+    <app-mobile-cart-bar />
+  }
+
+  <app-toast />
+</div>

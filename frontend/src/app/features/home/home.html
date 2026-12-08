@@ -1,0 +1,78 @@
+<div class="page-enter home">
+  <app-hero />
+  <app-cuisine-selector [cuisines]="cuisines()" />
+
+  <section class="section soul">
+    <div class="container">
+      <p class="eyebrow">The Top Wok standard</p>
+      <h2 class="section-title">Made Fresh. Served With Soul.</h2>
+      <div class="gold-rule"></div>
+      <div class="highlights">
+        <article>
+          <span class="num">01</span>
+          <app-icon name="leaf" [size]="26" />
+          <h3>Fresh Ingredients</h3>
+          <p>Produce, meats and seafood sourced daily for wok-fired clarity of flavor.</p>
+        </article>
+        <article>
+          <span class="num">02</span>
+          <app-icon name="bowl" [size]="26" />
+          <h3>Authentic Recipes</h3>
+          <p>Korean, Chinese and Japanese kitchens, each honoring its own tradition.</p>
+        </article>
+        <article>
+          <span class="num">03</span>
+          <app-icon name="spark" [size]="26" />
+          <h3>Chef Crafted</h3>
+          <p>Every plate finished with the discipline of a restaurant kitchen — not a dark store.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parallax Asian Culinary Showcase Banner -->
+  <section class="parallax-banner">
+    <div class="parallax-bg"></div>
+    <div class="parallax-overlay"></div>
+    <div class="container parallax-content">
+      <p class="eyebrow gold-glow">Wok Hei  ·  The Breath of the Wok</p>
+      <h2 class="parallax-headline">Mastered Over Open Flames</h2>
+      <p class="parallax-sub">
+        High-heat wok searing locks in intense aromas, smoky char, and vibrant natural flavors in every single dish.
+      </p>
+      <div class="gold-rule center"></div>
+      <a routerLink="/menu" class="btn btn-gold neon-btn">Explore Full Menu</a>
+    </div>
+  </section>
+
+  <section class="section selection">
+    <div class="container">
+      <div class="head">
+        <div>
+          <p class="eyebrow">From the pass</p>
+          <h2 class="section-title">Chef's Selection</h2>
+          <div class="gold-rule"></div>
+        </div>
+        <a routerLink="/menu" class="btn btn-ghost desktop-more">View Full Menu</a>
+      </div>
+      <app-food-grid [items]="popular()" />
+      <div class="more mobile-more">
+        <a routerLink="/menu" class="btn btn-ghost">View Full Menu</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section visit">
+    <div class="container visit-card">
+      <div>
+        <p class="eyebrow">Visit us</p>
+        <h2 class="section-title">Deepcut, Farnborough</h2>
+        <div class="gold-rule"></div>
+        <p class="addr">{{ info.venue }}</p>
+        <p class="addr">{{ info.address }}</p>
+        <p class="hours">{{ info.hours }}</p>
+      </div>
+      <a routerLink="/menu" class="btn btn-gold">Order for delivery or pickup</a>
+    </div>
+  </section>
+</div>

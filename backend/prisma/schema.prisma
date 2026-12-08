@@ -1,0 +1,271 @@
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "rhel-openssl-1.0.x", "rhel-openssl-1.1.x", "rhel-openssl-3.0.x", "debian-openssl-1.0.x", "debian-openssl-1.1.x", "debian-openssl-3.0.x"]
+}
+
+enum OrderStatus {
+  RECEIVED
+  PREPARING
+  READY
+  OUT_FOR_DELIVERY
+  COMPLETED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  PENDING
+  UNDER_PROCESSING
+  PAID
+  FAILED
+  REFUNDED
+}
+
+enum OrderType {
+  DELIVERY
+  PICKUP
+  DINE_IN
+}
+
+enum PaymentMethod {
+  STRIPE
+  CASH_ON_DELIVERY
+  CARD_ON_DELIVERY
+  REVOLUT
+}
+
+enum Role {
+  CUSTOMER
+  ADMIN
+  SUPER_ADMIN
+  BRANCH_ADMIN
+}
+
+model User {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  phone     String?
+  password  String
+  role      Role     @default(CUSTOMER)
+  branchId  String?
+  branch    Branch?  @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  savedAddresses String? @db.LongText
+  savedCards     String? @db.LongText
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Branch {
+  id        String      @id @default(uuid())
+  name      String
+  slug      String      @unique
+  address   String      @db.Text
+  phone     String
+  city      String
+  hours     String      @default("Daily 4:00 PM – 10:00 PM")
+  isActive  Boolean     @default(true)
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+  users     User[]
+  orders    Order[]
+  employees Employee[]
+  riders    Rider[]
+  ingredients Ingredient[]
+}
+
+model Rider {
+  id          String   @id @default(uuid())
+  branchId    String
+  branch      Branch   @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  fullName    String
+  phone       String
+  vehicleType String   @default("SCOOTER")
+  status      String   @default("ACTIVE")
+  notes       String?  @db.Text
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Cuisine {
+  id           String     @id @default(uuid())
+  name         String
+  slug         String     @unique
+  imageUrl     String?    @db.LongText
+  displayOrder Int        @default(0)
+  isActive     Boolean    @default(true)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  categories   Category[]
+  products     Product[]
+}
+
+model Category {
+  id           String    @id @default(uuid())
+  cuisineId    String
+  cuisine      Cuisine   @relation(fields: [cuisineId], references: [id], onDelete: Cascade)
+  name         String
+  slug         String    @unique
+  description  String?   @db.Text
+  imageUrl     String?   @db.LongText
+  displayOrder Int       @default(0)
+  isActive     Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  products     Product[]
+}
+
+model Product {
+  id                String      @id @default(uuid())
+  cuisineId         String
+  cuisineRef        Cuisine     @relation(fields: [cuisineId], references: [id], onDelete: Cascade)
+  categoryId        String
+  category          Category    @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  name              String
+  slug              String      @unique
+  description       String      @db.Text
+  price             Float
+  cuisine           String      @default("korean")
+  imageUrl          String?     @db.LongText
+  images            String?     @db.LongText
+  isPopular         Boolean     @default(false)
+  isBestSeller      Boolean     @default(false)
+  isAvailable       Boolean     @default(true)
+  stockQuantity     Int         @default(50)
+  lowStockThreshold Int         @default(10)
+  dietaryTags       String?     @db.Text
+  allergens         String?     @db.Text
+  recipeIngredients String?     @db.Text
+  optionGroups      String?     @db.Text
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+  orderItems        OrderItem[]
+}
+
+model Ingredient {
+  id                String   @id @default(uuid())
+  branchId          String?
+  branch            Branch?  @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  name              String
+  category          String   @default("General Kitchen Supplies")
+  stockQuantity     Float    @default(50)
+  unit              String   @default("kg")
+  lowStockThreshold Float    @default(10)
+  costPerUnit       Float    @default(0)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model Order {
+  id              String        @id @default(uuid())
+  orderNumber     String        @unique
+  branchId        String?
+  branch          Branch?       @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  customerId      String?
+  customerName    String
+  customerEmail   String
+  customerPhone   String
+  deliveryAddress String?       @db.Text
+  notes           String?       @db.Text
+  orderType       OrderType     @default(DELIVERY)
+  status          OrderStatus   @default(RECEIVED)
+  paymentStatus   PaymentStatus @default(UNDER_PROCESSING)
+  paymentMethod   PaymentMethod @default(CASH_ON_DELIVERY)
+  subtotal        Float
+  deliveryFee     Float         @default(0)
+  discount        Float         @default(0)
+  totalAmount     Float
+  couponCode      String?
+  revolutOrderId  String?
+  riderId         String?
+  riderName       String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  items           OrderItem[]
+}
+
+model Coupon {
+  id              String   @id @default(uuid())
+  code            String   @unique
+  discountPercent Float
+  isActive        Boolean  @default(true)
+  minOrderAmount  Float?   @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+
+model OrderItem {
+  id              String   @id @default(uuid())
+  orderId         String
+  order           Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId       String
+  product         Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  productName     String
+  quantity        Int
+  unitPrice       Float
+  itemTotal       Float
+  notes           String?  @db.Text
+  selectedOptions String?  @db.Text
+  createdAt       DateTime @default(now())
+}
+
+model StaffRole {
+  id                String     @id @default(uuid())
+  title             String     @unique
+  defaultHourlyRate Float      @default(15.0)
+  description       String?    @db.Text
+  createdAt         DateTime   @default(now())
+  updatedAt         DateTime   @updatedAt
+  employees         Employee[]
+}
+
+model Employee {
+  id                 String          @id @default(uuid())
+  branchId           String?
+  branch             Branch?         @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  roleId             String
+  role               StaffRole       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  fullName           String
+  phone              String
+  hourlyRate         Float           @default(15.0)
+  assignedShiftHours Float           @default(8.0)
+  status             String          @default("ACTIVE")
+  hireDate           DateTime        @default(now())
+  createdAt          DateTime        @default(now())
+  updatedAt          DateTime        @updatedAt
+  payrollRecords     PayrollRecord[]
+}
+
+model PayrollRecord {
+  id                    String    @id @default(uuid())
+  employeeId            String
+  employee              Employee  @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  date                  DateTime  @default(now())
+  hoursWorked           Float
+  hourlyRateApplied     Float
+  totalAmountCalculated Float
+  bonus                 Float     @default(0.0)
+  deductions            Float     @default(0.0)
+  netPayable            Float
+  isPaid                Boolean   @default(false)
+  paidAt                DateTime?
+  paidBy                String?
+  paymentMethod         String?   @default("CASH")
+  notes                 String?   @db.Text
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+}
+
+model StoreSettings {
+  id                    String   @id @default("default-settings")
+  deliveryFee           Float    @default(2.50)
+  freeDeliveryThreshold Float    @default(25.00)
+  currency              String   @default("GBP")
+  updatedAt             DateTime @updatedAt
+}
+

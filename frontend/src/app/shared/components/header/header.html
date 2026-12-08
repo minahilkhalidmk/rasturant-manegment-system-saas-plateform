@@ -1,0 +1,77 @@
+<header class="nav" [class.scrolled]="scrolled()" [class.glassy]="scrolled() || innerPage() || ui.mobileNavOpen()">
+  <div class="nav-inner">
+    <a routerLink="/home" class="brand" aria-label="Top Wok home">
+      <img src="images/top-wok-logo.png" alt="Top Wok" width="54" height="54" />
+      <span class="brand-text">
+        <strong>Top Wok</strong>
+        <small>Authentic Asian Cuisine</small>
+      </span>
+    </a>
+
+    <nav class="links" aria-label="Primary">
+      <a routerLink="/home" routerLinkActive="active">Home</a>
+      <a routerLink="/menu" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Menu</a>
+      @for (c of cuisines(); track c.id) {
+        <a [routerLink]="['/menu', c.id]" routerLinkActive="active">{{ c.name.replace(' Kitchen', '') }}</a>
+      }
+    </nav>
+
+    <div class="actions">
+      <button class="icon-btn" type="button" aria-label="Search dishes" (click)="ui.toggleSearch(true)">
+        <app-icon name="search" />
+      </button>
+      <button
+        id="nav-cart-icon"
+        class="icon-btn cart-btn"
+        type="button"
+        aria-label="Open cart"
+        [class.pulse]="ui.cartPulse()"
+        (click)="ui.toggleCart(true)"
+      >
+        <app-icon name="cart" />
+        @if (cart.itemCount() > 0) {
+          <span class="count">{{ cart.itemCount() }}</span>
+        }
+      </button>
+
+      @if (auth.isLoggedIn()) {
+        <a
+          [routerLink]="profileHref()"
+          class="profile-chip"
+          [attr.aria-label]="'Open profile, ' + (auth.currentUser()?.name || 'account')"
+          [title]="auth.currentUser()?.name || 'Account'"
+        >
+          <span class="profile-avatar" aria-hidden="true">
+            <app-icon name="user" [size]="18" />
+          </span>
+        </a>
+      } @else {
+        <div class="session-cluster">
+          <a routerLink="/login" class="session-link">Sign in</a>
+          <a routerLink="/signup" class="session-join">Join</a>
+        </div>
+      }
+
+      <button class="icon-btn burger" type="button" aria-label="Open menu" (click)="ui.toggleNav()">
+        <app-icon [name]="ui.mobileNavOpen() ? 'close' : 'menu'" />
+      </button>
+    </div>
+  </div>
+
+  @if (ui.mobileNavOpen()) {
+    <div class="mobile-panel" role="dialog" aria-label="Mobile navigation">
+      <a routerLink="/home" (click)="ui.toggleNav(false)">Home</a>
+      <a routerLink="/menu" (click)="ui.toggleNav(false)">Menu</a>
+      @for (c of cuisines(); track c.id) {
+        <a [routerLink]="['/menu', c.id]" (click)="ui.toggleNav(false)">{{ c.name.replace(' Kitchen', '') }}</a>
+      }
+      <a routerLink="/cart" (click)="ui.toggleNav(false)">Cart</a>
+      @if (auth.isLoggedIn()) {
+        <a [routerLink]="profileHref()" (click)="ui.toggleNav(false)">My profile</a>
+      } @else {
+        <a routerLink="/login" (click)="ui.toggleNav(false)">Sign in</a>
+        <a routerLink="/signup" class="btn btn-gold" (click)="ui.toggleNav(false)">Create account</a>
+      }
+    </div>
+  }
+</header>

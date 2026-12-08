@@ -1,0 +1,32 @@
+:host {
+  display: block;
+}
+
+.admin-layout {
+  background: #0c0909;
+}
+
+.admin-main {
+  padding-top: 0 !important;
+  min-height: 100vh;
+}
+
+.auth-layout {
+  height: 100dvh;
+  min-height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+}
+
+.auth-layout .app-main {
+  padding-top: 0 !important;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.auth-layout app-login,
+.auth-layout app-signup {
+  display: block;
+  height: 100%;
+}

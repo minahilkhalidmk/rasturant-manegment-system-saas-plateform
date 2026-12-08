@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Dish image unavailable">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a0c0d"/>
+      <stop offset="1" stop-color="#720D12"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#g)"/>
+  <ellipse cx="400" cy="340" rx="170" ry="70" fill="none" stroke="#D4AF37" stroke-width="6"/>
+  <path d="M250 330c20-80 80-130 150-130s130 50 150 130" fill="none" stroke="#FFF8EE" stroke-width="5"/>
+  <path d="M430 210l90-80M470 230l80-40" stroke="#FFF8EE" stroke-width="5" stroke-linecap="round"/>
+</svg>

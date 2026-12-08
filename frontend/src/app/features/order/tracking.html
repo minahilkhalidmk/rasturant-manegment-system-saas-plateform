@@ -1,0 +1,55 @@
+<section class="section page-enter">
+  <div class="container narrow">
+    @if (loading() && !order()) {
+      <div class="glass-card pad text-center">
+        <p class="muted">Loading your order…</p>
+      </div>
+    } @else if (order(); as o) {
+      @if (o.status === 'CANCELLED') {
+        <div class="apology-card glass-card text-center pad">
+          <div class="apology-icon" aria-hidden="true">!</div>
+          <p class="eyebrow-danger">Notice from Top Wok Kitchen</p>
+          <h2>We Sincerely Apologize</h2>
+          <p class="muted">Order #{{ o.orderNumber || o.id }}</p>
+          
+          <p class="apology-message mt-3">
+            We are deeply sorry, but your order could not be prepared at this time and has been cancelled.
+          </p>
+
+          @if (getRejectionReason(o); as reason) {
+            <div class="reason-box">
+              <strong>Kitchen Note:</strong> {{ reason }}
+            </div>
+          }
+
+          <p class="apology-subtext">
+            If any payment was collected, a 100% full refund is being processed automatically. Our entire team sincerely apologizes for this inconvenience.
+          </p>
+
+          <a routerLink="/menu" class="btn btn-gold mt-3">Explore Menu</a>
+        </div>
+      } @else {
+        <p class="eyebrow">Live status</p>
+        <h1 class="section-title">Track Order</h1>
+        <p class="muted">Order #{{ o.orderNumber || o.id }}</p>
+        <div class="gold-rule"></div>
+        <div class="glass-card pad">
+          <app-order-tracking [stage]="stage()" [pickup]="o.orderType === 'pickup' || o.orderType === 'PICKUP'" />
+        </div>
+        <p class="eta">Estimated: {{ o.estimatedDeliveryTime || o.estimatedTime || '30-45 mins' }}</p>
+        <a routerLink="/menu" class="btn btn-ghost">Continue Shopping</a>
+      }
+    } @else {
+      <div class="apology-card glass-card text-center pad">
+        <div class="apology-icon" aria-hidden="true">?</div>
+        <p class="eyebrow-danger">Order Search Notice</p>
+        <h2>No Active Order Found</h2>
+        <p class="muted">We couldn't find an active order matching your request.</p>
+        <p class="apology-subtext mt-2">
+          Please check your order confirmation link or place a fresh order from our authentic Asian menu.
+        </p>
+        <a routerLink="/menu" class="btn btn-gold mt-3">Explore Menu</a>
+      </div>
+    }
+  </div>
+</section>

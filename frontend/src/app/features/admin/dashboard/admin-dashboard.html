@@ -1,0 +1,3523 @@
+<div class="admin-shell" [class.sidebar-collapsed]="sidebarCollapsed()">
+  <!-- Mobile Backdrop Overlay -->
+  @if (mobileSidebarOpen()) {
+    <div class="mobile-overlay" (click)="toggleMobileSidebar()"></div>
+  }
+
+  <!-- Left Vertical Sidebar (Navigation Drawer) -->
+  <aside class="admin-sidebar" [class.mobile-open]="mobileSidebarOpen()">
+    <!-- Sidebar Header & Brand -->
+    <div class="sidebar-header">
+      <div class="brand-box" (click)="toggleSidebar()" [title]="sidebarCollapsed() ? 'Click to expand sidebar' : 'Top Wok Control Center'" style="cursor: pointer;">
+        <img src="images/top-wok-logo.png" alt="Top Wok" class="brand-logo" />
+        @if (!sidebarCollapsed()) {
+          <div class="brand-title">
+            <span class="brand-name">Top Wok</span>
+            <span class="brand-sub">{{ isSuperAdmin() ? 'Super Admin' : currentBranchName() }}</span>
+          </div>
+        }
+      </div>
+      @if (!sidebarCollapsed()) {
+        <button class="btn-collapse-toggle" (click)="toggleSidebar()" title="Collapse Sidebar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+      }
+    </div>
+
+    <!-- Navigation Menu Items -->
+    <nav class="sidebar-nav">
+      <!-- Section 1: Overview -->
+      <div class="nav-group">
+        @if (!sidebarCollapsed()) {
+          <span class="group-label">Overview</span>
+        }
+        <button [class.active]="activeTab() === 'overview'" (click)="selectTab('overview')" title="Dashboard Overview">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          @if (!sidebarCollapsed()) { <span class="nav-text">Dashboard Overview</span> }
+        </button>
+      </div>
+
+      <!-- Section 2: Dynamic Menu Management (super admin) -->
+      @if (isSuperAdmin()) {
+      <div class="nav-group">
+        @if (!sidebarCollapsed()) {
+          <span class="group-label">Menu Management</span>
+        }
+        <button [class.active]="activeTab() === 'cuisines'" (click)="selectTab('cuisines')" title="Cuisines">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/></svg>
+          @if (!sidebarCollapsed()) {
+            <span class="nav-text">Cuisines</span>
+            <span class="badge-count">{{ cuisines().length }}</span>
+          }
+        </button>
+
+        <button [class.active]="activeTab() === 'categories'" (click)="selectTab('categories')" title="Categories">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          @if (!sidebarCollapsed()) {
+            <span class="nav-text">Categories</span>
+            <span class="badge-count">{{ categories().length }}</span>
+          }
+        </button>
+
+        <button [class.active]="activeTab() === 'products'" (click)="selectTab('products')" title="Menu Items">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          @if (!sidebarCollapsed()) {
+            <span class="nav-text">Menu Items</span>
+            <span class="badge-count">{{ products().length }}</span>
+          }
+        </button>
+
+        <button [class.active]="activeTab() === 'tree'" (click)="selectTab('tree')" title="Full Menu Tree View">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+          @if (!sidebarCollapsed()) { <span class="nav-text">Full Menu Tree View</span> }
+        </button>
+      </div>
+      }
+
+      <!-- Section 3: Operations, Staff & Inventory -->
+      <div class="nav-group">
+        @if (!sidebarCollapsed()) {
+          <span class="group-label">Operations & Staff</span>
+        }
+        <button [class.active]="activeTab() === 'orders'" (click)="selectTab('orders')" title="Live Orders Stream">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+          @if (!sidebarCollapsed()) {
+            <span class="nav-text">Live Orders</span>
+            @if (stats()?.pendingOrdersCount) {
+              <span class="badge-alert">{{ stats()?.pendingOrdersCount }}</span>
+            }
+          }
+        </button>
+
+        <button [class.active]="activeTab() === 'inventory'" (click)="selectTab('inventory')" title="Quick Availability & Stock">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          @if (!sidebarCollapsed()) {
+            <span class="nav-text">Stock Alerts</span>
+            @if (stats()?.lowStockAlerts?.length) {
+              <span class="badge-warn">{{ stats()?.lowStockAlerts?.length }}</span>
+            }
+          }
+        </button>
+
+        <button [class.active]="activeTab() === 'ingredients'" (click)="selectTab('ingredients')" title="Kitchen Supplies">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 13.87A6 6 0 0 1 7.41 2a6 6 0 0 1 10.59 4.87 6 6 0 0 1-2 11.13V21a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-3a6 6 0 0 1-2-4.13z"/></svg>
+          @if (!sidebarCollapsed()) {
+            <span class="nav-text">Kitchen Supplies</span>
+            <span class="badge-count">{{ ingredients().length }}</span>
+          }
+        </button>
+
+        <!-- New Module 1: Staff & Roles Management -->
+        <button [class.active]="activeTab() === 'staff'" (click)="selectTab('staff')" title="Staff & Roles">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          @if (!sidebarCollapsed()) {
+            <span class="nav-text">Staff Management</span>
+            <span class="badge-count">{{ employees().length }}</span>
+          }
+        </button>
+
+        <button [class.active]="activeTab() === 'riders'" (click)="selectTab('riders')" title="Riders">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M12 18V6l7 4-7 4"/><path d="M5 18H3v-4l7-4"/></svg>
+          @if (!sidebarCollapsed()) {
+            <span class="nav-text">Riders Management</span>
+            <span class="badge-count">{{ riders().length }}</span>
+          }
+        </button>
+
+        @if (isSuperAdmin()) {
+        <!-- New Module 2: Shift Hours Logging & Payroll Calculator -->
+        <button [class.active]="activeTab() === 'payroll'" (click)="selectTab('payroll')" title="Payroll & Hours Logging">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          @if (!sidebarCollapsed()) {
+            <span class="nav-text">Payroll & Hours</span>
+            <span class="badge-count">{{ payrollRecords().length }}</span>
+          }
+        </button>
+
+        <!-- Module 3: Discount Coupons Management -->
+        <button [class.active]="activeTab() === 'coupons'" (click)="selectTab('coupons')" title="Discount Coupons">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>
+          @if (!sidebarCollapsed()) {
+            <span class="nav-text">Discount Coupons</span>
+            <span class="badge-count">{{ coupons().length }}</span>
+          }
+        </button>
+        }
+      </div>
+
+      <!-- Section 4: System & Reports -->
+      @if (isSuperAdmin()) {
+      <div class="nav-group">
+        @if (!sidebarCollapsed()) {
+          <span class="group-label">System & Reports</span>
+        }
+        <button [class.active]="activeTab() === 'reports'" (click)="selectTab('reports')" title="Sales Analytics">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          @if (!sidebarCollapsed()) { <span class="nav-text">Sales Analytics</span> }
+        </button>
+      </div>
+      }
+    </nav>
+
+    <!-- Sidebar Footer: Pinned Admin Profile & Logout -->
+    <div class="sidebar-footer">
+      <div class="footer-profile-wrapper">
+        <div class="user-profile" [title]="sidebarCollapsed() ? adminDisplayName() + ' (' + adminRoleLabel() + ')' : ''">
+          <div class="avatar-circle">{{ adminDisplayName().charAt(0) }}</div>
+          @if (!sidebarCollapsed()) {
+            <div class="user-info">
+              <span class="user-name">{{ adminDisplayName() }}</span>
+              <span class="user-role">{{ adminRoleLabel() }}</span>
+            </div>
+          }
+        </div>
+        <button class="btn-sidebar-logout" (click)="logout()" title="Log Out" aria-label="Log Out">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Right Main Content Container -->
+  <main class="admin-main">
+    <!-- Top Content Header Bar -->
+    <header class="main-top-bar">
+      <div class="top-bar-left">
+        <button class="mobile-burger-btn" (click)="toggleMobileSidebar()">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="breadcrumb-box">
+          <span class="b-root">{{ isSuperAdmin() ? 'Super Admin' : currentBranchName() }}</span>
+          <span class="b-sep">/</span>
+          <span class="b-current">
+            {{
+              activeTab() === 'overview' ? 'Dashboard Overview' :
+              activeTab() === 'cuisines' ? 'Cuisines Builder' :
+              activeTab() === 'categories' ? 'Categories Builder' :
+              activeTab() === 'products' ? 'Menu Items' :
+              activeTab() === 'tree' ? 'Full Interactive Menu Tree' :
+              activeTab() === 'orders' ? 'Live Orders Stream' :
+              activeTab() === 'inventory' ? 'Stock Alerts & Availability' :
+              activeTab() === 'ingredients' ? 'Kitchen Supplies' :
+              activeTab() === 'staff' ? 'Staff & Roles Management' :
+              activeTab() === 'riders' ? 'Riders Management' :
+              activeTab() === 'payroll' ? 'Time Sheet & Payroll Calculator' :
+              activeTab() === 'coupons' ? 'Discount Coupons' : 'Sales Analytics & Visual Charts'
+            }}
+          </span>
+        </div>
+      </div>
+
+      <div class="top-bar-right">
+        @if (isSuperAdmin()) {
+          <label class="branch-switcher">
+            <span>Branch</span>
+            <select [ngModel]="selectedBranchId()" (ngModelChange)="onBranchChange($event)">
+              <option value="all">All branches</option>
+              @for (branch of branches(); track branch.id) {
+                <option [value]="branch.id">{{ branch.name }}</option>
+              }
+            </select>
+          </label>
+        } @else {
+          <span class="branch-chip">{{ currentBranchName() }}</span>
+        }
+        <button type="button" class="btn-manual-order" (click)="openCreateOrderModal()" title="Create POS, walk-in, or phone order">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h12v4H6z"/><path d="M6 6v14a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V6"/><path d="M9 10h6M9 14h4"/></svg>
+          <span>Create Manual Order</span>
+        </button>
+        <button class="btn-refresh-top" (click)="refreshAllData()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+          <span>Refresh</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Content Body Viewport -->
+    <div class="main-body-content">
+
+      <!-- TAB 1: OVERVIEW (START OF ADMIN PANEL) -->
+      @if (activeTab() === 'overview') {
+        <section class="tab-content analytics-section">
+          <!-- SECTION 1: SALES ANALYTICS AT THE START OF THE ADMIN PANEL -->
+          <div class="content-header">
+            <div>
+              <h3>Sales Analytics & Visual Performance</h3>
+              <p class="section-subtitle">Real-time revenue, order metrics, daily sales trend & dish rankings</p>
+            </div>
+          </div>
+
+          @if (liveSalesReport(); as report) {
+            <!-- Top Metric KPI Cards Grid -->
+            <div class="analytics-metrics-grid">
+              <div class="metric-card gold-metric">
+                <div class="metric-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                </div>
+                <div class="metric-body">
+                  <span class="metric-title">Total Gross Sales</span>
+                  <span class="metric-value">{{ report.totalRevenue | pkr }}</span>
+                  <span class="metric-sub">Real-time accumulated revenue</span>
+                </div>
+              </div>
+
+              <div class="metric-card green-metric">
+                <div class="metric-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3dba7e" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </div>
+                <div class="metric-body">
+                  <span class="metric-title">Average Order Value</span>
+                  <span class="metric-value">{{ report.averageOrderValue | pkr }}</span>
+                  <span class="metric-sub">Per completed transaction</span>
+                </div>
+              </div>
+
+              <div class="metric-card blue-metric">
+                <div class="metric-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4da3ff" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                </div>
+                <div class="metric-body">
+                  <span class="metric-title">Order Completion Rate</span>
+                  <span class="metric-value">{{ completionRate() }}%</span>
+                  <span class="metric-sub">{{ report.completedOrders }} of {{ report.totalOrders }} orders</span>
+                </div>
+              </div>
+
+              <div class="metric-card red-metric">
+                <div class="metric-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff8d8d" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+                </div>
+                <div class="metric-body">
+                  <span class="metric-title">Cancelled Orders</span>
+                  <span class="metric-value">{{ report.cancelledOrders }}</span>
+                  <span class="metric-sub">Rejected / Cancelled</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Operations Today Quick KPI Bar (Place 1) -->
+            @if (stats(); as s) {
+              <div class="kpi-grid overview-secondary-kpi">
+                <div class="kpi-card today-orders">
+                  <span class="kpi-label">Today's Placed Orders</span>
+                  <span class="kpi-value">{{ s.todayOrdersCount }}</span>
+                  <span class="kpi-sub">Placed today</span>
+                </div>
+                <div class="kpi-card pending-orders">
+                  <span class="kpi-label">Pending Action</span>
+                  <span class="kpi-value warning-text">{{ s.pendingOrdersCount }}</span>
+                  <span class="kpi-sub">Needs kitchen action</span>
+                </div>
+                <div class="kpi-card today-revenue">
+                  <span class="kpi-label">Today's Revenue</span>
+                  <span class="kpi-value success-text">{{ s.todayRevenue | pkr }}</span>
+                  <span class="kpi-sub">Real-time gross sales</span>
+                </div>
+                <div class="kpi-card stock-alerts">
+                  <span class="kpi-label">Low Stock Items</span>
+                  <span class="kpi-value danger-text">{{ s.lowStockAlerts.length }}</span>
+                  <span class="kpi-sub">{{ s.outOfStockCount }} out of stock</span>
+                </div>
+              </div>
+            }
+
+            <!-- SECTION 2: SALES ANALYTICS & VISUAL CHARTS (2ND PLACE) -->
+            <div class="section-divider"></div>
+            <div class="charts-row">
+              <!-- Chart 1: 7-Day Revenue Bar Chart -->
+              <div class="chart-card">
+                <div class="chart-header">
+                  <h4>Weekly Revenue Trend (7-Day Overview)</h4>
+                  <span class="chart-subtitle">Daily sales comparison</span>
+                </div>
+                <div class="bar-chart-container">
+                  <div class="bars-flex">
+                    @for (bar of weeklyRevenueBars(); track bar.day) {
+                      <div class="bar-col">
+                        <span class="bar-value">{{ bar.revenue | pkr }}</span>
+                        <div class="bar-track">
+                          <div class="bar-fill" [style.height.%]="bar.heightPct"></div>
+                        </div>
+                        <span class="bar-label">{{ bar.day }}</span>
+                      </div>
+                    }
+                  </div>
+                </div>
+              </div>
+
+              <!-- Chart 2: Order Type Distribution Donut Chart -->
+              <div class="chart-card">
+                <div class="chart-header">
+                  <h4>Order Type Distribution</h4>
+                  <span class="chart-subtitle">Delivery vs Pickup</span>
+                </div>
+                <div class="donut-chart-container">
+                  <div class="donut-svg-wrapper">
+                    <svg viewBox="0 0 100 100" class="donut-chart-svg">
+                      <circle cx="50" cy="50" r="38" class="donut-bg"></circle>
+                      @if (deliveryPercentage() > 0) {
+                        <circle cx="50" cy="50" r="38" pathLength="100" class="donut-segment segment-delivery"
+                          [style.stroke-dasharray]="deliveryPercentage() + ' 100'"
+                          [style.stroke-dashoffset]="0">
+                        </circle>
+                      }
+                      @if (pickupPercentage() > 0) {
+                        <circle cx="50" cy="50" r="38" pathLength="100" class="donut-segment segment-pickup"
+                          [style.stroke-dasharray]="pickupPercentage() + ' 100'"
+                          [style.stroke-dashoffset]="pickupOffset()">
+                        </circle>
+                      }
+                    </svg>
+                    <div class="donut-center-text">
+                      <span class="donut-total-num">{{ report.totalOrders }}</span>
+                      <span class="donut-total-label">Orders</span>
+                    </div>
+                  </div>
+
+                  <div class="donut-legend">
+                    <div class="legend-item">
+                      <span class="legend-dot gold-dot"></span>
+                      <div class="legend-info">
+                        <span class="legend-name">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 4px;"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                          Delivery
+                        </span>
+                        <span class="legend-val">{{ report.orderTypeBreakdown.DELIVERY || 0 }} ({{ deliveryPercentage() }}%)</span>
+                      </div>
+                    </div>
+
+                    <div class="legend-item">
+                      <span class="legend-dot green-dot"></span>
+                      <div class="legend-info">
+                        <span class="legend-name">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 4px;"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                          Pickup
+                        </span>
+                        <span class="legend-val">{{ report.orderTypeBreakdown.PICKUP || 0 }} ({{ pickupPercentage() }}%)</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Top Selling Products Performance Ranking -->
+            <div class="chart-card full-width-chart">
+              <div class="chart-header">
+                <h4>Top Selling Dishes & Products Ranking</h4>
+                <span class="chart-subtitle">Ranked by total units sold & gross revenue</span>
+              </div>
+
+              @if (report.topSellingProducts.length === 0) {
+                <div class="empty-box">No dish sales recorded yet. Placed orders will automatically generate dish rankings!</div>
+              } @else {
+                <div class="ranking-bars-list">
+                  @for (prod of report.topSellingProducts; track prod.productId; let idx = $index) {
+                    <div class="rank-item-row">
+                      <div class="rank-number">#{{ idx + 1 }}</div>
+                      <div class="rank-details">
+                        <div class="rank-title-row">
+                          <span class="rank-name">{{ prod.productName }}</span>
+                          <span class="rank-revenue">{{ prod.totalRevenue | pkr }} ({{ prod.unitsSold }} sold)</span>
+                        </div>
+                        <div class="rank-progress-track">
+                          <div class="rank-progress-fill" [style.width.%]="(prod.unitsSold / report.topSellingProducts[0].unitsSold) * 100"></div>
+                        </div>
+                      </div>
+                    </div>
+                  }
+                </div>
+              }
+            </div>
+          }
+
+          <!-- SECTION 3: LIVE ORDERS STREAM (3RD PLACE) -->
+          <div class="section-divider"></div>
+          <div class="content-header">
+            <div>
+              <h3>Live Orders Stream</h3>
+              <p class="section-subtitle">Real-time incoming customer orders and kitchen workflow control</p>
+            </div>
+
+            <div class="orders-toolbar">
+              <button
+                type="button"
+                class="btn-auto-print"
+                [class.active]="autoPrintEnabled()"
+                (click)="toggleAutoPrint()"
+                title="Automatically print receipt when a new order arrives at this branch"
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6"/><path d="M6 18H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg>
+                <span>{{ autoPrintEnabled() ? 'Auto-Print: ON' : 'Auto-Print: OFF' }}</span>
+              </button>
+              <button type="button" class="btn-manual-order" (click)="openCreateOrderModal()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h12v4H6z"/><path d="M6 6v14a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V6"/><path d="M9 10h6M9 14h4"/></svg>
+                Create Manual Order
+              </button>
+              <div class="filter-pills">
+                <button [class.active]="selectedStatusFilter() === 'ALL'" (click)="onFilterChange('ALL')">All</button>
+                <button [class.active]="selectedStatusFilter() === 'RECEIVED'" (click)="onFilterChange('RECEIVED')">Received</button>
+                <button [class.active]="selectedStatusFilter() === 'PREPARING'" (click)="onFilterChange('PREPARING')">Preparing</button>
+                <button [class.active]="selectedStatusFilter() === 'READY'" (click)="onFilterChange('READY')">Ready</button>
+                <button [class.active]="selectedStatusFilter() === 'OUT_FOR_DELIVERY'" (click)="onFilterChange('OUT_FOR_DELIVERY')">Out for Delivery</button>
+                <button [class.active]="selectedStatusFilter() === 'COMPLETED'" (click)="onFilterChange('COMPLETED')">Completed</button>
+              </div>
+            </div>
+          </div>
+
+          @if (orders().length === 0) {
+            <div class="empty-box">No active orders matching the selected status filter.</div>
+          } @else {
+            <ng-container *ngTemplateOutlet="liveOrdersTable" />
+          }
+
+          <!-- SECTION 3: QUICK MANAGEMENT SHORTCUTS -->
+          <div class="section-divider"></div>
+          <div class="content-header">
+            <h3>Quick Control & Management Center</h3>
+          </div>
+
+          <div class="overview-quick-grid">
+            @if (isSuperAdmin()) {
+            <div class="overview-box" (click)="selectTab('cuisines')">
+              <h4>Cuisines</h4>
+              <p>{{ cuisines().length }} Active / Total Cuisines</p>
+              <span class="link-label">Manage Cuisines →</span>
+            </div>
+            <div class="overview-box" (click)="selectTab('categories')">
+              <h4>Categories</h4>
+              <p>{{ categories().length }} Scoped Categories</p>
+              <span class="link-label">Manage Categories →</span>
+            </div>
+            <div class="overview-box" (click)="selectTab('products')">
+              <h4>Menu Items</h4>
+              <p>{{ products().length }} Total Dishes & Products</p>
+              <span class="link-label">Manage Items →</span>
+            </div>
+            }
+            <div class="overview-box" (click)="selectTab('ingredients')">
+              <h4>Kitchen Supplies</h4>
+              <p>{{ ingredients().length }} Raw Ingredients Tracked</p>
+              <span class="link-label">Manage Supplies →</span>
+            </div>
+            <div class="overview-box" (click)="selectTab('staff')">
+              <h4>Staff & Dynamic Roles</h4>
+              <p>{{ employees().length }} Employees across {{ staffRoles().length }} Roles</p>
+              <span class="link-label">Manage Staff →</span>
+            </div>
+            <div class="overview-box" (click)="selectTab('riders')">
+              <h4>Riders</h4>
+              <p>{{ riders().length }} Delivery riders at this location</p>
+              <span class="link-label">Manage Riders →</span>
+            </div>
+            @if (isSuperAdmin()) {
+            <div class="overview-box" (click)="selectTab('payroll')">
+              <h4>Payroll & Hours Logging</h4>
+              <p>{{ payrollRecords().length }} Payroll Records Calculated</p>
+              <span class="link-label">Calculate Payroll →</span>
+            </div>
+            }
+          </div>
+
+          <!-- SECTION 4: DELIVERY CHARGES & STORE SETTINGS -->
+          @if (isSuperAdmin()) {
+          <div class="section-divider"></div>
+          <div class="content-header">
+            <div>
+              <h3>Delivery Charges & Store Settings</h3>
+              <p class="section-subtitle">Configure store delivery fee and free delivery threshold for customer checkout</p>
+            </div>
+          </div>
+
+          <div class="settings-card-glass">
+            <div class="settings-grid">
+              <div class="form-group">
+                <label class="form-label">Default Delivery Fee (£)</label>
+                <div class="input-with-symbol">
+                  <span class="currency-sym">£</span>
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    class="form-control"
+                    [ngModel]="storeSettingsForm().deliveryFee"
+                    (ngModelChange)="updateDeliveryFeeInput($event)"
+                    placeholder="e.g. 2.50"
+                  />
+                </div>
+                <small class="form-hint">This exact delivery charge will appear as a separate line item on the user checkout page.</small>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Free Delivery Threshold (£)</label>
+                <div class="input-with-symbol">
+                  <span class="currency-sym">£</span>
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    class="form-control"
+                    [ngModel]="storeSettingsForm().freeDeliveryThreshold"
+                    (ngModelChange)="updateFreeDeliveryThresholdInput($event)"
+                    placeholder="e.g. 25.00"
+                  />
+                </div>
+                <small class="form-hint">Orders equal to or above this subtotal amount automatically qualify for free delivery.</small>
+              </div>
+            </div>
+
+            <div class="settings-actions">
+              <button
+                type="button"
+                class="btn-act btn-accept"
+                style="padding: 0.65rem 1.5rem; font-size: 0.9rem;"
+                [disabled]="savingSettings()"
+                (click)="saveStoreSettings()"
+              >
+                @if (savingSettings()) {
+                  <span>Saving Settings...</span>
+                } @else {
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                  <span>Save Delivery Settings</span>
+                }
+              </button>
+            </div>
+          </div>
+          }
+        </section>
+      }
+
+      <!-- TAB 2: LEVEL 1 CUISINES BUILDER -->
+      @if (activeTab() === 'cuisines') {
+        <section class="tab-content">
+          <div class="content-header">
+            <h3>Cuisines Builder</h3>
+            <button class="btn-add-main" (click)="openAddCuisineModal()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Add New Cuisine</span>
+            </button>
+          </div>
+
+          <div class="orders-table-wrapper">
+            <table class="orders-table">
+              <thead>
+                <tr>
+                  <th>Image</th>
+                  <th>Cuisine Name</th>
+                  <th>Slug</th>
+                  <th>Display Order</th>
+                  <th>Status (Real-time Cascade)</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (c of cuisines(); track c.id) {
+                  <tr>
+                    <td>
+                      <img [src]="c.imageUrl || 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=500'" alt="{{ c.name }}" class="prod-thumb" (error)="onImgError($event)" />
+                    </td>
+                    <td class="col-customer">
+                      <div class="cust-name">{{ c.name }}</div>
+                    </td>
+                    <td><code>{{ c.slug }}</code></td>
+                    <td><strong>{{ c.displayOrder }}</strong></td>
+                    <td>
+                      <button class="btn-act" [class.btn-accept]="c.isActive" [class.btn-reject]="!c.isActive" (click)="toggleCuisineActive(c)">
+                        {{ c.isActive ? 'ACTIVE (Shown on Site)' : 'INACTIVE (Hidden)' }}
+                      </button>
+                    </td>
+                    <td class="col-actions">
+                      <div class="action-buttons-row">
+                        <button class="btn-act btn-prep" (click)="openEditCuisineModal(c)">Edit</button>
+                        <button class="btn-act btn-reject" (click)="deleteCuisine(c)">Delete</button>
+                      </div>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+      }
+
+      <!-- TAB 3: CATEGORIES CRUD -->
+      @if (activeTab() === 'categories') {
+        <section class="tab-content">
+          <div class="content-header">
+            <div>
+              <h3>Categories Builder</h3>
+              <p class="section-desc">Manage and scope menu category sections for your restaurant menu.</p>
+            </div>
+            <button class="btn-add-main" (click)="openAddCategoryModal()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Add New Category</span>
+            </button>
+          </div>
+
+          <!-- Categories Filter Bar -->
+          <div class="tree-filter-bar">
+            <div class="tree-search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input
+                type="text"
+                placeholder="Search category name..."
+                [ngModel]="categorySearchQuery()"
+                (ngModelChange)="categorySearchQuery.set($event)"
+              />
+              @if (categorySearchQuery()) {
+                <button type="button" class="clear-search-btn" (click)="categorySearchQuery.set('')">✕</button>
+              }
+            </div>
+
+            <div class="tree-category-filter">
+              <span class="filter-label">Filter by Cuisine:</span>
+              <div class="category-pills">
+                <button
+                  type="button"
+                  class="cat-pill-btn"
+                  [class.active]="categoryCuisineFilter() === 'ALL'"
+                  (click)="categoryCuisineFilter.set('ALL')"
+                >
+                  All Cuisines
+                </button>
+                @for (c of cuisines(); track c.id) {
+                  <button
+                    type="button"
+                    class="cat-pill-btn"
+                    [class.active]="categoryCuisineFilter() === c.id"
+                    (click)="categoryCuisineFilter.set(c.id)"
+                  >
+                    {{ c.name }}
+                  </button>
+                }
+              </div>
+            </div>
+          </div>
+
+          <div class="orders-table-wrapper">
+            @if (filteredCategories().length === 0) {
+              <div class="empty-tree-notice">
+                <p>No categories match the current filter "<strong>{{ categoryCuisineFilter() !== 'ALL' ? getCuisineName(categoryCuisineFilter()) : categorySearchQuery() }}</strong>".</p>
+                <button type="button" class="reset-tree-btn" (click)="categoryCuisineFilter.set('ALL'); categorySearchQuery.set('')">Reset Filters</button>
+              </div>
+            } @else {
+              <table class="orders-table">
+                <thead>
+                  <tr>
+                    <th>Image</th>
+                    <th>Category Name</th>
+                    <th>Parent Cuisine</th>
+                    <th>Slug</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (cat of filteredCategories(); track cat.id) {
+                    <tr>
+                      <td>
+                        <img [src]="cat.imageUrl || 'https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?w=500'" alt="{{ cat.name }}" class="prod-thumb" (error)="onImgError($event)" />
+                      </td>
+                      <td class="col-customer">
+                        <div class="cust-name">{{ cat.name }}</div>
+                      </td>
+                      <td>
+                        <span class="badge-type">{{ getCuisineName(cat.cuisineId) }}</span>
+                      </td>
+                      <td><code>{{ cat.slug }}</code></td>
+                      <td>
+                        <span class="badge-status" [class.status-completed]="cat.isActive" [class.status-cancelled]="!cat.isActive">
+                          {{ cat.isActive ? 'ACTIVE' : 'INACTIVE' }}
+                        </span>
+                      </td>
+                      <td class="col-actions">
+                        <div class="action-buttons-row">
+                          <button class="btn-act btn-prep" (click)="openEditCategoryModal(cat)">Edit</button>
+                          <button class="btn-act btn-reject" (click)="deleteCategory(cat)">Delete</button>
+                        </div>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            }
+          </div>
+        </section>
+      }
+
+      <!-- TAB 4: MENU PRODUCTS WITH ALLERGENS -->
+      @if (activeTab() === 'products') {
+        <section class="tab-content">
+          <div class="content-header">
+            <div>
+              <h3>Menu Items & Products</h3>
+              <p class="section-desc">Manage dishes, pricing, stock levels, and allergen warnings.</p>
+            </div>
+            <button class="btn-add-main" (click)="openAddProductModal()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Add New Menu Item</span>
+            </button>
+          </div>
+
+          <!-- Products Category & Search Filter Bar -->
+          <div class="tree-filter-bar">
+            <div class="tree-search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input
+                type="text"
+                placeholder="Search dish by name or description..."
+                [ngModel]="productSearchQuery()"
+                (ngModelChange)="productSearchQuery.set($event)"
+              />
+              @if (productSearchQuery()) {
+                <button type="button" class="clear-search-btn" (click)="productSearchQuery.set('')">✕</button>
+              }
+            </div>
+
+            <div class="tree-category-filter">
+              <span class="filter-label">Filter Category:</span>
+              <div class="category-pills">
+                <button
+                  type="button"
+                  class="cat-pill-btn"
+                  [class.active]="productCategoryFilter() === 'ALL'"
+                  (click)="productCategoryFilter.set('ALL')"
+                >
+                  All Categories
+                </button>
+                @for (c of availableCategoryFilters(); track c.id) {
+                  <button
+                    type="button"
+                    class="cat-pill-btn"
+                    [class.active]="productCategoryFilter() === c.id"
+                    (click)="productCategoryFilter.set(c.id)"
+                  >
+                    {{ c.name }}
+                  </button>
+                }
+              </div>
+            </div>
+          </div>
+
+          <div class="orders-table-wrapper">
+            @if (filteredProducts().length === 0) {
+              <div class="empty-tree-notice">
+                <p>No dishes found matching category "<strong>{{ productCategoryFilter() !== 'ALL' ? getCategoryName(productCategoryFilter()) : productSearchQuery() }}</strong>".</p>
+                <button type="button" class="reset-tree-btn" (click)="productCategoryFilter.set('ALL'); productSearchQuery.set('')">Reset Filters</button>
+              </div>
+            } @else {
+              <table class="orders-table">
+                <thead>
+                  <tr>
+                    <th>Image</th>
+                    <th>Product Name</th>
+                    <th>Cuisine</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Allergens / Allergies</th>
+                    <th>Availability Toggle</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (prod of filteredProducts(); track prod.id) {
+                    <tr>
+                      <td>
+                        <img [src]="prod.images?.[0] || prod.imageUrl || 'https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?w=500'" alt="{{ prod.name }}" class="prod-thumb" (error)="onImgError($event)" />
+                      </td>
+                      <td class="col-customer">
+                        <div class="cust-name">{{ prod.name }}</div>
+                        <div class="cust-phone">{{ prod.description }}</div>
+                      </td>
+                      <td><span class="badge-type">{{ getCuisineName(prod.cuisineId) }}</span></td>
+                      <td><span class="badge-type">{{ getCategoryName(prod.categoryId) }}</span></td>
+                      <td class="col-price"><strong>{{ prod.price | pkr }}</strong></td>
+                      <td>
+                        @if (prod.allergens && prod.allergens.length) {
+                          <div class="allergen-tags">
+                            @for (allergy of prod.allergens; track allergy) {
+                              <span class="badge-allergen">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 2px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                                {{ allergy }}
+                              </span>
+                            }
+                          </div>
+                        } @else {
+                          <span class="text-muted">None specified</span>
+                        }
+                      </td>
+                      <td>
+                        <button class="btn-act" [class.btn-accept]="prod.isAvailable" [class.btn-reject]="!prod.isAvailable" (click)="toggleProductAvailability(prod)">
+                          {{ prod.isAvailable ? 'AVAILABLE' : 'UNAVAILABLE' }}
+                        </button>
+                      </td>
+                      <td class="col-actions">
+                        <div class="action-buttons-row">
+                          <button class="btn-act btn-prep" (click)="openEditProductModal(prod)">Edit</button>
+                          <button class="btn-act btn-reject" (click)="deleteProduct(prod)">Delete</button>
+                        </div>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            }
+          </div>
+        </section>
+      }
+
+      <!-- TAB 5: FULL INTERACTIVE MENU TREE VIEW -->
+      @if (activeTab() === 'tree') {
+        <section class="tab-content">
+          <div class="content-header">
+            <div>
+              <h3>Full Interactive Menu Tree View (Cuisine ➔ Category ➔ Item)</h3>
+              <p class="section-desc">Browse or filter complete catalog tree structure dynamically by category or keyword.</p>
+            </div>
+          </div>
+
+          <!-- Tree Category & Search Filter Bar -->
+          <div class="tree-filter-bar">
+            <div class="tree-search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input
+                type="text"
+                placeholder="Filter tree by dish or category name..."
+                [ngModel]="treeSearchQuery()"
+                (ngModelChange)="treeSearchQuery.set($event)"
+              />
+              @if (treeSearchQuery()) {
+                <button type="button" class="clear-search-btn" (click)="treeSearchQuery.set('')">✕</button>
+              }
+            </div>
+
+            <div class="tree-category-filter">
+              <span class="filter-label">Filter Category:</span>
+              <div class="category-pills">
+                <button
+                  type="button"
+                  class="cat-pill-btn"
+                  [class.active]="treeCategoryFilter() === 'all'"
+                  (click)="treeCategoryFilter.set('all')"
+                >
+                  All Categories
+                </button>
+                @for (cat of treeCategories(); track cat) {
+                  <button
+                    type="button"
+                    class="cat-pill-btn"
+                    [class.active]="treeCategoryFilter() === cat"
+                    (click)="treeCategoryFilter.set(cat)"
+                  >
+                    {{ cat }}
+                  </button>
+                }
+              </div>
+            </div>
+          </div>
+
+          <div class="tree-wrapper">
+            @if (filteredTree().length === 0) {
+              <div class="empty-tree-notice">
+                <p>No categories or dishes match the current filter "<strong>{{ treeCategoryFilter() !== 'all' ? treeCategoryFilter() : treeSearchQuery() }}</strong>".</p>
+                <button type="button" class="reset-tree-btn" (click)="treeCategoryFilter.set('all'); treeSearchQuery.set('')">Reset Filters</button>
+              </div>
+            } @else {
+              @for (cNode of filteredTree(); track cNode.id) {
+                <div class="tree-cuisine-node">
+                  <div class="node-header cuisine-level">
+                    <span class="node-badge">Cuisine</span>
+                    <h4>{{ cNode.name }}</h4>
+                    <code>{{ cNode.slug }}</code>
+                  </div>
+
+                  <div class="node-children">
+                    @for (catNode of cNode.categories; track catNode.id) {
+                      <div class="tree-category-node">
+                        <div class="node-header category-level">
+                          <span class="node-badge">Category</span>
+                          <h5>{{ catNode.name }}</h5>
+                          <span class="items-count">{{ catNode.items.length }} Items</span>
+                        </div>
+
+                        <div class="node-children items-grid">
+                          @for (itemNode of catNode.items; track itemNode.id) {
+                            <div class="tree-item-card">
+                              <img [src]="itemNode.imageUrl || 'https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?w=500'" alt="{{ itemNode.name }}" (error)="onImgError($event)" />
+                              <div class="item-details">
+                                <h6>{{ itemNode.name }}</h6>
+                                <span class="item-price">{{ itemNode.price | pkr }}</span>
+                                @if (itemNode.allergens && itemNode.allergens.length) {
+                                  <div class="item-allergens-sub">
+                                    <span>
+                                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 2px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                                      {{ itemNode.allergens.join(', ') }}
+                                    </span>
+                                  </div>
+                                }
+                                <span class="item-status" [class.in-stock]="itemNode.isAvailable">
+                                  {{ itemNode.isAvailable ? 'Available' : 'Unavailable' }}
+                                </span>
+                              </div>
+                            </div>
+                          }
+                        </div>
+                      </div>
+                    }
+                  </div>
+                </div>
+              }
+            }
+          </div>
+        </section>
+      }
+
+      <!-- TAB 6: LIVE ORDERS STREAM -->
+      @if (activeTab() === 'orders') {
+        <section class="tab-content">
+          <div class="content-header">
+            <div>
+              <h3>Live Orders Stream</h3>
+              <p class="section-desc">Real-time incoming customer & POS orders stream</p>
+            </div>
+
+            <div class="orders-toolbar">
+              <button
+                type="button"
+                class="btn-auto-print"
+                [class.active]="autoPrintEnabled()"
+                (click)="toggleAutoPrint()"
+                title="Automatically print receipt when a new order arrives at this branch"
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6"/><path d="M6 18H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg>
+                <span>{{ autoPrintEnabled() ? 'Auto-Print: ON' : 'Auto-Print: OFF' }}</span>
+              </button>
+              <button type="button" class="btn-manual-order" (click)="openCreateOrderModal()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h12v4H6z"/><path d="M6 6v14a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V6"/><path d="M9 10h6M9 14h4"/></svg>
+                Create Manual Order
+              </button>
+              <div class="filter-pills">
+                <button [class.active]="selectedStatusFilter() === 'ALL'" (click)="onFilterChange('ALL')">All</button>
+                <button [class.active]="selectedStatusFilter() === 'RECEIVED'" (click)="onFilterChange('RECEIVED')">Received</button>
+                <button [class.active]="selectedStatusFilter() === 'PREPARING'" (click)="onFilterChange('PREPARING')">Preparing</button>
+                <button [class.active]="selectedStatusFilter() === 'READY'" (click)="onFilterChange('READY')">Ready</button>
+                <button [class.active]="selectedStatusFilter() === 'OUT_FOR_DELIVERY'" (click)="onFilterChange('OUT_FOR_DELIVERY')">Out for Delivery</button>
+                <button [class.active]="selectedStatusFilter() === 'COMPLETED'" (click)="onFilterChange('COMPLETED')">Completed</button>
+              </div>
+            </div>
+          </div>
+
+          @if (orders().length === 0) {
+            <div class="empty-box">No orders match the selected filter.</div>
+          } @else {
+            <ng-container *ngTemplateOutlet="liveOrdersTable" />
+          }
+        </section>
+      }
+
+      <!-- TAB 7: STOCK ALERTS (MENU ITEMS & KITCHEN SUPPLIES) -->
+      @if (activeTab() === 'inventory') {
+        <section class="tab-content">
+          <div class="content-header">
+            <div>
+              <h3>Stock Alerts & Availability Monitoring</h3>
+              <p class="section-desc">Real-time inventory safety levels, critical stock warnings, and instant replenishment.</p>
+            </div>
+            <div class="view-toggle-group">
+              <button
+                type="button"
+                class="view-toggle-btn"
+                [class.active]="stockAlertsView() === 'list'"
+                (click)="stockAlertsView.set('list')"
+                title="List View"
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                <span>List View</span>
+              </button>
+              <button
+                type="button"
+                class="view-toggle-btn"
+                [class.active]="stockAlertsView() === 'grid'"
+                (click)="stockAlertsView.set('grid')"
+                title="Grid View"
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                <span>Grid View</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Stock Alerts Filter Bar -->
+          <div class="tree-filter-bar">
+            <div class="tree-search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input
+                type="text"
+                placeholder="Search alert by dish or ingredient name..."
+                [ngModel]="stockAlertSearchQuery()"
+                (ngModelChange)="stockAlertSearchQuery.set($event)"
+              />
+              @if (stockAlertSearchQuery()) {
+                <button type="button" class="clear-search-btn" (click)="stockAlertSearchQuery.set('')">✕</button>
+              }
+            </div>
+
+            <div class="tree-category-filter">
+              <span class="filter-label">Filter Alerts:</span>
+              <div class="category-pills">
+                <button
+                  type="button"
+                  class="cat-pill-btn"
+                  [class.active]="stockAlertFilterType() === 'ALL'"
+                  (click)="stockAlertFilterType.set('ALL')"
+                >
+                  All Alerts ({{ stats()?.lowStockAlerts?.length || 0 }})
+                </button>
+                <button
+                  type="button"
+                  class="cat-pill-btn pill-danger"
+                  [class.active]="stockAlertFilterType() === 'OUT_OF_STOCK'"
+                  (click)="stockAlertFilterType.set('OUT_OF_STOCK')"
+                >
+                  Out of Stock
+                </button>
+                <button
+                  type="button"
+                  class="cat-pill-btn pill-warning"
+                  [class.active]="stockAlertFilterType() === 'LOW_STOCK'"
+                  (click)="stockAlertFilterType.set('LOW_STOCK')"
+                >
+                  Low Stock
+                </button>
+                <button
+                  type="button"
+                  class="cat-pill-btn"
+                  [class.active]="stockAlertFilterType() === 'MENU_DISH'"
+                  (click)="stockAlertFilterType.set('MENU_DISH')"
+                >
+                  Menu Dishes
+                </button>
+                <button
+                  type="button"
+                  class="cat-pill-btn"
+                  [class.active]="stockAlertFilterType() === 'KITCHEN_SUPPLY'"
+                  (click)="stockAlertFilterType.set('KITCHEN_SUPPLY')"
+                >
+                  Kitchen Supplies
+                </button>
+              </div>
+            </div>
+          </div>
+
+          @if (!stats()?.lowStockAlerts || stats()!.lowStockAlerts.length === 0) {
+            <div class="success-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 6px;"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>All menu items and kitchen supplies are well stocked above safety threshold levels!</span>
+            </div>
+          } @else if (filteredStockAlerts().length === 0) {
+            <div class="empty-tree-notice">
+              <p>No stock alerts match the filter "<strong>{{ stockAlertSearchQuery() || stockAlertFilterType() }}</strong>".</p>
+              <button type="button" class="reset-tree-btn" (click)="stockAlertFilterType.set('ALL'); stockAlertSearchQuery.set('')">Reset Filters</button>
+            </div>
+          } @else {
+            @if (stockAlertsView() === 'list') {
+              <!-- LIST VIEW (TABLE) -->
+              <div class="orders-table-wrapper stock-alerts-table-wrapper">
+                <table class="orders-table stock-alerts-table">
+                  <thead>
+                    <tr>
+                      <th>Item / Name</th>
+                      <th>Type</th>
+                      <th>Alert Status</th>
+                      <th>Current Stock</th>
+                      <th>Safety Threshold</th>
+                      <th>Stock Level / Deficit</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (alert of filteredStockAlerts(); track alert.productName) {
+                      <tr [class.row-out-of-stock]="alert.currentStock === 0">
+                        <td class="col-customer">
+                          <div class="cust-name">{{ alert.productName }}</div>
+                        </td>
+                        <td>
+                          <span class="badge-type-tag" [class.kitchen-tag]="alert.itemType === 'KITCHEN_SUPPLY'">
+                            {{ alert.itemType === 'KITCHEN_SUPPLY' ? 'KITCHEN SUPPLY' : 'MENU DISH' }}
+                          </span>
+                        </td>
+                        <td>
+                          <span class="stock-badge" [class.badge-danger]="alert.currentStock === 0" [class.badge-warning]="alert.currentStock > 0">
+                            {{ alert.currentStock === 0 ? 'OUT OF STOCK' : 'LOW STOCK' }}
+                          </span>
+                        </td>
+                        <td class="col-stock-qty">
+                          <strong [class.danger-text]="alert.currentStock === 0" [class.warning-text]="alert.currentStock > 0">
+                            {{ alert.currentStock }} {{ alert.unit || 'units' }}
+                          </strong>
+                        </td>
+                        <td class="col-threshold">
+                          <span>{{ alert.threshold }} {{ alert.unit || 'units' }}</span>
+                        </td>
+                        <td class="col-deficit">
+                          @if (alert.currentStock === 0) {
+                            <span class="deficit-badge danger">
+                              ⚠️ Deficit: -{{ alert.threshold }} {{ alert.unit || 'units' }}
+                            </span>
+                          } @else {
+                            <span class="deficit-badge warning">
+                              ⚡ {{ alert.threshold - alert.currentStock }} below safety level
+                            </span>
+                          }
+                        </td>
+                        <td class="col-actions">
+                          <div class="action-buttons-row">
+                            <button
+                              type="button"
+                              class="btn-act btn-accept"
+                              (click)="quickRestockAlert(alert, 10)"
+                              title="Quick Restock +10"
+                            >
+                              +10 Restock
+                            </button>
+                            <button
+                              type="button"
+                              class="btn-act btn-prep"
+                              (click)="openAlertItemEdit(alert)"
+                              title="Edit item details"
+                            >
+                              Edit
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            } @else {
+              <!-- GRID VIEW (SECONDARY) -->
+              <div class="inventory-grid">
+                @for (alert of filteredStockAlerts(); track alert.productName) {
+                  <div class="stock-item-card" [class.out-of-stock]="alert.currentStock === 0">
+                    <div class="item-info">
+                      <div class="stock-type-header">
+                        <span class="badge-type-tag" [class.kitchen-tag]="alert.itemType === 'KITCHEN_SUPPLY'">
+                          {{ alert.itemType === 'KITCHEN_SUPPLY' ? 'KITCHEN SUPPLY' : 'MENU DISH' }}
+                        </span>
+                        <span class="stock-badge" [class.badge-danger]="alert.currentStock === 0" [class.badge-warning]="alert.currentStock > 0">
+                          {{ alert.currentStock === 0 ? 'OUT OF STOCK' : 'LOW STOCK' }}
+                        </span>
+                      </div>
+                      <h4>{{ alert.productName }}</h4>
+                      <p class="stock-count-detail">
+                        Current: <strong>{{ alert.currentStock }} {{ alert.unit || 'units' }}</strong>
+                        <span class="thresh-sep">•</span>
+                        Safety Threshold: {{ alert.threshold }} {{ alert.unit || 'units' }}
+                      </p>
+                      <div class="card-quick-actions" style="display: flex; gap: 8px; margin-top: 10px;">
+                        <button type="button" class="btn-act btn-accept" (click)="quickRestockAlert(alert, 10)">+10 Restock</button>
+                        <button type="button" class="btn-act btn-prep" (click)="openAlertItemEdit(alert)">Edit</button>
+                      </div>
+                    </div>
+                  </div>
+                }
+              </div>
+            }
+          }
+        </section>
+      }
+
+      <!-- TAB 8: KITCHEN INGREDIENTS -->
+      @if (activeTab() === 'ingredients') {
+        <section class="tab-content">
+          <div class="content-header">
+            <div>
+              <h3>Kitchen Supplies & Ingredients</h3>
+              <p class="section-desc">Track raw inventory, stock thresholds, and ingredient costs.</p>
+            </div>
+            <button class="btn-add-main" (click)="openAddIngredientModal()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>Add Supply</span>
+            </button>
+          </div>
+
+          <!-- Ingredients Category & Search Filter Bar -->
+          <div class="tree-filter-bar">
+            <div class="tree-search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input
+                type="text"
+                placeholder="Search ingredient or category name..."
+                [ngModel]="ingredientSearchQuery()"
+                (ngModelChange)="ingredientSearchQuery.set($event)"
+              />
+              @if (ingredientSearchQuery()) {
+                <button type="button" class="clear-search-btn" (click)="ingredientSearchQuery.set('')">✕</button>
+              }
+            </div>
+
+            <div class="tree-category-filter">
+              <span class="filter-label">Filter Supply Category:</span>
+              <div class="category-pills">
+                <button
+                  type="button"
+                  class="cat-pill-btn"
+                  [class.active]="ingredientCategoryFilter() === 'ALL'"
+                  (click)="ingredientCategoryFilter.set('ALL')"
+                >
+                  All Categories
+                </button>
+                @for (cat of availableIngredientCategoryFilters(); track cat) {
+                  <button
+                    type="button"
+                    class="cat-pill-btn"
+                    [class.active]="ingredientCategoryFilter() === cat"
+                    (click)="ingredientCategoryFilter.set(cat)"
+                  >
+                    {{ cat }}
+                  </button>
+                }
+              </div>
+            </div>
+          </div>
+
+          <div class="orders-table-wrapper">
+            @if (filteredIngredients().length === 0) {
+              <div class="empty-tree-notice">
+                <p>No kitchen ingredients match the filter "<strong>{{ ingredientCategoryFilter() !== 'ALL' ? ingredientCategoryFilter() : ingredientSearchQuery() }}</strong>".</p>
+                <button type="button" class="reset-tree-btn" (click)="ingredientCategoryFilter.set('ALL'); ingredientSearchQuery.set('')">Reset Filters</button>
+              </div>
+            } @else {
+              <table class="orders-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Current Stock</th>
+                    <th>Cost / Unit</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (ing of filteredIngredients(); track ing.id) {
+                    <tr>
+                      <td class="col-customer"><div class="cust-name">{{ ing.name }}</div></td>
+                      <td><span class="badge-type">{{ ing.category }}</span></td>
+                      <td><strong>{{ ing.stockQuantity }} {{ ing.unit }}</strong></td>
+                      <td class="col-price"><strong>{{ ing.costPerUnit | pkr }} / {{ ing.unit }}</strong></td>
+                      <td class="col-actions">
+                        <div class="action-buttons-row">
+                          <button class="btn-act btn-prep" (click)="openEditIngredientModal(ing)">Edit</button>
+                          <button class="btn-act btn-reject" (click)="deleteIngredient(ing)">Delete</button>
+                        </div>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            }
+          </div>
+        </section>
+      }
+
+      <!-- TAB 10: DYNAMIC STAFF & ROLES MANAGEMENT -->
+      @if (activeTab() === 'staff') {
+        <section class="tab-content">
+          <div class="content-header">
+            <h3>Staff & Dynamic Roles Management</h3>
+            <div class="header-actions">
+              @if (isSuperAdmin()) {
+              <button class="btn-add-main secondary-add" (click)="openAddStaffRoleModal()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>+ Create Custom Role</span>
+              </button>
+              }
+              <button class="btn-add-main" (click)="openAddEmployeeModal()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="16" y1="11" x2="22" y2="11"/></svg>
+                <span>+ Add Employee Profile</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamic Roles Overview Grid -->
+          <div class="roles-cards-grid">
+            @for (role of staffRoles(); track role.id) {
+              <div class="role-summary-card">
+                <div class="role-card-top">
+                  <h4>{{ role.title }}</h4>
+                  <span class="role-rate-badge">£{{ role.defaultHourlyRate }} / hr</span>
+                </div>
+                <p class="role-desc">{{ role.description || 'Custom staff role & pay rate' }}</p>
+                <div class="role-card-footer">
+                  <span class="role-emp-count">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 4px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                    {{ role._count?.employees || 0 }} Staff Assigned
+                  </span>
+                  <div class="role-card-btns">
+                    @if (isSuperAdmin()) {
+                    <button class="btn-act btn-prep" (click)="openEditStaffRoleModal(role)">Edit Rate</button>
+                    <button class="btn-act btn-reject" (click)="deleteStaffRole(role)">Delete</button>
+                    }
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+
+          <!-- Employee Profiles Table -->
+          <div class="section-sub-header">
+            <h4>Restaurant Employee Roster</h4>
+          </div>
+          <div class="orders-table-wrapper">
+            <table class="orders-table">
+              <thead>
+                <tr>
+                  <th>Employee Name</th>
+                  <th>Designation / Role</th>
+                  @if (isSuperAdmin()) { <th>Branch</th> }
+                  <th>Contact Phone</th>
+                  <th>Hourly Rate</th>
+                  <th>Shift Hours</th>
+                  <th>Bonus</th>
+                  <th>Deductions</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (emp of employees(); track emp.id) {
+                  <tr>
+                    <td class="col-customer">
+                      <div class="cust-name">{{ emp.fullName }}</div>
+                      <div class="cust-phone">Hired: {{ emp.hireDate | date:'mediumDate' }}</div>
+                    </td>
+                    <td>
+                      <span class="badge-type">{{ emp.role?.title || 'Staff' }}</span>
+                    </td>
+                    @if (isSuperAdmin()) {
+                      <td><span class="badge-type">{{ emp.branch?.name || branchName(emp.branchId) || '—' }}</span></td>
+                    }
+                    <td><strong>{{ formatUkPhone(emp.phone) }}</strong></td>
+                    <td class="col-price"><strong>£{{ emp.hourlyRate }} / hr</strong></td>
+                    <td><strong>{{ emp.assignedShiftHours || 8 }} hrs/shift</strong></td>
+                    <td>
+                      <span class="pay-adj bonus">£{{ staffAdjustments(emp.id).bonus | number:'1.2-2' }}</span>
+                    </td>
+                    <td>
+                      <span class="pay-adj deduct">£{{ staffAdjustments(emp.id).deductions | number:'1.2-2' }}</span>
+                    </td>
+                    <td>
+                      <span class="badge-status"
+                        [class.status-completed]="emp.status === 'ACTIVE'"
+                        [class.status-ready]="emp.status === 'ON_LEAVE'"
+                        [class.status-cancelled]="emp.status === 'INACTIVE'">
+                        {{ emp.status }}
+                      </span>
+                    </td>
+                    <td class="col-actions">
+                      <div class="action-buttons-row">
+                        @if (isSuperAdmin()) {
+                        <button class="btn-act btn-accept" (click)="openLogHoursModal(emp)">Log Hours</button>
+                        <button class="btn-act btn-prep" (click)="payLatestUnpaid(emp)">Pay</button>
+                        <button class="btn-act" (click)="openPayrollHistory(emp)">History</button>
+                        }
+                        <button class="btn-act btn-prep" (click)="openEditEmployeeModal(emp)">Edit</button>
+                        <button class="btn-act btn-reject" (click)="deleteEmployee(emp)">Delete</button>
+                      </div>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+      }
+
+      <!-- TAB: RIDERS MANAGEMENT -->
+      @if (activeTab() === 'riders') {
+        <section class="tab-content">
+          <div class="content-header">
+            <div>
+              <h3>Riders Management</h3>
+              <p class="section-subtitle">Rides completed, COD collected, and delivery orders per rider</p>
+            </div>
+            <button class="btn-add-main" (click)="openAddRiderModal()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="16" y1="11" x2="22" y2="11"/></svg>
+              <span>+ Add Rider</span>
+            </button>
+          </div>
+
+          <div class="rider-kpi-grid">
+            <div class="rider-kpi">
+              <span>Total rides</span>
+              <strong>{{ riderKpis().totalRides }}</strong>
+            </div>
+            <div class="rider-kpi">
+              <span>Completed</span>
+              <strong>{{ riderKpis().completedRides }}</strong>
+            </div>
+            <div class="rider-kpi">
+              <span>Out for delivery</span>
+              <strong>{{ riderKpis().inProgressRides }}</strong>
+            </div>
+            <div class="rider-kpi">
+              <span>COD collected</span>
+              <strong>{{ riderKpis().codCollected | pkr }}</strong>
+            </div>
+          </div>
+
+          <div class="orders-table-wrapper">
+            <table class="orders-table">
+              <thead>
+                <tr>
+                  <th>Rider</th>
+                  @if (isSuperAdmin()) { <th>Branch</th> }
+                  <th>Phone</th>
+                  <th>Rides</th>
+                  <th>Completed</th>
+                  <th>COD collected</th>
+                  <th>COD outstanding</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (rider of riders(); track rider.id) {
+                  <tr>
+                    <td class="col-customer">
+                      <div class="cust-name">{{ rider.fullName }}</div>
+                      <div class="cust-phone">{{ rider.vehicleType }}</div>
+                    </td>
+                    @if (isSuperAdmin()) {
+                      <td><span class="badge-type">{{ rider.branch?.name || branchName(rider.branchId) || '—' }}</span></td>
+                    }
+                    <td><strong>{{ formatUkPhone(rider.phone) }}</strong></td>
+                    <td><strong>{{ riderStats(rider.id)?.totalRides || 0 }}</strong></td>
+                    <td>{{ riderStats(rider.id)?.completedRides || 0 }}</td>
+                    <td class="col-price"><strong>{{ (riderStats(rider.id)?.codCollected || 0) | pkr }}</strong></td>
+                    <td>{{ (riderStats(rider.id)?.codOutstanding || 0) | pkr }}</td>
+                    <td>
+                      <span class="badge-status"
+                        [class.status-completed]="rider.status === 'ACTIVE'"
+                        [class.status-ready]="rider.status === 'ON_LEAVE'"
+                        [class.status-cancelled]="rider.status === 'INACTIVE'">
+                        {{ rider.status }}
+                      </span>
+                    </td>
+                    <td class="col-actions">
+                      <div class="action-buttons-row">
+                        <button class="btn-act btn-accept" (click)="openRiderOrders(rider)">Orders</button>
+                        <button class="btn-act btn-prep" (click)="openEditRiderModal(rider)">Edit</button>
+                        <button class="btn-act btn-reject" (click)="deleteRider(rider)">Delete</button>
+                      </div>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+      }
+
+      <!-- TAB 11: SHIFT HOURS LOGGING & PAYROLL CALCULATOR -->
+      @if (activeTab() === 'payroll') {
+        <section class="tab-content">
+          <div class="content-header">
+            <h3>Time Sheet & Payroll Calculator</h3>
+            <button class="btn-add-main" (click)="openLogHoursModal()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>+ Log Shift Hours & Payout</span>
+            </button>
+          </div>
+
+          <!-- Payroll Logs History Table -->
+          <div class="orders-table-wrapper">
+            <table class="orders-table">
+              <thead>
+                <tr>
+                  <th>Log Date</th>
+                  <th>Employee</th>
+                  <th>Role</th>
+                  <th>Hours Logged</th>
+                  <th>Base Rate</th>
+                  <th>Bonus</th>
+                  <th>Deductions</th>
+                  <th>Total Due (Net)</th>
+                  <th>Payment Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (record of payrollRecords(); track record.id) {
+                  <tr>
+                    <td><strong>{{ record.date | date:'mediumDate' }}</strong></td>
+                    <td class="col-customer">
+                      <div class="cust-name">{{ record.employee?.fullName || 'Staff' }}</div>
+                    </td>
+                    <td><span class="badge-type">{{ record.employee?.role?.title || 'Role' }}</span></td>
+                    <td><strong>{{ record.hoursWorked }} hrs</strong></td>
+                    <td class="col-price">£{{ record.hourlyRateApplied }} / hr</td>
+                    <td><span class="pay-adj bonus">£{{ (record.bonus || 0) | number:'1.2-2' }}</span></td>
+                    <td><span class="pay-adj deduct">£{{ (record.deductions || 0) | number:'1.2-2' }}</span></td>
+                    <td class="col-price"><strong class="highlight-net">£{{ record.netPayable }}</strong></td>
+                    <td>
+                      <span class="badge-status" [class.status-completed]="record.isPaid" [class.status-received]="!record.isPaid">
+                        {{ record.isPaid ? 'PAID' : 'PENDING' }}
+                      </span>
+                      @if (record.isPaid) {
+                        <div class="paid-meta">{{ staffPaymentMethodLabel(record.paymentMethod) }} · {{ record.paidAt | date:'short' }}</div>
+                        @if (record.paidBy) {
+                          <div class="paid-meta">Recorded by {{ record.paidBy }}</div>
+                        }
+                      }
+                    </td>
+                    <td class="col-actions">
+                      <div class="action-buttons-row">
+                        @if (!record.isPaid) {
+                          <button class="btn-act btn-accept" (click)="markPayrollPaid(record)">Record payment</button>
+                        }
+                        <button class="btn-act btn-prep" (click)="openPayrollHistoryFromRecord(record)">View log</button>
+                      </div>
+                    </td>
+                  </tr>
+                } @empty {
+                  <tr>
+                    <td colspan="10" class="empty-table-note">No shift or payment logs yet. Log hours, then record a payment.</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+      }
+
+      <!-- TAB: DISCOUNT COUPONS MANAGEMENT -->
+      @if (activeTab() === 'coupons') {
+        <section class="tab-content">
+          <div class="content-header">
+            <div>
+              <h3>Discount Coupons Management</h3>
+              <p class="subtitle">Admin generated percentage discount coupons (6-character mix of letters and digits)</p>
+            </div>
+            <button class="btn btn-gold" (click)="openCreateCouponModal()">+ Generate New Coupon</button>
+          </div>
+
+          <!-- Search Bar -->
+          <div class="filter-bar">
+            <div class="search-box" style="max-width: 350px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input
+                type="text"
+                placeholder="Search coupon code (e.g. SAVE15)..."
+                [ngModel]="couponSearchQuery()"
+                (ngModelChange)="couponSearchQuery.set($event)"
+              />
+            </div>
+          </div>
+
+          <!-- Coupons Table -->
+          <div class="table-container shadow-card">
+            <table class="orders-table">
+              <thead>
+                <tr>
+                  <th>Coupon Code</th>
+                  <th>Discount Percentage</th>
+                  <th>Min Order Amount</th>
+                  <th>Created Date</th>
+                  <th>Active Status</th>
+                  <th class="text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (coupon of filteredCoupons(); track coupon.id) {
+                  <tr>
+                    <td>
+                      <span class="badge badge-code" style="font-family: monospace; font-size: 1rem; letter-spacing: 1.5px; background: rgba(212,175,55,0.15); color: var(--tw-gold-soft); padding: 4px 10px; border-radius: 6px; border: 1px dashed rgba(212,175,55,0.4);">
+                        {{ coupon.code }}
+                      </span>
+                    </td>
+                    <td>
+                      <span style="font-weight: 700; color: var(--tw-gold); font-size: 1.05rem;">
+                        {{ coupon.discountPercent }}% OFF
+                      </span>
+                    </td>
+                    <td>
+                      {{ coupon.minOrderAmount ? (coupon.minOrderAmount | pkr) : 'No Minimum' }}
+                    </td>
+                    <td>
+                      {{ coupon.createdAt ? (coupon.createdAt | date:'mediumDate') : 'Recently' }}
+                    </td>
+                    <td>
+                      <span [class]="coupon.isActive ? 'status-badge status-active' : 'status-badge status-inactive'">
+                        {{ coupon.isActive ? 'Active' : 'Inactive' }}
+                      </span>
+                    </td>
+                    <td class="col-actions">
+                      <div class="action-buttons-row">
+                        <button class="btn-act btn-accept" (click)="toggleCouponActive(coupon)">
+                          {{ coupon.isActive ? 'Deactivate' : 'Activate' }}
+                        </button>
+                        <button class="btn-act btn-reject" (click)="deleteCoupon(coupon)" title="Permanently delete coupon">
+                          Delete
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                }
+                @if (filteredCoupons().length === 0) {
+                  <tr>
+                    <td colspan="6" class="text-center py-5 muted">
+                      No discount coupons found. Click "+ Generate New Coupon" to create one.
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+      }
+
+      <!-- TAB 9: VISUAL SALES ANALYTICS & CHARTS DASHBOARD -->
+      @if (activeTab() === 'reports') {
+        <section class="tab-content analytics-section">
+          <div class="content-header reports-header-row">
+            <div>
+              <h3>Sales Analytics & Visual Performance Dashboard</h3>
+              <p class="reports-header-sub">Track revenue trends, product ranking, and download official executive PDF reports.</p>
+            </div>
+
+            <div class="reports-actions-group">
+              <div class="period-toggle-pills">
+                <button
+                  type="button"
+                  class="pill-btn"
+                  [class.active]="salesPeriodFilter() === 'ALL'"
+                  (click)="setSalesPeriod('ALL')"
+                >
+                  All Time
+                </button>
+                <button
+                  type="button"
+                  class="pill-btn"
+                  [class.active]="salesPeriodFilter() === 'MONTH'"
+                  (click)="setSalesPeriod('MONTH')"
+                >
+                  Last 30 Days
+                </button>
+                <button
+                  type="button"
+                  class="pill-btn"
+                  [class.active]="salesPeriodFilter() === 'WEEK'"
+                  (click)="setSalesPeriod('WEEK')"
+                >
+                  Last 7 Days
+                </button>
+                <button
+                  type="button"
+                  class="pill-btn"
+                  [class.active]="salesPeriodFilter() === 'TODAY'"
+                  (click)="setSalesPeriod('TODAY')"
+                >
+                  Today
+                </button>
+              </div>
+
+              <div class="pdf-download-buttons">
+                <button
+                  type="button"
+                  class="btn-download-pdf btn-pdf-weekly"
+                  (click)="downloadWeeklyReportPdf()"
+                  title="Download 7-Day Performance PDF Report"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="12" y1="18" x2="12" y2="12"></line>
+                    <line x1="9" y1="15" x2="12" y2="18"></line>
+                    <line x1="15" y1="15" x2="12" y2="18"></line>
+                  </svg>
+                  <span>Weekly Report (PDF)</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="btn-download-pdf btn-pdf-monthly"
+                  (click)="downloadMonthlyReportPdf()"
+                  title="Download 30-Day Executive PDF Report"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="12" y1="18" x2="12" y2="12"></line>
+                    <line x1="9" y1="15" x2="12" y2="18"></line>
+                    <line x1="15" y1="15" x2="12" y2="18"></line>
+                  </svg>
+                  <span>Monthly Report (PDF)</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          @if (liveSalesReport(); as report) {
+            <!-- Top Metric KPI Cards -->
+            <div class="analytics-metrics-grid">
+              <div class="metric-card gold-metric">
+                <div class="metric-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                </div>
+                <div class="metric-body">
+                  <span class="metric-title">Total Gross Sales</span>
+                  <span class="metric-value">{{ report.totalRevenue | pkr }}</span>
+                  <span class="metric-sub">Real-time accumulated revenue</span>
+                </div>
+              </div>
+
+              <div class="metric-card green-metric">
+                <div class="metric-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3dba7e" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </div>
+                <div class="metric-body">
+                  <span class="metric-title">Average Order Value</span>
+                  <span class="metric-value">{{ report.averageOrderValue | pkr }}</span>
+                  <span class="metric-sub">Per completed transaction</span>
+                </div>
+              </div>
+
+              <div class="metric-card blue-metric">
+                <div class="metric-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4da3ff" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                </div>
+                <div class="metric-body">
+                  <span class="metric-title">Order Completion Rate</span>
+                  <span class="metric-value">{{ completionRate() }}%</span>
+                  <span class="metric-sub">{{ report.completedOrders }} of {{ report.totalOrders }} orders</span>
+                </div>
+              </div>
+
+              <div class="metric-card red-metric">
+                <div class="metric-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff8d8d" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+                </div>
+                <div class="metric-body">
+                  <span class="metric-title">Cancelled Orders</span>
+                  <span class="metric-value">{{ report.cancelledOrders }}</span>
+                  <span class="metric-sub">Rejected / Cancelled</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Visual Charts Row 1: Weekly Revenue Bar Chart & Order Type Donut Chart -->
+            <div class="charts-row">
+              <!-- Chart 1: 7-Day Revenue Bar Chart -->
+              <div class="chart-card">
+                <div class="chart-header">
+                  <h4>Weekly Revenue Trend (7-Day Overview)</h4>
+                  <span class="chart-subtitle">Daily sales comparison</span>
+                </div>
+                <div class="bar-chart-container">
+                  <div class="bars-flex">
+                    @for (bar of weeklyRevenueBars(); track bar.day) {
+                      <div class="bar-col">
+                        <span class="bar-value">{{ bar.revenue | pkr }}</span>
+                        <div class="bar-track">
+                          <div class="bar-fill" [style.height.%]="bar.heightPct"></div>
+                        </div>
+                        <span class="bar-label">{{ bar.day }}</span>
+                      </div>
+                    }
+                  </div>
+                </div>
+              </div>
+
+              <!-- Chart 2: Order Type Distribution Donut Chart -->
+              <div class="chart-card">
+                <div class="chart-header">
+                  <h4>Order Type Distribution</h4>
+                  <span class="chart-subtitle">Delivery vs Pickup</span>
+                </div>
+                <div class="donut-chart-container">
+                  <div class="donut-svg-wrapper">
+                    <svg viewBox="0 0 100 100" class="donut-chart-svg">
+                      <circle cx="50" cy="50" r="38" class="donut-bg"></circle>
+                      @if (deliveryPercentage() > 0) {
+                        <circle cx="50" cy="50" r="38" pathLength="100" class="donut-segment segment-delivery"
+                          [style.stroke-dasharray]="deliveryPercentage() + ' 100'"
+                          [style.stroke-dashoffset]="0">
+                        </circle>
+                      }
+                      @if (pickupPercentage() > 0) {
+                        <circle cx="50" cy="50" r="38" pathLength="100" class="donut-segment segment-pickup"
+                          [style.stroke-dasharray]="pickupPercentage() + ' 100'"
+                          [style.stroke-dashoffset]="pickupOffset()">
+                        </circle>
+                      }
+                    </svg>
+                    <div class="donut-center-text">
+                      <span class="donut-total-num">{{ report.totalOrders }}</span>
+                      <span class="donut-total-label">Orders</span>
+                    </div>
+                  </div>
+
+                  <div class="donut-legend">
+                    <div class="legend-item">
+                      <span class="legend-dot gold-dot"></span>
+                      <div class="legend-info">
+                        <span class="legend-name">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 4px;"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                          Delivery
+                        </span>
+                        <span class="legend-val">{{ report.orderTypeBreakdown.DELIVERY || 0 }} ({{ deliveryPercentage() }}%)</span>
+                      </div>
+                    </div>
+
+                    <div class="legend-item">
+                      <span class="legend-dot green-dot"></span>
+                      <div class="legend-info">
+                        <span class="legend-name">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 4px;"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                          Pickup
+                        </span>
+                        <span class="legend-val">{{ report.orderTypeBreakdown.PICKUP || 0 }} ({{ pickupPercentage() }}%)</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Visual Charts Row 2: Top Selling Products Performance Ranking -->
+            <div class="chart-card full-width-chart">
+              <div class="chart-header">
+                <h4>Top Selling Dishes & Products Ranking</h4>
+                <span class="chart-subtitle">Ranked by total units sold & gross revenue</span>
+              </div>
+
+              @if (report.topSellingProducts.length === 0) {
+                <div class="empty-box">No dish sales recorded yet. Placed orders will automatically generate dish rankings!</div>
+              } @else {
+                <div class="ranking-bars-list">
+                  @for (prod of report.topSellingProducts; track prod.productId; let idx = $index) {
+                    <div class="rank-item-row">
+                      <div class="rank-number">#{{ idx + 1 }}</div>
+                      <div class="rank-details">
+                        <div class="rank-title-row">
+                          <span class="rank-name">{{ prod.productName }}</span>
+                          <span class="rank-revenue">{{ prod.totalRevenue | pkr }} ({{ prod.unitsSold }} sold)</span>
+                        </div>
+                        <div class="rank-progress-track">
+                          <div class="rank-progress-fill" [style.width.%]="(prod.unitsSold / report.topSellingProducts[0].unitsSold) * 100"></div>
+                        </div>
+                      </div>
+                    </div>
+                  }
+                </div>
+              }
+            </div>
+          }
+        </section>
+      }
+    </div>
+  </main>
+</div>
+
+<ng-template #liveOrdersTable>
+  <div class="orders-table-wrapper">
+    <table class="orders-table">
+      <thead>
+        <tr>
+          <th>Order</th>
+          <th>Customer</th>
+          <th>Type</th>
+          <th>Items</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th>{{ isSuperAdmin() ? 'Branch' : 'Next step' }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (order of orders(); track order.id) {
+          <tr>
+            <td class="col-num">
+              <button type="button" class="order-id-btn" (click)="openOrderDetails(order)">
+                <strong>{{ order.orderNumber }}</strong>
+                <span class="time-sub">{{ order.createdAt | date:'d MMM, h:mm a' }}</span>
+              </button>
+              <span class="branch-chip" [class.unassigned]="!order.branchId">
+                {{ order.branchId ? branchName(order.branchId) : 'Unassigned' }}
+              </span>
+              <div class="order-tools">
+                <button type="button" class="btn-order-tool" (click)="openOrderDetails(order)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="5" y="3" width="14" height="18" rx="2" />
+                    <path d="M9 8h6M9 12h6M9 16h4" />
+                  </svg>
+                  Details
+                </button>
+                <button type="button" class="btn-order-tool is-receipt" (click)="openReceiptModal(order)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M6 9V3h12v6" />
+                    <path d="M6 18H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1" />
+                    <rect x="6" y="14" width="12" height="7" rx="1" />
+                  </svg>
+                  Receipt
+                </button>
+              </div>
+            </td>
+            <td class="col-customer">
+              <div class="cust-name">{{ order.customer.name || order.customerName || 'Customer' }}</div>
+              <div class="cust-phone">{{ customerPhone(order) }}</div>
+            </td>
+            <td><span class="badge-type">{{ order.orderType }}</span></td>
+            <td class="col-items">
+              <ul class="items-list">
+                @for (item of (isOrderExpanded(order.id) ? (order.items || []) : (order.items || []).slice(0, 2)); track $index) {
+                  <li>
+                    <span class="qty-badge">{{ item.quantity }}x</span>
+                    <span class="item-title">{{ item.productName }}</span>
+                  </li>
+                }
+              </ul>
+              @if ((order.items || []).length > 2) {
+                <button type="button" class="btn-read-more" (click)="toggleOrderExpanded(order.id)">
+                  {{ isOrderExpanded(order.id) ? 'Show less' : ('+' + ((order.items || []).length - 2) + ' more') }}
+                </button>
+              }
+            </td>
+            <td class="col-price"><strong>{{ order.totalAmount | pkr }}</strong></td>
+            <td class="col-status">
+              <span [class]="order.status | orderStatusBadge">{{ order.status | orderStatusLabel }}</span>
+              @if (order.riderName) {
+                <span class="rider-chip">{{ order.riderName }}</span>
+              }
+            </td>
+            <td class="col-next">
+              @if (isSuperAdmin()) {
+                @if (needsBranchAssignment(order)) {
+                  <select class="action-select" (change)="onAssignBranch(order, $any($event.target).value)">
+                    <option value="">Select branch</option>
+                    @for (b of branches(); track b.id) {
+                      <option [value]="b.id">{{ b.name }}</option>
+                    }
+                  </select>
+                } @else {
+                  <span class="next-idle">{{ order.branchId ? ('Sent to ' + branchName(order.branchId)) : 'Unassigned' }}</span>
+                }
+              } @else if (order.status === 'RECEIVED') {
+                <button type="button" class="btn-act btn-accept" (click)="updateStatus(order, 'PREPARING')">Start preparing</button>
+              } @else if (order.status === 'PREPARING') {
+                <button type="button" class="btn-act btn-prep" (click)="updateStatus(order, 'READY')">Mark ready</button>
+              } @else if (order.status === 'READY' && order.orderType === 'DELIVERY' && !order.riderId) {
+                <select class="action-select" (change)="onAssignRider(order, $any($event.target).value)">
+                  <option value="">Select rider</option>
+                  @for (r of ridersForOrder(order); track r.id) {
+                    <option [value]="r.id">{{ r.fullName }}</option>
+                  }
+                </select>
+              } @else if (order.status === 'READY' && order.orderType === 'DELIVERY') {
+                <button type="button" class="btn-act btn-ready" (click)="updateStatus(order, 'OUT_FOR_DELIVERY')">Send for delivery</button>
+              } @else if (order.status === 'READY') {
+                <button type="button" class="btn-act btn-accept" (click)="updateStatus(order, 'COMPLETED')">Complete pickup</button>
+              } @else if (order.status === 'OUT_FOR_DELIVERY') {
+                <button type="button" class="btn-act btn-accept" (click)="updateStatus(order, 'COMPLETED')">Mark delivered</button>
+              } @else {
+                <span class="next-idle">Done</span>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</ng-template>
+
+<!-- CUISINE MODAL -->
+@if (showCuisineModal()) {
+  <div class="modal-backdrop" (click)="closeCuisineModal()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>{{ editingCuisine() ? 'Edit Cuisine' : 'Add New Cuisine' }}</h3>
+        <button class="btn-close" (click)="closeCuisineModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Cuisine Name *</label>
+          <input type="text" [ngModel]="cuisineForm().name" (ngModelChange)="updateCuisineForm('name', $event)" placeholder="e.g. Italian, Mexican, Asian Fusion" />
+        </div>
+        <div class="form-group">
+          <label>Display Order Index</label>
+          <input type="number" min="1" step="1" [ngModel]="cuisineForm().displayOrder" (ngModelChange)="updateCuisineForm('displayOrder', $event)" />
+        </div>
+        <div class="form-group">
+          <label>Upload Cuisine Image (JPG, PNG or WebP) *</label>
+          <div class="image-upload-wrapper">
+            @if (cuisineForm().imageUrl) {
+              <div class="image-preview-box">
+                <img [src]="cuisineForm().imageUrl" alt="Cuisine Preview" class="upload-preview-img" (error)="onImgError($event)" />
+              </div>
+            }
+            <input type="file" accept="image/png, image/jpeg, image/jpg, image/webp" (change)="onCuisineImageSelected($event)" class="file-picker-input" />
+            <input type="text" [ngModel]="cuisineForm().imageUrl" (ngModelChange)="updateCuisineForm('imageUrl', $event)" placeholder="Or paste image URL (https://... or /uploads/...)" class="file-picker-input" style="margin-top: 8px;" />
+            <span class="file-hint">Select an image file from your device or paste an image URL</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>
+            <input type="checkbox" [ngModel]="cuisineForm().isActive" (ngModelChange)="updateCuisineForm('isActive', $event)" />
+            Active on Public Customer Site
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" (click)="closeCuisineModal()">Cancel</button>
+        <button class="btn-save" (click)="saveCuisine()">{{ editingCuisine() ? 'Save Changes' : 'Create Cuisine' }}</button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- CATEGORY MODAL -->
+@if (showCategoryModal()) {
+  <div class="modal-backdrop" (click)="closeCategoryModal()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>{{ editingCategory() ? 'Edit Category' : 'Add New Category' }}</h3>
+        <button class="btn-close" (click)="closeCategoryModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Parent Cuisine *</label>
+          <select [ngModel]="categoryForm().cuisineId" (ngModelChange)="updateCategoryForm('cuisineId', $event)">
+            @for (c of cuisines(); track c.id) {
+              <option [value]="c.id">{{ c.name }}</option>
+            }
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Category Name *</label>
+          <input type="text" [ngModel]="categoryForm().name" (ngModelChange)="updateCategoryForm('name', $event)" placeholder="e.g. Pasta, Desserts, Starters" />
+        </div>
+        <div class="form-group">
+          <label>Upload Category Image (JPG, PNG or WebP) *</label>
+          <div class="image-upload-wrapper">
+            @if (categoryForm().imageUrl) {
+              <div class="image-preview-box">
+                <img [src]="categoryForm().imageUrl" alt="Category Preview" class="upload-preview-img" (error)="onImgError($event)" />
+              </div>
+            }
+            <input type="file" accept="image/png, image/jpeg, image/jpg, image/webp" (change)="onCategoryImageSelected($event)" class="file-picker-input" />
+            <input type="text" [ngModel]="categoryForm().imageUrl" (ngModelChange)="updateCategoryForm('imageUrl', $event)" placeholder="Or paste image URL (https://... or /uploads/...)" class="file-picker-input" style="margin-top: 8px;" />
+            <span class="file-hint">Select an image file from your device or paste an image URL</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea rows="2" [ngModel]="categoryForm().description" (ngModelChange)="updateCategoryForm('description', $event)"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" (click)="closeCategoryModal()">Cancel</button>
+        <button class="btn-save" (click)="saveCategory()">{{ editingCategory() ? 'Save Changes' : 'Create Category' }}</button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- MENU ITEM MODAL (WITH ALLERGENS FIELD & CASCADING DROPDOWNS) -->
+@if (showProductModal()) {
+  <div class="modal-backdrop" (click)="closeProductModal()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>{{ editingProduct() ? 'Edit Menu Item' : 'Add New Menu Item' }}</h3>
+        <button class="btn-close" (click)="closeProductModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label>1. Select Cuisine *</label>
+            <select [ngModel]="productForm().cuisineId" (ngModelChange)="onProductCuisineChange($event)">
+              @for (c of cuisines(); track c.id) {
+                <option [value]="c.id">{{ c.name }}</option>
+              }
+            </select>
+          </div>
+          <div class="form-group">
+            <div class="form-label-row">
+              <label>2. Select Category (Scoped to Cuisine) *</label>
+              @if (!isCreatingNewCategory()) {
+                <button type="button" class="btn-toggle-inline" (click)="toggleNewCategoryMode(true)" title="Add new category">
+                  + New Category
+                </button>
+              } @else {
+                <button type="button" class="btn-toggle-inline" (click)="toggleNewCategoryMode(false)" title="Back to existing categories">
+                  ← Choose Existing
+                </button>
+              }
+            </div>
+
+            @if (!isCreatingNewCategory()) {
+              <select [ngModel]="productForm().categoryId" (ngModelChange)="onProductCategoryDropdownChange($event)">
+                @if (filteredCategoriesForProduct().length === 0) {
+                  <option value="" disabled>No categories for this cuisine</option>
+                }
+                @for (cat of filteredCategoriesForProduct(); track cat.id) {
+                  <option [value]="cat.id">{{ cat.name }}</option>
+                }
+                <option value="__NEW__">➕ + Create New Category...</option>
+              </select>
+            } @else {
+              <div class="new-category-input-group">
+                <input
+                  type="text"
+                  [ngModel]="newCategoryName()"
+                  (ngModelChange)="newCategoryName.set($event)"
+                  placeholder="Enter new category name (e.g. Rice Bowls, Specials)"
+                />
+                <span class="field-hint">
+                  Will be automatically created under {{ getCuisineName(productForm().cuisineId) || 'selected cuisine' }}.
+                </span>
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Product Name *</label>
+            <input type="text" [ngModel]="productForm().name" (ngModelChange)="updateStockForm('name', $event)" placeholder="e.g. Wagyu Bulgogi" />
+          </div>
+          <div class="form-group">
+            <label>Price (£) *</label>
+            <input type="number" min="0.01" step="0.01" [ngModel]="productForm().price" (ngModelChange)="updateStockForm('price', $event)" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Allergens / Allergies Warnings (comma separated)</label>
+          <input type="text" [ngModel]="productForm().allergens" (ngModelChange)="updateStockForm('allergens', $event)" placeholder="e.g. Soy, Gluten, Nuts, Eggs, Dairy, Shellfish, Sesame" />
+        </div>
+
+        <div class="form-group">
+          <label>Upload Dish Image (JPG, PNG or WebP) *</label>
+          <div class="image-upload-wrapper">
+            @if (productForm().imageUrl) {
+              <div class="image-preview-box">
+                <img [src]="productForm().imageUrl" alt="Dish Preview" class="upload-preview-img" (error)="onImgError($event)" />
+              </div>
+            }
+            <input type="file" accept="image/png, image/jpeg, image/jpg, image/webp" (change)="onProductImageSelected($event)" class="file-picker-input" />
+            <input type="text" [ngModel]="productForm().imageUrl" (ngModelChange)="updateStockForm('imageUrl', $event)" placeholder="Or paste image URL (https://... or /uploads/...)" class="file-picker-input" style="margin-top: 8px;" />
+            <span class="file-hint">Select an image file from your device or paste an image URL</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Description</label>
+          <textarea rows="3" [ngModel]="productForm().description" (ngModelChange)="updateStockForm('description', $event)"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Ingredients (shown to customers)</label>
+          @for (ing of productForm().customIngredients; track $index) {
+            <div class="option-row">
+              <input type="text" [ngModel]="ing.name" (ngModelChange)="updateProductIngredient($index, 'name', $event)" placeholder="e.g. Chicken, Garlic, Rice" />
+              <label class="inline-check">
+                <input type="checkbox" [ngModel]="ing.defaultIncluded !== false" (ngModelChange)="updateProductIngredient($index, 'defaultIncluded', $event)" />
+                Default
+              </label>
+              <label class="inline-check">
+                <input type="checkbox" [ngModel]="ing.removable !== false" (ngModelChange)="updateProductIngredient($index, 'removable', $event)" />
+                Removable
+              </label>
+              <button type="button" class="btn-close" (click)="removeProductIngredient($index)">✕</button>
+            </div>
+          }
+          <button type="button" class="btn-cancel" (click)="addProductIngredient()">+ Add ingredient</button>
+        </div>
+
+        <div class="form-group">
+          <label>Variants (required on order, e.g. Chicken / Beef)</label>
+          @for (opt of productForm().customVariants; track opt.id) {
+            <div class="option-row">
+              <input type="text" [ngModel]="opt.name" (ngModelChange)="updateProductVariant($index, 'name', $event)" placeholder="e.g. Chicken" />
+              <input type="number" min="0" step="0.01" [ngModel]="opt.priceDelta" (ngModelChange)="updateProductVariant($index, 'priceDelta', $event)" placeholder="+ £" />
+              <button type="button" class="btn-close" (click)="removeProductVariant($index)">✕</button>
+            </div>
+          }
+          <button type="button" class="btn-cancel" (click)="addProductVariant()">+ Add variant</button>
+        </div>
+
+        <div class="form-group">
+          <label>Add-ons (optional extras)</label>
+          @for (opt of productForm().customAddOns; track opt.id) {
+            <div class="option-row">
+              <input type="text" [ngModel]="opt.name" (ngModelChange)="updateProductAddOn($index, 'name', $event)" placeholder="e.g. Extra cheese" />
+              <input type="number" min="0" step="0.01" [ngModel]="opt.priceDelta" (ngModelChange)="updateProductAddOn($index, 'priceDelta', $event)" placeholder="+ £" />
+              <button type="button" class="btn-close" (click)="removeProductAddOn($index)">✕</button>
+            </div>
+          }
+          <button type="button" class="btn-cancel" (click)="addProductAddOn()">+ Add extra</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" (click)="closeProductModal()">Cancel</button>
+        <button class="btn-save" (click)="saveProduct()">{{ editingProduct() ? 'Save Changes' : 'Create Item' }}</button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- KITCHEN INGREDIENTS MODAL -->
+@if (showIngredientModal()) {
+  <div class="modal-backdrop" (click)="closeIngredientModal()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>{{ editingIngredient() ? 'Edit Kitchen Supply' : 'Add Kitchen Supply' }}</h3>
+        <button class="btn-close" (click)="closeIngredientModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Supply / Ingredient Name *</label>
+            <input type="text" [ngModel]="ingredientForm().name" (ngModelChange)="updateIngredientForm('name', $event)" placeholder="e.g. Boba Tapioca Pearls" />
+          </div>
+          <div class="form-group">
+            <label>Category *</label>
+            <input
+              type="text"
+              list="ingredient-categories-list"
+              [ngModel]="ingredientForm().category"
+              (ngModelChange)="updateIngredientForm('category', $event)"
+              placeholder="e.g. Beverage Base, Produce, Meat"
+            />
+            <datalist id="ingredient-categories-list">
+              @for (cat of availableIngredientCategoryFilters(); track cat) {
+                <option [value]="cat"></option>
+              }
+            </datalist>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Stock Quantity *</label>
+            <input type="number" min="0" step="0.01" [ngModel]="ingredientForm().stockQuantity" (ngModelChange)="updateIngredientForm('stockQuantity', $event)" />
+          </div>
+          <div class="form-group">
+            <label>Unit (kg, packs, liters, etc.) *</label>
+            <input type="text" [ngModel]="ingredientForm().unit" (ngModelChange)="updateIngredientForm('unit', $event)" placeholder="e.g. packs" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Low Stock Warning Threshold</label>
+            <input type="number" [ngModel]="ingredientForm().lowStockThreshold" (ngModelChange)="updateIngredientForm('lowStockThreshold', $event)" />
+          </div>
+          <div class="form-group">
+            <label>Cost / Unit (£)</label>
+            <input type="number" min="0" step="0.01" [ngModel]="ingredientForm().costPerUnit" (ngModelChange)="updateIngredientForm('costPerUnit', $event)" />
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" (click)="closeIngredientModal()">Cancel</button>
+        <button class="btn-save" (click)="saveIngredient()">{{ editingIngredient() ? 'Save Changes' : 'Create Supply' }}</button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- DYNAMIC STAFF ROLE MODAL -->
+@if (showStaffRoleModal()) {
+  <div class="modal-backdrop" (click)="closeStaffRoleModal()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>{{ editingStaffRole() ? 'Edit Staff Role' : 'Create Custom Staff Role' }}</h3>
+        <button class="btn-close" (click)="closeStaffRoleModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Job Designation / Role Title *</label>
+          <input type="text" [ngModel]="staffRoleForm().title" (ngModelChange)="updateStaffRoleForm('title', $event)" placeholder="e.g. Sweeper, Dishwasher, Sous Chef, Delivery Rider" />
+        </div>
+        <div class="form-group">
+          <label>Default Base Hourly Rate (£ / hr) *</label>
+          <input type="number" [ngModel]="staffRoleForm().defaultHourlyRate" (ngModelChange)="updateStaffRoleForm('defaultHourlyRate', $event)" />
+        </div>
+        <div class="form-group">
+          <label>Job Description & Responsibilities</label>
+          <textarea rows="2" [ngModel]="staffRoleForm().description" (ngModelChange)="updateStaffRoleForm('description', $event)" placeholder="Responsibilities for this role..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" (click)="closeStaffRoleModal()">Cancel</button>
+        <button class="btn-save" (click)="saveStaffRole()">{{ editingStaffRole() ? 'Save Changes' : 'Create Role' }}</button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- EMPLOYEE PROFILE MODAL -->
+@if (showEmployeeModal()) {
+  <div class="modal-backdrop" (click)="closeEmployeeModal()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>{{ editingEmployee() ? 'Edit Employee Profile' : 'Add Employee Profile' }}</h3>
+        <button class="btn-close" (click)="closeEmployeeModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" [ngModel]="employeeForm().fullName" (ngModelChange)="updateEmployeeForm('fullName', $event)" placeholder="e.g. John Doe" />
+          </div>
+          <div class="form-group">
+            <label>Contact Phone *</label>
+            <div class="phone-input-wrap">
+              <span class="phone-prefix-tag">+44</span>
+              <input type="text" [ngModel]="stripUkPhonePrefix(employeeForm().phone)" (ngModelChange)="updateEmployeePhone($event)" placeholder="7123 456789" />
+            </div>
+          </div>
+        </div>
+
+        @if (isSuperAdmin()) {
+        <div class="form-group">
+          <label>Branch *</label>
+          <select [ngModel]="employeeForm().branchId" (ngModelChange)="updateEmployeeForm('branchId', $event)">
+            @for (branch of branches(); track branch.id) {
+              <option [value]="branch.id">{{ branch.name }}</option>
+            }
+          </select>
+        </div>
+        }
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Assign Dynamic Role *</label>
+            <select [ngModel]="employeeForm().roleId" (ngModelChange)="onEmployeeRoleSelect($event)">
+              @for (r of staffRoles(); track r.id) {
+                <option [value]="r.id">{{ r.title }} (Base £{{ r.defaultHourlyRate }}/hr)</option>
+              }
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Hourly Wage Rate (£ / hr) *</label>
+            <input type="number" [ngModel]="employeeForm().hourlyRate" (ngModelChange)="updateEmployeeForm('hourlyRate', $event)" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Assigned Shift Hours / Day</label>
+            <input type="number" [ngModel]="employeeForm().assignedShiftHours" (ngModelChange)="updateEmployeeForm('assignedShiftHours', $event)" />
+          </div>
+          <div class="form-group">
+            <label>Employment Status</label>
+            <select [ngModel]="employeeForm().status" (ngModelChange)="updateEmployeeForm('status', $event)">
+              <option value="ACTIVE">Active</option>
+              <option value="ON_LEAVE">On Leave</option>
+              <option value="INACTIVE">Inactive</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Hire Date</label>
+          <input
+            type="date"
+            [ngModel]="employeeForm().hireDate"
+            (ngModelChange)="updateEmployeeForm('hireDate', $event)"
+            [min]="minHireDate"
+            [max]="maxHireDate()"
+          />
+          <span class="field-hint">Hire date must be between 2010 and today ({{ maxHireDate() }}).</span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" (click)="closeEmployeeModal()">Cancel</button>
+        <button class="btn-save" (click)="saveEmployee()">{{ editingEmployee() ? 'Save Changes' : 'Add Employee' }}</button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- RIDER PROFILE MODAL -->
+@if (showRiderModal()) {
+  <div class="modal-backdrop" (click)="closeRiderModal()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>{{ editingRider() ? 'Edit Rider' : 'Add Rider' }}</h3>
+        <button class="btn-close" (click)="closeRiderModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" [ngModel]="riderForm().fullName" (ngModelChange)="updateRiderForm('fullName', $event)" placeholder="e.g. Usman Tariq" />
+          </div>
+          <div class="form-group">
+            <label>Contact Phone *</label>
+            <div class="phone-input-wrap">
+              <span class="phone-prefix-tag">+44</span>
+              <input type="text" [ngModel]="stripUkPhonePrefix(riderForm().phone)" (ngModelChange)="updateRiderPhone($event)" placeholder="7123 456789" />
+            </div>
+          </div>
+        </div>
+        @if (isSuperAdmin()) {
+        <div class="form-group">
+          <label>Branch *</label>
+          <select [ngModel]="riderForm().branchId" (ngModelChange)="updateRiderForm('branchId', $event)">
+            @for (branch of branches(); track branch.id) {
+              <option [value]="branch.id">{{ branch.name }}</option>
+            }
+          </select>
+        </div>
+        }
+        <div class="form-row">
+          <div class="form-group">
+            <label>Vehicle</label>
+            <select [ngModel]="riderForm().vehicleType" (ngModelChange)="updateRiderForm('vehicleType', $event)">
+              <option value="SCOOTER">Scooter</option>
+              <option value="MOTORBIKE">Motorbike</option>
+              <option value="BICYCLE">Bicycle</option>
+              <option value="CAR">Car</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Status</label>
+            <select [ngModel]="riderForm().status" (ngModelChange)="updateRiderForm('status', $event)">
+              <option value="ACTIVE">Active</option>
+              <option value="ON_LEAVE">On Leave</option>
+              <option value="INACTIVE">Inactive</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Notes</label>
+          <textarea rows="2" [ngModel]="riderForm().notes" (ngModelChange)="updateRiderForm('notes', $event)" placeholder="Shift notes, coverage area..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" (click)="closeRiderModal()">Cancel</button>
+        <button class="btn-save" (click)="saveRider()">{{ editingRider() ? 'Save Changes' : 'Add Rider' }}</button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- SHIFT HOURS & LIVE PAYROLL CALCULATOR MODAL -->
+@if (showLogHoursModal()) {
+  <div class="modal-backdrop" (click)="closeLogHoursModal()">
+    <div class="modal-card modal-lg" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Log Shift Hours & Live Wage Calculator</h3>
+        <button class="btn-close" (click)="closeLogHoursModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Select Employee *</label>
+            <select [ngModel]="logHoursForm().employeeId" (ngModelChange)="onLogHoursEmployeeChange($event)">
+              @for (emp of employees(); track emp.id) {
+                <option [value]="emp.id">{{ emp.fullName }} ({{ emp.role?.title || 'Staff' }})</option>
+              }
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Log Date *</label>
+            <input
+              type="date"
+              [ngModel]="logHoursForm().date"
+              (ngModelChange)="updateLogHoursForm('date', $event)"
+              [min]="minHireDate"
+              [max]="maxHireDate()"
+            />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Actual Hours Worked *</label>
+            <input type="number" min="0" step="0.25" [ngModel]="logHoursForm().hoursWorked" (ngModelChange)="updateLogHoursForm('hoursWorked', $event)" (keydown)="blockNegativeKey($event)" />
+          </div>
+          <div class="form-group">
+            <label>Hourly Rate Applied (£ / hr) *</label>
+            <input type="number" min="0" step="0.01" [ngModel]="logHoursForm().hourlyRateApplied" (ngModelChange)="updateLogHoursForm('hourlyRateApplied', $event)" (keydown)="blockNegativeKey($event)" />
+          </div>
+        </div>
+
+        <div class="pay-adjust-grid">
+          <div class="pay-adjust-card bonus-card">
+            <span class="pay-adjust-label">Bonus</span>
+            <div class="money-input">
+              <span>£</span>
+              <input
+                type="number"
+                min="0"
+                step="0.01"
+                inputmode="decimal"
+                [ngModel]="logHoursForm().bonus"
+                (ngModelChange)="updateLogHoursForm('bonus', $event)"
+                (keydown)="blockNegativeKey($event)"
+                placeholder="0.00"
+              />
+            </div>
+            <small>Overtime or extra pay. Cannot go below £0.00.</small>
+          </div>
+          <div class="pay-adjust-card deduct-card">
+            <span class="pay-adjust-label">Deductions</span>
+            <div class="money-input">
+              <span>£</span>
+              <input
+                type="number"
+                min="0"
+                step="0.01"
+                inputmode="decimal"
+                [ngModel]="logHoursForm().deductions"
+                (ngModelChange)="updateLogHoursForm('deductions', $event)"
+                (keydown)="blockNegativeKey($event)"
+                placeholder="0.00"
+              />
+            </div>
+            <small>Absences or adjustments. Cannot go below £0.00.</small>
+          </div>
+        </div>
+
+        <div class="live-calculator-box">
+          <div class="calc-header">
+            <span>Live payout</span>
+          </div>
+          <div class="calc-formula-row">
+            <span class="calc-term">Base £{{ ((logHoursForm().hourlyRateApplied || 0) * (logHoursForm().hoursWorked || 0)) | number:'1.2-2' }}</span>
+            <span class="calc-term bonus-term">+ Bonus £{{ (logHoursForm().bonus || 0) | number:'1.2-2' }}</span>
+            <span class="calc-term deduct-term">- Deductions £{{ (logHoursForm().deductions || 0) | number:'1.2-2' }}</span>
+          </div>
+          <div class="calc-result-row">
+            <span class="calc-result-label">Net payable</span>
+            <span class="calc-result-val">£{{ liveCalculatedNetPayable() | number:'1.2-2' }}</span>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top: 1rem;">
+          <label>Shift Notes & Notes</label>
+          <textarea rows="2" [ngModel]="logHoursForm().notes" (ngModelChange)="updateLogHoursForm('notes', $event)" placeholder="e.g. Overtime shift during peak weekend lunch..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" (click)="closeLogHoursModal()">Cancel</button>
+        <button class="btn-save" [disabled]="savingWorkLog()" (click)="saveWorkLog()">{{ savingWorkLog() ? 'Saving…' : 'Save work log' }}</button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- RECORD STAFF PAYMENT -->
+@if (showPayStaffModal() && payingRecord(); as payRecord) {
+  <div class="modal-backdrop pay-modal-stack" (click)="closePayStaffModal()">
+    <div class="modal-card pay-staff-card" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <p class="modal-kicker">Staff payment</p>
+          <h3>Record payout</h3>
+          <p class="modal-subtitle">This is saved to the employee payment history.</p>
+        </div>
+        <button class="btn-close" type="button" (click)="closePayStaffModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="pay-summary">
+          <div>
+            <span>Employee</span>
+            <strong>{{ payRecord.employee?.fullName || 'Staff' }}</strong>
+          </div>
+          <div>
+            <span>Role</span>
+            <strong>{{ payRecord.employee?.role?.title || '—' }}</strong>
+          </div>
+          <div>
+            <span>Shift date</span>
+            <strong>{{ payRecord.date | date:'mediumDate' }}</strong>
+          </div>
+          <div>
+            <span>Hours</span>
+            <strong>{{ payRecord.hoursWorked }} hrs × £{{ payRecord.hourlyRateApplied }}</strong>
+          </div>
+          <div>
+            <span>Bonus</span>
+            <strong>£{{ payRecord.bonus || 0 }}</strong>
+          </div>
+          <div>
+            <span>Deductions</span>
+            <strong>£{{ payRecord.deductions || 0 }}</strong>
+          </div>
+        </div>
+        <div class="pay-net">
+          <span>Amount to pay</span>
+          <strong>{{ payRecord.netPayable | pkr }}</strong>
+        </div>
+        <div class="form-group">
+          <label>Payment method</label>
+          <select [ngModel]="payStaffForm().paymentMethod" (ngModelChange)="updatePayStaffForm('paymentMethod', $event)">
+            <option value="CASH">Cash</option>
+            <option value="BANK_TRANSFER">Bank transfer</option>
+            <option value="REVOLUT">Revolut</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Reference / notes</label>
+          <textarea
+            rows="2"
+            [ngModel]="payStaffForm().notes"
+            (ngModelChange)="updatePayStaffForm('notes', $event)"
+            placeholder="Optional: envelope number, transfer reference, who collected..."
+          ></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" type="button" (click)="closePayStaffModal()">Cancel</button>
+        <button class="btn-save" type="button" [disabled]="payingStaff()" (click)="confirmStaffPayment()">
+          {{ payingStaff() ? 'Saving…' : 'Confirm payment' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- STAFF PAYMENT HISTORY -->
+@if (showPayrollHistoryModal() && historyEmployee(); as histEmp) {
+  <div class="modal-backdrop" (click)="closePayrollHistory()">
+    <div class="modal-card pay-history-card" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <p class="modal-kicker">Payment history</p>
+          <h3>{{ histEmp.fullName }}</h3>
+          <p class="modal-subtitle">{{ histEmp.role?.title || 'Staff' }} · every logged shift and payout is stored</p>
+        </div>
+        <button class="btn-close" type="button" (click)="closePayrollHistory()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="history-totals">
+          <div>
+            <span>Paid</span>
+            <strong>{{ historyTotals().paid | pkr }}</strong>
+          </div>
+          <div>
+            <span>Outstanding</span>
+            <strong>{{ historyTotals().pending | pkr }}</strong>
+          </div>
+        </div>
+        @if (historyRecords().length) {
+          <div class="history-list">
+            @for (row of historyRecords(); track row.id) {
+              <article class="history-row" [class.is-paid]="row.isPaid">
+                <div>
+                  <strong>{{ row.date | date:'mediumDate' }}</strong>
+                  <p>{{ row.hoursWorked }} hrs · £{{ row.hourlyRateApplied }}/hr</p>
+                  <p>Bonus £{{ (row.bonus || 0) | number:'1.2-2' }} · Deductions £{{ (row.deductions || 0) | number:'1.2-2' }}</p>
+                  @if (row.notes) {
+                    <p class="history-note">{{ row.notes }}</p>
+                  }
+                </div>
+                <div class="history-pay">
+                  <strong>{{ row.netPayable | pkr }}</strong>
+                  @if (row.isPaid) {
+                    <span class="badge-status status-completed">PAID</span>
+                    <span>Paid {{ row.paidAt | date:'medium' }}</span>
+                    <span>{{ staffPaymentMethodLabel(row.paymentMethod) }}{{ row.paidBy ? ' · ' + row.paidBy : '' }}</span>
+                  } @else {
+                    <span class="badge-status status-received">PENDING</span>
+                    <button type="button" class="btn-act btn-accept" (click)="markPayrollPaid(row)">Pay now</button>
+                  }
+                </div>
+              </article>
+            }
+          </div>
+        } @else {
+          <p class="empty-table-note">No hours or payments stored for this employee yet.</p>
+        }
+      </div>
+    </div>
+  </div>
+}
+
+<!-- DUAL-MODE PRINTABLE ORDER RECEIPT MODAL (CHEF KITCHEN TICKET & CUSTOMER / RIDER COPY) -->
+@if (showReceiptModal() && selectedReceiptOrder(); as rOrder) {
+  <div class="modal-backdrop receipt-backdrop" (click)="closeReceiptModal()">
+    <div class="modal-card receipt-modal-card" (click)="$event.stopPropagation()">
+      
+      <!-- Top Action Toolbar (Hidden during print) -->
+      <div class="modal-header receipt-modal-header no-print">
+        <div class="receipt-mode-toggles">
+          <button class="btn-mode-toggle" [class.active]="receiptMode() === 'CUSTOMER'" (click)="setReceiptMode('CUSTOMER')">
+            Customer / rider copy
+          </button>
+          <button class="btn-mode-toggle" [class.active]="receiptMode() === 'KITCHEN'" (click)="setReceiptMode('KITCHEN')">
+            Kitchen ticket
+          </button>
+        </div>
+
+        <div class="receipt-top-actions">
+          <button class="btn-print-primary" (click)="printReceipt()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Print Ticket
+          </button>
+          <button class="btn-close" (click)="closeReceiptModal()">✕</button>
+        </div>
+      </div>
+
+      <!-- Printable Thermal Paper Sheet -->
+      <div class="modal-body receipt-modal-body">
+        <div class="printable-receipt-sheet" [class.kitchen-sheet]="receiptMode() === 'KITCHEN'">
+          
+          <!-- KITCHEN CHEF TICKET MODE -->
+          @if (receiptMode() === 'KITCHEN') {
+            <div class="ticket-header">
+              <span class="ticket-badge">*** KITCHEN ORDER TICKET ***</span>
+              <h2 class="ticket-order-num">#{{ rOrder.orderNumber }}</h2>
+              <div class="ticket-meta-row">
+                <span class="ticket-type-pill" [class.pill-delivery]="rOrder.orderType === 'DELIVERY'">
+                  {{ rOrder.orderType }}
+                </span>
+                <span class="ticket-time">{{ rOrder.createdAt | date:'shortTime' }}</span>
+              </div>
+            </div>
+
+            <div class="ticket-divider"></div>
+
+            <div class="ticket-items-section">
+              <h4 class="section-heading">CHEF KITCHEN PREPARATION GUIDE</h4>
+              <ul class="ticket-items-list">
+                @for (item of (rOrder.items || []); track $index) {
+                  <li class="ticket-item">
+                    <div class="item-qty-name">
+                      <span class="qty-badge">{{ item.quantity }}x</span>
+                      <strong class="item-title">{{ item.productName }}</strong>
+                    </div>
+
+                    <!-- Dish Description / Recipe & Ingredients Guide for Chef -->
+                    @if (getProductDescription(item.productId); as desc) {
+                      <div class="item-recipe-desc">
+                        <em>{{ desc }}</em>
+                      </div>
+                    }
+
+                    <!-- Selected Options & Customizations -->
+                    @if (item.selectedOptions && item.selectedOptions.length > 0) {
+                      <div class="item-options-list">
+                        <strong>Customizations:</strong>
+                        @for (opt of item.selectedOptions; track $index) {
+                          <span class="opt-tag">• {{ opt.groupTitle }}: {{ opt.optionName }}</span>
+                        }
+                      </div>
+                    }
+
+                    <!-- Customer Cooking & Preparation Notes -->
+                    @if (item.notes) {
+                      <div class="item-note">
+                        <strong>Customer note:</strong> {{ item.notes }}
+                      </div>
+                    }
+                  </li>
+                }
+              </ul>
+            </div>
+
+            @if (rOrder.customer.notes || rOrder.notes) {
+              <div class="ticket-divider"></div>
+              <div class="kitchen-special-notes">
+                <strong>CHEF SPECIAL INSTRUCTIONS:</strong>
+                <p>{{ rOrder.customer.notes || rOrder.notes }}</p>
+              </div>
+            }
+
+            <div class="ticket-divider"></div>
+            <div class="ticket-footer">
+              <span>Top Wok Kitchen Display System</span>
+            </div>
+          }
+
+          <!-- CUSTOMER / RIDER COPY MODE -->
+          @else {
+            <div class="receipt-brand-header">
+              <img src="images/top-wok-logo.png" alt="Top Wok Logo" class="receipt-logo" />
+              <h2>TOP WOK RESTAURANT</h2>
+              <p class="brand-subtext">Authentic Asian Cuisine · Farnborough</p>
+              <p class="brand-contact">Tel: +44 1235 611707 · info@topwokfarnborough.uk</p>
+            </div>
+
+            <div class="receipt-divider">================================</div>
+
+            <div class="receipt-info-block">
+              <div class="info-row">
+                <span>Order Number:</span>
+                <strong>{{ rOrder.orderNumber }}</strong>
+              </div>
+              <div class="info-row">
+                <span>Date & Time:</span>
+                <span>{{ rOrder.createdAt | date:'medium' }}</span>
+              </div>
+              <div class="info-row">
+                <span>Order Type:</span>
+                <strong class="type-highlight">{{ rOrder.orderType }}</strong>
+              </div>
+              <div class="info-row">
+                <span>Payment Method:</span>
+                <span>{{ rOrder.paymentMethod }}</span>
+              </div>
+            </div>
+
+            <div class="receipt-divider">--------------------------------</div>
+
+            <div class="receipt-customer-block">
+              <h4>CUSTOMER / DELIVERY DETAILS:</h4>
+              <p><strong>Name:</strong> {{ rOrder.customer.name || rOrder.customerName || 'Valued Customer' }}</p>
+              <p><strong>Phone:</strong> {{ customerPhone(rOrder) }}</p>
+              @if (rOrder.orderType === 'DELIVERY' && (rOrder.customer.deliveryAddress || rOrder.deliveryAddress)) {
+                <p><strong>Delivery Address:</strong> {{ rOrder.customer.deliveryAddress || rOrder.deliveryAddress }}</p>
+              }
+            </div>
+
+            <div class="receipt-divider">================================</div>
+
+            <table class="receipt-items-table">
+              <thead>
+                <tr>
+                  <th class="th-qty">Qty</th>
+                  <th class="th-name">Item</th>
+                  <th class="th-price">Amount</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (item of (rOrder.items || []); track $index) {
+                  <tr>
+                    <td class="td-qty">{{ item.quantity }}x</td>
+                    <td class="td-name">
+                      {{ item.productName }}
+                      @if (item.notes) { <div class="item-subnote">({{ item.notes }})</div> }
+                    </td>
+                    <td class="td-price">{{ item.itemTotal | pkr }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+
+            <div class="receipt-divider">--------------------------------</div>
+
+            <div class="receipt-totals-block">
+              <div class="total-row">
+                <span>Subtotal:</span>
+                <span>{{ rOrder.subtotal | pkr }}</span>
+              </div>
+              @if (rOrder.deliveryFee) {
+                <div class="total-row">
+                  <span>Delivery Fee:</span>
+                  <span>{{ rOrder.deliveryFee | pkr }}</span>
+                </div>
+              }
+              @if (rOrder.discount) {
+                <div class="total-row">
+                  <span>Discount:</span>
+                  <span>-{{ rOrder.discount | pkr }}</span>
+                </div>
+              }
+              <div class="receipt-divider">================================</div>
+              <div class="total-row final-total">
+                <strong>GRAND TOTAL:</strong>
+                <strong>{{ rOrder.totalAmount | pkr }}</strong>
+              </div>
+            </div>
+
+            <div class="receipt-divider">================================</div>
+
+            <div class="receipt-footer-msg">
+              <p>Thank you for ordering with Top Wok!</p>
+              <p>topwokfarnborough.uk</p>
+            </div>
+          }
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+}
+
+<!-- ORDER DETAILS DIALOG -->
+@if (showOrderDetailsModal() && selectedOrderDetails(); as dOrder) {
+  <div class="modal-backdrop order-details-backdrop no-print" (click)="closeOrderDetails()">
+    <div class="modal-card order-details-card no-print" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <p class="modal-kicker">Order details</p>
+          <h2>{{ dOrder.orderNumber }}</h2>
+          <p class="modal-subtitle">{{ dOrder.createdAt | date:'medium' }}</p>
+        </div>
+        <button class="btn-icon-close" type="button" (click)="closeOrderDetails()" aria-label="Close">×</button>
+      </div>
+
+      <div class="modal-body order-details-body">
+        <section class="detail-panel">
+          <h3>Customer</h3>
+          <dl class="detail-list">
+            <div>
+              <dt>Name</dt>
+              <dd>{{ customerName(dOrder) }}</dd>
+            </div>
+            <div>
+              <dt>Phone</dt>
+              <dd>{{ customerPhone(dOrder) }}</dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd>{{ customerEmail(dOrder) }}</dd>
+            </div>
+            <div>
+              <dt>Account</dt>
+              <dd>{{ isRegisteredCustomer(dOrder) ? 'Registered customer' : 'Guest checkout' }}</dd>
+            </div>
+            @if (dOrder.orderType === 'DELIVERY' && customerAddress(dOrder)) {
+              <div class="span">
+                <dt>Delivery address</dt>
+                <dd>{{ customerAddress(dOrder) }}</dd>
+              </div>
+            }
+            @if (customerNotes(dOrder)) {
+              <div class="span">
+                <dt>Notes</dt>
+                <dd>{{ customerNotes(dOrder) }}</dd>
+              </div>
+            }
+          </dl>
+        </section>
+
+        <section class="detail-panel">
+          <h3>Order</h3>
+          <dl class="detail-list">
+            <div>
+              <dt>Type</dt>
+              <dd>{{ dOrder.orderType }}</dd>
+            </div>
+            <div>
+              <dt>Status</dt>
+              <dd>{{ dOrder.status | orderStatusLabel }}</dd>
+            </div>
+            <div>
+              <dt>Payment</dt>
+              <dd>{{ paymentLabel(dOrder.paymentMethod) }}</dd>
+            </div>
+            <div>
+              <dt>Payment status</dt>
+              <dd>{{ dOrder.paymentStatus | orderStatusLabel }}</dd>
+            </div>
+            <div>
+              <dt>Branch</dt>
+              <dd>
+                @if (needsBranchAssignment(dOrder)) {
+                  <select class="action-select" (change)="onAssignBranch(dOrder, $any($event.target).value)">
+                    <option value="">Select branch</option>
+                    @for (b of branches(); track b.id) {
+                      <option [value]="b.id">{{ b.name }}</option>
+                    }
+                  </select>
+                } @else {
+                  {{ dOrder.branchId ? branchName(dOrder.branchId) : 'Unassigned' }}
+                }
+              </dd>
+            </div>
+            @if (dOrder.orderType === 'DELIVERY') {
+              <div>
+                <dt>Rider</dt>
+                <dd>
+                  @if (!isSuperAdmin() && dOrder.status === 'READY' && !dOrder.riderId) {
+                    <select class="action-select" (change)="onAssignRider(dOrder, $any($event.target).value)">
+                      <option value="">Select rider</option>
+                      @for (r of ridersForOrder(dOrder); track r.id) {
+                        <option [value]="r.id">{{ r.fullName }}</option>
+                      }
+                    </select>
+                  } @else {
+                    {{ dOrder.riderName || 'Not assigned' }}
+                  }
+                </dd>
+              </div>
+            }
+          </dl>
+        </section>
+
+        <section class="detail-panel span">
+          <h3>Items</h3>
+          <div class="detail-items">
+            @for (item of (dOrder.items || []); track $index) {
+              <div class="detail-item">
+                <div>
+                  <strong>{{ item.quantity }}× {{ item.productName }}</strong>
+                  @if (item.selectedOptions?.length) {
+                    <p>
+                      @for (opt of item.selectedOptions; track $index) {
+                        <span>{{ opt.groupTitle }}: {{ opt.optionName }}</span>
+                      }
+                    </p>
+                  }
+                  @if (item.notes) {
+                    <p>Note: {{ item.notes }}</p>
+                  }
+                </div>
+                <span>{{ item.itemTotal | pkr }}</span>
+              </div>
+            }
+          </div>
+          <div class="detail-totals">
+            <div><span>Subtotal</span><span>{{ dOrder.subtotal | pkr }}</span></div>
+            @if (dOrder.deliveryFee) {
+              <div><span>Delivery</span><span>{{ dOrder.deliveryFee | pkr }}</span></div>
+            }
+            @if (dOrder.discount) {
+              <div><span>Discount</span><span>-{{ dOrder.discount | pkr }}</span></div>
+            }
+            <div class="grand"><span>Total</span><span>{{ dOrder.totalAmount | pkr }}</span></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="modal-footer order-details-footer no-print">
+        <button type="button" class="btn-act btn-prep" (click)="openReceiptModal(dOrder)">Print receipt</button>
+        <button type="button" class="btn-act btn-accept" (click)="closeOrderDetails()">Close</button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- CREATE MANUAL ORDER MODAL -->
+@if (showCreateOrderModal()) {
+  <div class="modal-backdrop" (click)="closeCreateOrderModal()">
+    <div
+      class="modal-card pos-modal"
+      [class.pos-dropdown-open]="manualOrderDropdownOpen()"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="modal-header">
+        <div>
+          <p class="modal-kicker">Point of sale</p>
+          <h2>New manual order</h2>
+          <p class="modal-subtitle">
+            @if (isSuperAdmin()) {
+              Walk-in, phone, or counter order. Assign a branch before kitchen can start.
+            } @else {
+              Walk-in, phone, or counter order. This is sent to Super Admin to assign a branch.
+            }
+          </p>
+        </div>
+        <button class="btn-close" (click)="closeCreateOrderModal()" [disabled]="placingManualOrder()" aria-label="Close">×</button>
+      </div>
+
+      <div class="modal-body pos-body" (click)="closeManualOrderDropdown()">
+        <div class="pos-grid">
+          <label class="form-group">
+            <span>Customer name *</span>
+            <input type="text" [ngModel]="createOrderForm().customerName" (ngModelChange)="updateCreateOrderForm('customerName', $event)" placeholder="Full name" />
+          </label>
+          <label class="form-group">
+            <span>Phone</span>
+            <div class="phone-input-wrap">
+              <span class="phone-prefix-tag">+44</span>
+              <input type="text" [ngModel]="stripUkPhonePrefix(createOrderForm().customerPhone)" (ngModelChange)="updateManualOrderPhone($event)" placeholder="7123 456789" />
+            </div>
+          </label>
+          <label class="form-group">
+            <span>Email</span>
+            <input type="email" [ngModel]="createOrderForm().customerEmail" (ngModelChange)="updateCreateOrderForm('customerEmail', $event)" placeholder="optional" />
+          </label>
+        </div>
+
+        <div class="pos-items-section">
+          <div class="pos-items-head">
+            <h3>Items</h3>
+          </div>
+
+          <div class="pos-add-row">
+            <div class="custom-dish-picker-container">
+              <span>Dish</span>
+              <div
+                class="custom-dropdown-trigger"
+                [class.active]="manualOrderDropdownOpen()"
+                (click)="$event.stopPropagation(); toggleManualOrderDropdown()"
+                tabindex="0"
+                role="combobox"
+                [attr.aria-expanded]="manualOrderDropdownOpen()"
+              >
+                @if (selectedDishObject(); as dish) {
+                  <div class="selected-dish-text">
+                    <strong>{{ dish.name }}</strong>
+                    <span class="dish-badge-price">{{ dish.price | pkr }}</span>
+                  </div>
+                } @else {
+                  <span class="placeholder-text">Search and select a dish</span>
+                }
+                <svg class="chevron-icon" [class.rotated]="manualOrderDropdownOpen()" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </div>
+              @if (manualOrderDropdownOpen()) {
+                <div class="custom-dropdown-overlay" (click)="$event.stopPropagation()">
+                  <div class="dropdown-search-box">
+                    <input
+                      type="text"
+                      class="dropdown-search-input"
+                      placeholder="Search dish…"
+                      [ngModel]="manualOrderSearchQuery()"
+                      (ngModelChange)="onManualOrderSearchChange($event)"
+                    />
+                  </div>
+                  <div class="dropdown-items-scroll">
+                    @for (prod of filteredProductsForManualOrder(); track prod.id) {
+                      <div
+                        class="dropdown-item-row"
+                        [class.active-item]="prod.id === manualOrderSelectedProductId()"
+                        (click)="selectManualOrderDish(prod)"
+                        [title]="prod.name"
+                      >
+                        <div class="item-meta">
+                          <span class="item-name-text">{{ prod.name }}</span>
+                          @if (getDishCategoryLabel(prod); as catLabel) {
+                            <span class="item-category-tag">{{ catLabel }}</span>
+                          }
+                        </div>
+                        <span class="item-price-text">{{ prod.price | pkr }}</span>
+                      </div>
+                    }
+                    @if (filteredProductsForManualOrder().length === 0) {
+                      <div class="dropdown-empty-row">No matching dishes</div>
+                    }
+                  </div>
+                </div>
+              }
+            </div>
+            <label class="pos-qty">
+              <span>Qty</span>
+              <input
+                type="number"
+                min="1"
+                max="99"
+                [ngModel]="manualOrderSelectedQty()"
+                (ngModelChange)="manualOrderSelectedQty.set(+$event || 1)"
+                (keydown.enter)="$event.preventDefault(); addManualOrderItem()"
+                (click)="$event.stopPropagation()"
+              />
+            </label>
+            <label class="pos-notes">
+              <span>Item note</span>
+              <input
+                type="text"
+                placeholder="Optional"
+                [ngModel]="manualOrderItemNotes()"
+                (ngModelChange)="manualOrderItemNotes.set($event)"
+                (keydown.enter)="$event.preventDefault(); addManualOrderItem()"
+                (click)="$event.stopPropagation()"
+              />
+            </label>
+            <button
+              type="button"
+              class="btn btn-gold pos-add-btn"
+              (click)="$event.stopPropagation(); addManualOrderItem()"
+              [disabled]="!manualOrderSelectedProductId()"
+            >
+              Add dish
+            </button>
+          </div>
+
+          @if (manualOrderItems().length) {
+            <table class="pos-items-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Qty</th>
+                  <th>Amount</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (item of manualOrderItems(); track $index) {
+                  <tr>
+                    <td>
+                      <strong>{{ item.productName }}</strong>
+                      @if (item.notes) {
+                        <small>{{ item.notes }}</small>
+                      }
+                    </td>
+                    <td>{{ item.quantity }}</td>
+                    <td>{{ item.price * item.quantity | pkr }}</td>
+                    <td>
+                      <button type="button" class="btn-act" (click)="removeManualOrderItem($index)">Remove</button>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          } @else {
+            <p class="pos-empty">No items yet. Add a dish above.</p>
+          }
+        </div>
+
+        <div class="pos-grid">
+          <label class="form-group">
+            <span>Order type</span>
+            <select [ngModel]="createOrderForm().orderType" (ngModelChange)="updateCreateOrderForm('orderType', $event)">
+              <option value="PICKUP">Pickup</option>
+              <option value="DELIVERY">Delivery</option>
+              <option value="DINE_IN">Dine in</option>
+            </select>
+          </label>
+          <label class="form-group">
+            <span>Payment</span>
+            <select [ngModel]="createOrderForm().paymentMethod" (ngModelChange)="updateCreateOrderForm('paymentMethod', $event)">
+              <option value="CASH_ON_DELIVERY">Cash</option>
+              <option value="CARD_ON_DELIVERY">Card at counter</option>
+            </select>
+          </label>
+          @if (isSuperAdmin()) {
+            <label class="form-group">
+              <span>Branch *</span>
+              <select [ngModel]="createOrderForm().branchId" (ngModelChange)="updateCreateOrderForm('branchId', $event)">
+                @for (b of branches(); track b.id) {
+                  <option [value]="b.id">{{ b.name }}</option>
+                }
+              </select>
+            </label>
+          }
+          @if (createOrderForm().orderType === 'DELIVERY') {
+            <label class="form-group pos-span">
+              <span>Delivery address *</span>
+              <input type="text" [ngModel]="createOrderForm().deliveryAddress" (ngModelChange)="updateCreateOrderForm('deliveryAddress', $event)" placeholder="Street, area, city" />
+            </label>
+          }
+          <label class="form-group pos-span">
+            <span>Notes</span>
+            <input type="text" [ngModel]="createOrderForm().notes" (ngModelChange)="updateCreateOrderForm('notes', $event)" placeholder="Allergies, table number, extra napkins" />
+          </label>
+        </div>
+      </div>
+
+      <div class="modal-footer pos-modal-footer">
+        <div class="pos-totals">
+          <span class="pos-subtotal">Subtotal {{ liveManualOrderSubtotal() | pkr }}</span>
+          @if (createOrderForm().orderType === 'DELIVERY') {
+            <span class="pos-delivery">Delivery {{ createOrderForm().deliveryFee | pkr }}</span>
+          }
+          <strong class="pos-total-grand">Total {{ liveManualOrderTotal() | pkr }}</strong>
+        </div>
+        <div class="pos-footer-actions">
+          <button type="button" class="btn btn-ghost" (click)="closeCreateOrderModal()" [disabled]="placingManualOrder()">Cancel</button>
+          <button
+            type="button"
+            class="btn btn-gold pos-place-btn"
+            (click)="saveManualOrder()"
+            [disabled]="placingManualOrder() || !manualOrderItems().length"
+          >
+            {{ placingManualOrder() ? 'Sending…' : (isSuperAdmin() ? 'Place order' : 'Send to Super Admin') }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- RIDER ORDERS MODAL -->
+@if (showRiderOrdersModal() && selectedRiderReport(); as riderReport) {
+  <div class="modal-backdrop" (click)="closeRiderOrders()">
+    <div class="modal-card pos-modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <p class="modal-kicker">Rider orders</p>
+          <h2>{{ riderReport.riderName }}</h2>
+          <p class="modal-subtitle">{{ riderReport.phone }}{{ riderReport.branchName ? ' · ' + riderReport.branchName : '' }}</p>
+        </div>
+        <button class="btn-close" (click)="closeRiderOrders()" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="rider-kpi-grid compact">
+          <div class="rider-kpi">
+            <span>Rides</span>
+            <strong>{{ riderReport.totalRides }}</strong>
+          </div>
+          <div class="rider-kpi">
+            <span>Completed</span>
+            <strong>{{ riderReport.completedRides }}</strong>
+          </div>
+          <div class="rider-kpi">
+            <span>COD collected</span>
+            <strong>{{ riderReport.codCollected | pkr }}</strong>
+          </div>
+          <div class="rider-kpi">
+            <span>COD outstanding</span>
+            <strong>{{ riderReport.codOutstanding | pkr }}</strong>
+          </div>
+        </div>
+
+        @if (riderReport.orders.length === 0) {
+          <p class="pos-empty">No delivery orders assigned to this rider yet.</p>
+        } @else {
+          <table class="pos-items-table">
+            <thead>
+              <tr>
+                <th>Order</th>
+                <th>Customer</th>
+                <th>Payment</th>
+                <th>Status</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (order of riderReport.orders; track order.id) {
+                <tr>
+                  <td>
+                    <strong>{{ order.orderNumber }}</strong>
+                    <small>{{ order.createdAt | date:'short' }}</small>
+                  </td>
+                  <td>
+                    {{ order.customerName }}
+                    @if (order.customerPhone) {
+                      <small>{{ order.customerPhone }}</small>
+                    }
+                  </td>
+                  <td>{{ paymentLabel(order.paymentMethod) }}</td>
+                  <td>
+                    <span [class]="order.status | orderStatusBadge">{{ order.status | orderStatusLabel }}</span>
+                  </td>
+                  <td class="col-price"><strong>{{ order.totalAmount | pkr }}</strong></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        }
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" (click)="closeRiderOrders()">Close</button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- CREATE COUPON MODAL -->
+@if (showCouponModal()) {
+  <div class="modal-backdrop" (click)="closeCouponModal()">
+    <div class="modal-card glass-panel" (click)="$event.stopPropagation()" style="max-width: 520px;">
+      <div class="modal-header">
+        <div>
+          <h2>Generate Discount Coupon</h2>
+          <p class="modal-subtitle">Exact 6-character mix of letters and numbers with percentage discount</p>
+        </div>
+        <button class="btn-close" (click)="closeCouponModal()" aria-label="Close modal">×</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Coupon Code Field -->
+        <div class="form-group">
+          <label style="font-weight: 700;">Coupon Code (Exact 6 Alphanumeric Characters) *</label>
+          <div style="display: flex; gap: 8px;">
+            <input
+              type="text"
+              class="form-input"
+              maxlength="6"
+              style="text-transform: uppercase; font-family: monospace; font-size: 1.1rem; letter-spacing: 2px; font-weight: 700; flex: 1;"
+              placeholder="e.g. SAVE15"
+              [ngModel]="couponForm().code"
+              (ngModelChange)="updateCouponCode($event)"
+            />
+            <button type="button" class="btn btn-ghost btn-sm" (click)="generate6CharCouponCode()" style="white-space: nowrap;">
+              ⚡ Generate Mix
+            </button>
+          </div>
+          <span style="font-size: 0.78rem; color: var(--tw-gold-soft); margin-top: 4px; display: block;">
+            Must be exactly 6 characters mixing digits & letters (e.g. SAVE15, TOPW01, GOLD20)
+          </span>
+        </div>
+
+        <!-- Discount Percentage Field -->
+        <div class="form-group" style="margin-top: 16px;">
+          <label style="font-weight: 700;">Discount Percentage (%) *</label>
+          <input
+            type="number"
+            min="1"
+            max="100"
+            class="form-input"
+            placeholder="e.g. 15"
+            [ngModel]="couponForm().discountPercent"
+            (ngModelChange)="updateCouponDiscount($event)"
+          />
+          <div style="display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap;">
+            <button type="button" class="btn btn-ghost btn-sm" (click)="updateCouponDiscount(5)">5%</button>
+            <button type="button" class="btn btn-ghost btn-sm" (click)="updateCouponDiscount(10)">10%</button>
+            <button type="button" class="btn btn-ghost btn-sm" (click)="updateCouponDiscount(15)">15%</button>
+            <button type="button" class="btn btn-ghost btn-sm" (click)="updateCouponDiscount(20)">20%</button>
+            <button type="button" class="btn btn-ghost btn-sm" (click)="updateCouponDiscount(25)">25%</button>
+            <button type="button" class="btn btn-ghost btn-sm" (click)="updateCouponDiscount(50)">50%</button>
+          </div>
+        </div>
+
+        <!-- Min Order Amount -->
+        <div class="form-group" style="margin-top: 16px;">
+          <label style="font-weight: 700;">Minimum Order Amount (£, Optional)</label>
+          <input
+            type="number"
+            min="0"
+            class="form-input"
+            placeholder="0 (No minimum)"
+            [ngModel]="couponForm().minOrderAmount"
+            (ngModelChange)="updateCouponMinOrder($event)"
+          />
+        </div>
+      </div>
+
+      <div class="modal-footer" style="margin-top: 20px;">
+        <button class="btn btn-ghost" (click)="closeCouponModal()">Cancel</button>
+        <button class="btn btn-gold" (click)="saveCoupon()">Create & Publish Coupon</button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- CUSTOM CONFIRMATION DIALOG MODAL (REPLACES NATIVE BROWSER CONFIRM POPUPS) -->
+@if (showConfirmModal() && confirmModalConfig(); as config) {
+  <div class="modal-backdrop" (click)="closeConfirmModal()">
+    <div class="modal-card confirm-modal-card glass-panel" [class.logout-modal]="config.type === 'logout'" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <div class="confirm-title-box">
+          <div class="warning-icon-badge" [class.logout-badge]="config.type === 'logout'">
+            @if (config.type === 'logout') {
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                <polyline points="16 17 21 12 16 7"/>
+                <line x1="21" y1="12" x2="9" y2="12"/>
+              </svg>
+            } @else {
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+            }
+          </div>
+          <div>
+            <h2>{{ config.title }}</h2>
+            <p class="modal-subtitle">{{ config.subtitle || 'Action requires your confirmation' }}</p>
+          </div>
+        </div>
+        <button class="btn-close" (click)="closeConfirmModal()" aria-label="Close modal">×</button>
+      </div>
+
+      <div class="modal-body">
+        <p class="confirm-message-text">{{ config.message }}</p>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" (click)="closeConfirmModal()">{{ config.cancelText || 'Cancel' }}</button>
+        <button type="button" [class]="'btn ' + (config.confirmBtnClass || 'btn-danger')" (click)="executeConfirmAction()">{{ config.confirmText || 'Yes, Delete' }}</button>
+      </div>
+    </div>
+  </div>
+}
+
+

@@ -1,0 +1,20 @@
+<section class="section page-enter">
+  <div class="container">
+    <p class="eyebrow">Your table</p>
+    <h1 class="section-title">Cart</h1>
+    <div class="gold-rule"></div>
+    @if (cart.items().length === 0) {
+      <app-empty-state />
+    } @else {
+      <div class="layout">
+        <div class="lines glass-card">
+          @for (line of cart.items(); track line.lineId) {
+            <app-cart-item [line]="line" />
+          }
+          <a routerLink="/menu" class="btn btn-ghost">Continue Shopping</a>
+        </div>
+        <app-cart-summary />
+      </div>
+    }
+  </div>
+</section>

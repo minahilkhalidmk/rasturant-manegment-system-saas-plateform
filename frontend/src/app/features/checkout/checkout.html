@@ -1,0 +1,34 @@
+<section class="section page-enter">
+  <div class="container">
+    <p class="eyebrow">Almost there</p>
+    <h1 class="section-title">Checkout</h1>
+    <div class="gold-rule"></div>
+
+    @if (!cart.items().length) {
+      <app-empty-state heading="Your cart is empty" text="Add a dish from the menu to continue to checkout." />
+    } @else {
+      <div class="layout">
+        <div class="left">
+          <app-checkout-form />
+          <div class="pay">
+            <h3>Payment</h3>
+            <app-payment-method [(selected)]="payment" />
+          </div>
+        </div>
+        <aside>
+          <app-coupon-box />
+          <app-cart-summary [showCta]="false" />
+          <button class="btn btn-gold btn-full place" type="button" [disabled]="submitting()" (click)="placeOrder()">
+            @if (submitting()) {
+              Processing…
+            } @else if (payment() === 'revolut') {
+              Pay securely with Revolut
+            } @else {
+              Place order
+            }
+          </button>
+        </aside>
+      </div>
+    }
+  </div>
+</section>

@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Environment Variables & Secrets (CRITICAL FOR SECURITY)
+.env
+.env.local
+.env.production
+.env.staging
+
+# Build Output
+dist/
+build/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Prisma SQLite/Local Database Files
+/prisma/*.db
+/prisma/*.db-journal
+
+# OS files
+.DS_Store
+Thumbs.db

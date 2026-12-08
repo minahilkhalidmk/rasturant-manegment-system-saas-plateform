@@ -1,0 +1,90 @@
+<section class="auth-page">
+  <aside class="auth-visual" aria-hidden="true">
+    <img class="visual-photo" src="images/hero-slide-2.jpg" alt="" />
+    <div class="visual-veil"></div>
+    <div class="visual-copy">
+      <div class="brand-lockup">
+        <img class="visual-logo" src="images/top-wok-logo.png" alt="" />
+        <div>
+          <p class="brand-name">Top Wok</p>
+          <p class="eyebrow">Deepcut · Farnborough</p>
+        </div>
+      </div>
+      <h2>A table waiting for you.</h2>
+      <p class="visual-lede">
+        Sign in to track live orders, keep saved addresses, and checkout in a few taps — from either Surrey kitchen.
+      </p>
+      <ul class="visual-points">
+        <li>Chinese, Korean and Japanese dishes, cooked to order</li>
+        <li>Collection and delivery, daily 4:00 PM – 10:00 PM</li>
+        <li>67 Deepcut Bridge Road · Farnborough High Street</li>
+      </ul>
+    </div>
+  </aside>
+
+  <div class="auth-panel">
+    <a routerLink="/home" class="auth-home">← Back to menu</a>
+
+    <div class="auth-body">
+      <div class="auth-copy">
+        <p class="eyebrow">Welcome back</p>
+        <h1>Sign in</h1>
+        <p class="lede">Use the email and password for your Top Wok account. Customers and kitchen staff sign in here.</p>
+      </div>
+
+      <form (ngSubmit)="onLogin()" class="auth-form" novalidate>
+        @if (errorMessage()) {
+          <div class="form-error-banner" role="alert">{{ errorMessage() }}</div>
+        }
+
+        <label class="field">
+          <span>Email address</span>
+          <div class="input-wrap">
+            <app-icon name="mail" [size]="16" />
+            <input
+              type="email"
+              name="email"
+              autocomplete="email"
+              placeholder="you@email.com"
+              [ngModel]="email()"
+              (ngModelChange)="email.set($event)"
+              required
+            />
+          </div>
+        </label>
+
+        <label class="field">
+          <span>Password</span>
+          <div class="input-wrap">
+            <app-icon name="lock" [size]="16" />
+            <input
+              [type]="showPassword() ? 'text' : 'password'"
+              name="password"
+              autocomplete="current-password"
+              placeholder="Enter your password"
+              [ngModel]="password()"
+              (ngModelChange)="password.set($event)"
+              required
+            />
+            <button
+              type="button"
+              class="reveal"
+              (click)="showPassword.set(!showPassword())"
+              [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+            >
+              <app-icon [name]="showPassword() ? 'eye-off' : 'eye'" [size]="16" />
+            </button>
+          </div>
+        </label>
+
+        <button type="submit" class="btn btn-gold btn-full" [disabled]="submitting()">
+          {{ submitting() ? 'Signing in…' : 'Sign in' }}
+        </button>
+      </form>
+    </div>
+
+    <p class="auth-switch">
+      New to Top Wok? <a routerLink="/signup">Create an account</a>
+    </p>
+  </div>
+</section>

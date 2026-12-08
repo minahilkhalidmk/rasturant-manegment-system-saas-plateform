@@ -1,0 +1,49 @@
+<section class="menu-page page-enter">
+  <div class="menu-hero">
+    <img
+      class="hero-img"
+      src="images/hero-slide-1.jpg"
+      alt=""
+    />
+    <div class="hero-veil"></div>
+    <div class="hero-copy container">
+      <p class="eyebrow">The kitchen</p>
+      <h1>{{ heading() }}</h1>
+      <p class="lede">Discover handcrafted Asian cuisine delivered fresh to your door.</p>
+      <div class="gold-rule"></div>
+      <p class="kitchens">{{ cuisineLabel() }}</p>
+    </div>
+  </div>
+
+  <div class="container body">
+    <div class="filter-bar">
+      <div class="tabs" role="tablist" aria-label="Cuisine">
+        @for (tab of tabs(); track tab.id) {
+          <button type="button" [class.active]="cuisineTab() === tab.id" (click)="setCuisine(tab.id)">
+            {{ tab.label }}
+          </button>
+        }
+      </div>
+      <div class="tools">
+        <app-search [(query)]="query" />
+        <p class="count">{{ dishCount() }} {{ dishCount() === 1 ? 'dish' : 'dishes' }}</p>
+      </div>
+      <app-category-filter [(selected)]="category" [cuisine]="cuisineTab()" />
+    </div>
+
+    @if (loading()) {
+      <app-loading />
+    } @else if (filtered().length === 0) {
+      <app-empty-state
+        heading="No dishes found"
+        text="Try another search or explore our categories."
+        cta="View all dishes"
+        link="/menu"
+      />
+    } @else {
+      <div class="grid-wrap">
+        <app-food-grid [items]="filtered()" />
+      </div>
+    }
+  </div>
+</section>

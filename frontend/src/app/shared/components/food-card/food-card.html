@@ -1,0 +1,64 @@
+<article
+  class="card"
+  [class.unavailable]="!item().availability"
+  (click)="open()"
+  (keydown.enter)="open()"
+  tabindex="0"
+  role="button"
+  [attr.aria-label]="item().name"
+>
+  <div class="media">
+    <img #img [src]="item().image" [alt]="item().name" loading="lazy" (error)="onImgError($event)" />
+    <div class="shade"></div>
+    @if (item().isPopular) {
+      <span class="badge popular">Popular</span>
+    } @else if (item().isBestSeller) {
+      <span class="badge">Best Seller</span>
+    } @else if (item().isNew) {
+      <span class="badge">New</span>
+    } @else if (item().isChefsChoice) {
+      <span class="badge">Chef's Choice</span>
+    }
+    <button
+      class="fav"
+      type="button"
+      [class.on]="liked()"
+      (click)="toggleFav($event)"
+      (mousedown)="$event.stopPropagation()"
+      (pointerdown)="$event.stopPropagation()"
+      (touchstart)="$event.stopPropagation()"
+      (keydown.enter)="$event.stopPropagation(); toggleFav($event)"
+      (keydown.space)="$event.stopPropagation(); toggleFav($event)"
+      [attr.aria-label]="liked() ? 'Remove favorite' : 'Save favorite'"
+    >
+      <app-icon [name]="liked() ? 'heart-fill' : 'heart'" [size]="16" />
+    </button>
+    <span class="view">View dish</span>
+    <div class="on-image">
+      <div class="meta">
+        <span>{{ cuisineLabel() }}</span>
+        @if (item().isSpicy) {
+          <span class="spice"><app-icon name="chili" [size]="13" /> Spicy</span>
+        }
+        @if (item().isVegetarian) {
+          <span class="veg"><app-icon name="leaf" [size]="13" /> Vegetarian</span>
+        }
+      </div>
+      <h3>{{ item().name }}</h3>
+    </div>
+  </div>
+  <div class="body">
+    <p>{{ item().description }}</p>
+    <div class="row">
+      <strong>{{ item().price | pkr }}</strong>
+      @if (item().availability) {
+        <button class="add" type="button" (click)="add($event)">
+          <app-icon name="plus" [size]="14" />
+          Add
+        </button>
+      } @else {
+        <span class="off">Unavailable</span>
+      }
+    </div>
+  </div>
+</article>
