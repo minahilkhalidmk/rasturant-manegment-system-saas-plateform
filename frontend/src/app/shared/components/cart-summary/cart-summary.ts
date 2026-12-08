@@ -31,7 +31,7 @@ import { PkrPipe } from '../../pipes/pkr.pipe';
   styles: `
     .sum { padding: 22px; display: grid; gap: 10px; }
     h3 { font-size: 1.5rem; margin-bottom: 8px; }
-    .row { display: flex; justify-content: space-between; color: rgba(255,248,238,.7); }
+    .row { display: flex; justify-content: space-between; color: var(--tw-cream-dim); }
     .total { margin-top: 8px; padding-top: 12px; border-top: 1px solid rgba(212,175,55,.2); color: var(--tw-cream); }
     .total strong { color: var(--tw-gold-soft); font-size: 1.2rem; }
     .hint { font-size: .8rem; color: var(--tw-gold-soft); }

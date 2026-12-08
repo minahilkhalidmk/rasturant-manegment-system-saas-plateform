@@ -42,11 +42,11 @@ import { IconComponent } from '../icon/icon';
       grid-template-columns: 72px 1fr auto;
       gap: 12px;
       padding: 12px 0;
-      border-bottom: 1px solid rgba(255,255,255,.06);
+      border-bottom: 1px solid rgba(24,24,27,.08);
     }
     img { width: 72px; height: 72px; object-fit: cover; border-radius: 14px; }
     h4 { font-size: 1.1rem; }
-    p, small { color: rgba(255,248,238,.55); font-size: .8rem; }
+    p, small { color: var(--tw-muted); font-size: .8rem; }
     .right { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
     .right strong { color: var(--tw-gold-soft); }
     .remove {

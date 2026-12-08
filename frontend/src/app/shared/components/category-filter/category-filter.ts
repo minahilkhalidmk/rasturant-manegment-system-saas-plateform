@@ -24,25 +24,23 @@ import { MenuService } from '../../../core/services/menu.service';
     }
     button {
       flex: 0 0 auto;
-      border: 1px solid rgba(229, 184, 57, 0.22);
-      background: rgba(255, 255, 255, 0.05);
-      color: rgba(255, 250, 242, 0.72);
+      border: 1px solid rgba(24, 24, 27, 0.14);
+      background: #ffffff;
+      color: var(--tw-cream-dim);
       border-radius: 999px;
       padding: 9px 18px;
       font-size: 0.82rem;
       letter-spacing: 0.06em;
       font-weight: 700;
       position: relative;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
       transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
       cursor: pointer;
       white-space: nowrap;
     }
     button:hover {
-      border-color: rgba(229, 184, 57, 0.55);
-      background: rgba(229, 184, 57, 0.14);
-      color: #ffffff;
+      border-color: var(--tw-gold);
+      background: rgba(198, 146, 20, 0.1);
+      color: var(--tw-cream);
       transform: translateY(-2px) scale(1.02);
     }
     button.active {

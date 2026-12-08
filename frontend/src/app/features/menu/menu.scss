@@ -40,19 +40,25 @@
   font-weight: 500;
   letter-spacing: 0.02em;
   margin: 10px 0 12px;
+  color: #ffffff;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+}
+
+.hero-copy .eyebrow {
+  color: #fada7a;
 }
 
 .lede {
   max-width: 38ch;
   font-size: 1.08rem;
-  color: var(--tw-cream-dim);
+  color: rgba(255, 250, 242, 0.88);
 }
 
 .kitchens {
   font-size: 0.78rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--tw-gold-soft);
+  color: #fada7a;
 }
 
 .body {
