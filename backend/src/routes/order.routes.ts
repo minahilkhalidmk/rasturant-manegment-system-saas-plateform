@@ -23,7 +23,7 @@ const createOrderSchema = z.object({
       email: z
         .string()
         .trim()
-        .transform((value) => value || 'walkin@topwokfarnborough.uk')
+        .transform((value) => value || 'walkin@restaurant.local')
         .pipe(z.string().email('Valid email address is required')),
       phone: z
         .string()

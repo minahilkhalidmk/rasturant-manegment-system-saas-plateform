@@ -21,23 +21,19 @@ const isProduction = process.env.NODE_ENV === 'production';
 // Required behind cPanel / Apache reverse proxy so rate-limit and IPs work
 app.set('trust proxy', 1);
 
-// Canonical Domain & HTTPS Redirection: redirect topwokcamberley.com -> topwokcamberley.uk
+// Enforce HTTPS in production when FORCE_HTTPS=true behind a reverse proxy
 app.use((req, res, next) => {
   const host = (req.headers['x-forwarded-host'] || req.headers.host || '').toString().toLowerCase().split(':')[0];
   const proto = (req.headers['x-forwarded-proto'] || req.protocol || 'http').toString().toLowerCase();
 
-  // Redirect topwokcamberley.com and www.topwokcamberley.com to https://topwokcamberley.uk
-  if (host === 'topwokcamberley.com' || host === 'www.topwokcamberley.com') {
-    return res.redirect(301, `https://topwokcamberley.uk${req.originalUrl || req.url}`);
-  }
-
-  // Redirect www.topwokcamberley.uk to topwokcamberley.uk
-  if (host === 'www.topwokcamberley.uk') {
-    return res.redirect(301, `https://topwokcamberley.uk${req.originalUrl || req.url}`);
-  }
-
-  // Enforce HTTPS in production for live domains
-  if (isProduction && proto === 'http' && host && host !== 'localhost' && host !== '127.0.0.1') {
+  if (
+    isProduction &&
+    process.env.FORCE_HTTPS === 'true' &&
+    proto === 'http' &&
+    host &&
+    host !== 'localhost' &&
+    host !== '127.0.0.1'
+  ) {
     return res.redirect(301, `https://${host}${req.originalUrl || req.url}`);
   }
 
@@ -56,7 +52,7 @@ app.use(
 
 const rawOrigins =
   process.env.CLIENT_ORIGIN ||
-  'https://topwokcamberley.uk,https://www.topwokcamberley.uk,https://topwokcamberley.com,https://www.topwokcamberley.com,https://topwokfarnborough.uk,https://www.topwokfarnborough.uk,http://localhost:3000,http://localhost:4200,http://localhost:5173';
+  'http://localhost:3000,http://localhost:4200,http://localhost:5173';
 export const allowedOrigins = rawOrigins.split(',').map((origin) => origin.trim());
 
 app.use(
@@ -145,7 +141,7 @@ app.use(
 );
 app.use(express.urlencoded({ extended: true, limit: '50mb' }));
 
-// Explicit top-level Revolut Webhook Routes (to match https://topwokcamberley.uk/api/revolut-webhook)
+// Explicit top-level Revolut Webhook Routes
 app.post('/api/revolut-webhook', paymentController.handleWebhook);
 app.post('/revolut-webhook', paymentController.handleWebhook);
 
@@ -192,7 +188,7 @@ if (hasSpa) {
 } else {
   app.get('/', (req, res) => {
     res.json({
-      message: 'Welcome to Topwok Online Ordering & Inventory Management API',
+      message: 'Welcome to Restaurant Management System SaaS API',
       docs: `${apiPrefix}/health`,
       version: '1.0.0',
       status: 'ONLINE',

@@ -36,27 +36,20 @@ const authLimiter = rateLimit({
 });
 router.use(authLimiter);
 
-const FALLBACK_EMAIL = 'admin@topwok.com';
-const FALLBACK_PASSWORD = 'admin123';
+const FALLBACK_EMAIL = process.env.DEFAULT_ADMIN_EMAIL || 'admin@restaurant.local';
+const FALLBACK_PASSWORD = process.env.DEFAULT_ADMIN_PASSWORD || 'admin123';
 const STAFF_FALLBACKS: { email: string; password: string; name: string; role: AuthRole; branchId: string }[] = [
   {
-    email: 'deepcut@topwok.com',
-    password: 'branch123',
-    name: 'Deepcut Branch Admin',
+    email: 'main@restaurant.local',
+    password: process.env.DEFAULT_BRANCH_PASSWORD || 'branch123',
+    name: 'Main Branch Admin',
     role: 'BRANCH_ADMIN',
     branchId: DEFAULT_BRANCHES[0].id,
   },
   {
-    email: 'farnborough@topwok.com',
-    password: 'branch123',
-    name: 'Farnborough Branch Admin',
-    role: 'BRANCH_ADMIN',
-    branchId: DEFAULT_BRANCHES[1].id,
-  },
-  {
-    email: 'camberley@topwok.com',
-    password: 'branch123',
-    name: 'Farnborough Branch Admin',
+    email: 'downtown@restaurant.local',
+    password: process.env.DEFAULT_BRANCH_PASSWORD || 'branch123',
+    name: 'Downtown Branch Admin',
     role: 'BRANCH_ADMIN',
     branchId: DEFAULT_BRANCHES[1].id,
   },
@@ -164,7 +157,7 @@ router.post(
 
     let user = {
       id: 'user-admin-001',
-      name: 'Top Wok Super Admin',
+      name: 'Super Admin',
       email: FALLBACK_EMAIL,
       phone: '',
       role: 'SUPER_ADMIN' as AuthRole,

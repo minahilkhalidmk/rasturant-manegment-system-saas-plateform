@@ -104,7 +104,7 @@ export class SignupPage implements OnInit {
       .subscribe({
         next: () => {
           this.submitting.set(false);
-          this.toast.show('Account created. Welcome to Top Wok.', 'success');
+          this.toast.show('Account created. Welcome!', 'success');
           void this.router.navigate(['/account']);
         },
         error: (err) => {

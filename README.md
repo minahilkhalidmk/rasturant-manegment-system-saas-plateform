@@ -1,285 +1,150 @@
-# Top Wok — Online Ordering & Restaurant Management Suite
+# RestroOS — Restaurant Management & Online Ordering SaaS Platform
 
-Production web application and management platform for **Top Wok Restaurant**, located at:
-**67 Deepcut Bridge Road, Deepcut, Camberley, Surrey, GU16 6QP**.
+A full-stack, multi-branch **Restaurant Management System & Online Ordering SaaS Platform** built with **Angular 20**, **Node.js / Express (TypeScript)**, **Prisma ORM**, **MySQL**, and **Socket.IO**.
 
-Customers can browse 178+ authentic dishes across 15 categories, manage user profiles and dish favorites, place orders with Revolut (credit/debit cards, Apple Pay, Google Pay) or Cash on Delivery (COD), and track their order status in real time. Restaurant operators and kitchen staff use the administrative dashboard to handle live orders, menu items, kitchen inventory, customer coupons, staff payroll, and export comprehensive sales reports to PDF.
-
-The platform is designed to deploy as a unified Node.js application on **cPanel** (via Phusion Passenger / CloudLinux) serving both the compiled Angular Single Page Application and the Express REST API under the same domain.
+Designed so any restaurant brand or multi-location food business can white-label the storefront, manage multiple branches, handle live kitchen orders, track inventory and staff payroll, and accept online or in-person payments.
 
 ---
 
-## Live Domains
+## Key Capabilities
 
-- **Primary Live Domain:** [`https://topwokcamberley.uk`](https://topwokcamberley.uk) (and `https://www.topwokcamberley.uk`)
-- **Secondary Domain / Redirect:** [`https://topwokcamberley.com`](https://topwokcamberley.com) (redirects to `.uk`)
-- Both domains are configured and whitelisted in server CORS origins.
-
----
-
-## Contents
-
-- [What is Included](#what-is-included)
-- [Key Features & Recent Updates](#key-features--recent-updates)
-- [Technology Stack](#technology-stack)
-- [Zero-Migration Database Setup](#zero-migration-database-setup)
-- [cPanel Deployment Guide](#cpanel-deployment-guide)
-- [Environment Variables](#environment-variables)
-- [Local Development](#local-development)
-- [Revolut Merchant Payment Setup](#revolut-merchant-payment-setup)
-- [Admin Access & Security](#admin-access--security)
-- [API Reference](#api-reference)
-
----
-
-## What is Included
+### Multi-Branch & Role-Based SaaS Architecture
+- **Super Admin (`SUPER_ADMIN`)**: Manage all branches, global menu catalog, cuisines, categories, coupons, store settings, and cross-branch analytics.
+- **Branch Admin (`BRANCH_ADMIN`)**: Scoped access to a specific branch's live orders, kitchen inventory, riders, staff shifts, and branch reports.
+- **Customer (`CUSTOMER`)**: Browse branch menus, customize dishes, manage favorites and saved addresses, place orders, and track order status in real time.
 
 ### Customer Storefront
-- **Interactive Food Menu:** Browse 178+ dishes across 15 categories (Starters, Chow Mein, Sweet & Sour, Curry, Korean Specialties, Set Dinners, etc.).
-- **Dish Detail Dialog:** Modal with spice levels, dietary indicators, allergen badges, and custom notes.
-- **Customer Authentication & Profiles:** User signup, secure login, personal profile, and saved addresses.
-- **UK Phone Normalization:** Automatic formatting and validation of UK phone numbers (`+44`).
-- **Favorites System:** Reactive heart toggle on dishes with dedicated "My Favorite Dishes" tab in user account.
-- **Smart Shopping Cart & Checkout:** Real-time calculation of items, free delivery thresholds, delivery fees, and discount coupons.
-- **Secure Payments:** Hosted Revolut Checkout (Cards, Apple Pay, Google Pay) and Cash on Delivery.
-- **Live Order Tracking:** Real-time status tracker from placement through kitchen preparation and delivery.
-- **Confirmation Modals:** User logout confirmation pop-ups to prevent accidental signouts.
+- **Interactive Menu & Search**: Browse dishes by cuisine and category with dietary indicators, spice levels, allergen tags, sizes, and add-ons.
+- **Smart Cart & Checkout**: Real-time calculation of item totals, delivery fees, free-delivery thresholds, and promotional coupons.
+- **Payments**: Supports **Revolut Merchant API** (cards, Apple Pay, Google Pay) with webhook & server-side verification, **Cash on Delivery (COD)**, and **Card on Delivery**.
+- **Live Order Tracking**: Real-time status updates via Socket.IO from order placement through preparation, dispatch, and completion.
 
-### Administrative & Kitchen Dashboard (`/admin/login`)
-- **Live Orders Feed:** Audio alerts for incoming orders, status transition buttons, and real-time Revolut payment verification.
-- **Sales Analytics & PDF Reports:** Filter sales and order volume by Daily, Weekly, or Monthly intervals and generate styled, high-resolution PDF reports using `jsPDF`.
-- **Menu & Category Management:** Create and edit dishes, toggle item availability, and dynamically create new categories directly within the Add Dish modal.
-- **Kitchen Inventory & Stock Alerts:** Real-time stock counts, deficit calculations, low-stock warnings, and single-click quick restock (+10 units).
-- **Staff & Shift Management:** Employee directory, role permissions, hire date validations (enforced between `2010-01-01` and current date), shift logging, and payroll calculations.
-- **Coupons & Store Settings:** Opening/closing hours, delivery radii, delivery charges, free delivery thresholds, and promotional vouchers.
+### Admin & Kitchen Dashboard (`/admin/login`)
+- **Live Orders & KDS**: Real-time incoming order feed with audio alerts, status transitions, rider assignment, and receipt printing.
+- **Menu & Category Management**: Create/edit dishes, toggle availability, and manage cuisines and categories.
+- **Kitchen Inventory**: Branch-scoped stock tracking, low-stock alerts, and quick restocking.
+- **Staff, Shifts & Payroll**: Employee directory, shift logging, and payroll tracking.
+- **Sales Analytics & PDF Reports**: Daily, weekly, and monthly revenue breakdowns with client-side PDF export (`jsPDF`).
 
 ---
 
 ## Technology Stack
 
-| Layer | Technology | Description |
-| :--- | :--- | :--- |
-| **Frontend** | Angular 20 | Standalone Components, Reactive Signals, SCSS, modern responsive UI |
-| **Backend** | Node.js 18+ / 20+ & Express | Strict TypeScript REST API |
-| **Database** | MySQL 8 / MariaDB | Relational schema mapped via Prisma ORM |
-| **Database Deliverable** | `topwok_cpanel_database.sql` | 163 KB complete standalone SQL dump (14 tables, categories, 178 dishes, seed data) |
-| **PDF Reporting** | `jspdf` & `jspdf-autotable` | Client-side export of executive sales summaries and tabular breakdown |
-| **Payments** | Revolut Merchant API | Hosted checkout with webhook & server-side verification |
-| **Hosting Target** | cPanel / Phusion Passenger | Reverse-proxying static Angular files and `/api/v1` backend endpoints |
+| Layer | Technology |
+| :--- | :--- |
+| **Frontend** | Angular 20 (Standalone Components, Signals, SCSS) |
+| **Backend** | Node.js 18+ / 20+, Express, TypeScript |
+| **Database & ORM** | MySQL 8 / MariaDB with Prisma ORM |
+| **Real-Time** | Socket.IO |
+| **Payments** | Revolut Merchant API + COD / Card on Delivery |
+| **PDF Reports** | `jspdf` |
 
 ---
 
-## Zero-Migration Database Setup
+## Project Structure
 
-For production cPanel hosting, running Prisma migrations via the CLI (`npx prisma db push`) can be restricted or slow. To ensure a fast, bulletproof deployment without any schema changes or migration locks, a complete, standalone database dump is provided:
-
-**File:** `topwok_cpanel_database.sql`
-
-### What is in the SQL Dump:
-1. **14 Core Tables:** `Cuisine`, `Category`, `Product`, `Order`, `OrderItem`, `Customer`, `User`, `Staff`, `WorkLog`, `Payroll`, `Coupon`, `InventoryItem`, `StoreSettings`, and `RevokedToken`.
-2. **Complete Catalogue Data:** 
-   - Parent Korean Cuisine & 15 food categories.
-   - All 178 authentic dishes pre-populated with descriptions, allergen tags, spice ratings, and prices.
-3. **Default System Records:**
-   - Store settings with default delivery radius and fees.
-   - Default administrator account (`admin@topwok.com`).
-   - Sample staff roles (Chef, Kitchen Staff, Delivery Driver).
-
-### Importing into cPanel:
-1. Log in to your cPanel account.
-2. Go to **Databases** → **MySQL® Databases**:
-   - Create database (e.g. `topwokca_topwok`).
-   - Create a user (e.g. `topwokca_user`) and assign all privileges to the database.
-3. Open **phpMyAdmin**:
-   - Select your database (`topwokca_topwok`).
-   - Click the **Import** tab.
-   - Choose `topwok_cpanel_database.sql` from the repository root.
-   - Click **Import** / **Go**.
-4. The database is now ready. **Zero runtime migrations required.**
-
----
-
-## cPanel Deployment Guide
-
-The application is structured so that Apache serves the Angular frontend and routes API requests to the Express backend via Phusion Passenger.
-
-### 1. Build and Package
-
-From PowerShell on your local development machine:
-
-```powershell
-.\pack-cpanel.ps1
+```text
+├── backend/                  # Express + TypeScript + Prisma REST API & Socket.IO server
+│   ├── prisma/               # Prisma schema & seed script
+│   ├── src/
+│   │   ├── config/           # Database, default branches, Revolut config
+│   │   ├── controllers/      # Route handlers
+│   │   ├── jobs/             # Payment reconciliation background job
+│   │   ├── middlewares/      # Auth, error handling, request ID, validation
+│   │   ├── repositories/     # MySQL & in-memory data repositories
+│   │   ├── routes/           # API v1 routes
+│   │   ├── services/         # Business logic & branch bootstrap
+│   │   ├── sockets/          # Socket.IO real-time service
+│   │   └── utils/            # Auth tokens, branch scoping, helpers
+│   └── .env.example          # Environment variable template
+├── frontend/                 # Angular 20 storefront & admin dashboard
+│   ├── public/images/        # Brand logo & static assets
+│   └── src/app/
+│       ├── core/             # Config, guards, interceptors, models, services
+│       ├── features/         # Home, menu, cart, checkout, order, account, admin
+│       └── shared/           # Reusable UI components & pipes
+├── run-local.ps1             # Local Windows startup script (MySQL + backend + frontend)
+├── stop-local.ps1            # Stop local services
+└── pack-cpanel.ps1           # Production bundle script
 ```
 
-This automated script will:
-- Clean and build the Angular storefront into `backend/public/`.
-- Compile the TypeScript backend into `backend/dist/`.
-- Assemble all production assets into `cpanel-deploy/`.
-- Generate two deployment archives:
-  - `topwok-cpanel.zip` — Application code, compiled frontend, backend dist, prisma schema, and `.htaccess`.
-  - `topwok-cpanel-node_modules.zip` — Production dependencies package for faster upload.
-
-### 2. Configure "Setup Node.js App" in cPanel
-
-1. In cPanel, navigate to **Software** → **Setup Node.js App**.
-2. Click **Create Application**:
-   - **Node.js version:** `18.x`, `20.x`, or `22.x`
-   - **Application mode:** `Production`
-   - **Application root:** `topwok` (or your preferred folder path)
-   - **Application URL:** `topwokcamberley.uk`
-   - **Application startup file:** `app.js`
-3. Click **Create**.
-4. Stop the application temporarily while uploading files.
-
-### 3. Upload Deployment Files
-
-1. Open cPanel **File Manager** and open the application root folder (`/home/USER/topwok`).
-2. Upload and extract `topwok-cpanel.zip`:
-   - Verify that `app.js`, `package.json`, `dist/`, `public/`, `prisma/`, and `.htaccess` are in the folder.
-3. Dependencies:
-   - Either click **Run NPM Install** in the cPanel Node.js App interface, or
-   - Upload and extract `topwok-cpanel-node_modules.zip` directly into the application root.
-
-> [!TIP]
-> **CloudLinux .htaccess Note:** If cPanel throws a `FileNotFoundError: ... .htaccess` when creating or modifying the application URL, ensure that an `.htaccess` file exists in the domain's document root (e.g., `public_html/.htaccess` or `domains/topwokcamberley.uk/public_html/.htaccess`).
-
-### 4. Create Production `.env`
-
-Create a `.env` file in the application root folder (e.g., `/home/USER/topwok/.env`) with the following values:
-
-```env
-NODE_ENV=production
-PORT=5000
-DATABASE_URL="mysql://topwokca_user:YOUR_STRONG_PASSWORD@localhost:3306/topwokca_topwok"
-PERSISTENCE_TYPE=mysql
-CLIENT_ORIGIN=https://topwokcamberley.uk,https://www.topwokcamberley.uk,https://topwokcamberley.com,https://www.topwokcamberley.com
-APP_BASE_URL=https://topwokcamberley.uk
-ADMIN_TOKEN_SECRET=replace_with_a_secure_random_64_character_hex_string
-REVOLUT_SECRET_KEY=sk_live_YOUR_REVOLUT_PRODUCTION_SECRET_KEY
-REVOLUT_ENVIRONMENT=production
-```
-
-### 5. Start the Application
-
-1. In **Setup Node.js App**, click **Start App** (or **Restart**).
-2. Visit `https://topwokcamberley.uk` in your browser.
-3. Visit `https://topwokcamberley.uk/api/v1/health` to confirm the backend status:
-   ```json
-   { "status": "ok", "timestamp": "...", "database": "connected" }
-   ```
-
 ---
 
-## Environment Variables
+## Getting Started
 
-| Variable | Required | Description | Example |
-| :--- | :--- | :--- | :--- |
-| `NODE_ENV` | Yes | Application environment | `production` |
-| `PORT` | Yes | Internal listening port | `5000` |
-| `DATABASE_URL` | Yes | MySQL / MariaDB connection URI | `mysql://USER:PWD@localhost:3306/DB_NAME` |
-| `PERSISTENCE_TYPE` | Yes | Data store backend | `mysql` |
-| `CLIENT_ORIGIN` | Yes | Allowed origins for CORS (comma-separated) | `https://topwokcamberley.uk,https://www.topwokcamberley.uk` |
-| `APP_BASE_URL` | Yes | Canonical public URL used for Revolut redirects | `https://topwokcamberley.uk` |
-| `ADMIN_TOKEN_SECRET` | Yes | Secret key for signing admin and customer JWTs | `a_very_long_secure_random_secret_string` |
-| `REVOLUT_SECRET_KEY` | Optional | Revolut Merchant Secret Key (`sk_...`) | `sk_live_...` or `sk_sandbox_...` |
-| `REVOLUT_ENVIRONMENT` | Optional | `production` or `sandbox` | `production` |
+### 1. Configure Environment Variables
+Copy `backend/.env.example` to `backend/.env` and update the values for your environment:
 
----
-
-## Local Development
-
-### Requirements
-- Node.js 18+ and npm
-- Local MySQL 8 or MariaDB server
-
-### 1. Backend Setup
 ```bash
+cp backend/.env.example backend/.env
+```
+
+Key variables:
+- `DATABASE_URL` — MySQL connection string (`mysql://user:password@localhost:3306/restaurant_saas`)
+- `ADMIN_TOKEN_SECRET` — Random 64-character secret for signing JWT tokens
+- `CLIENT_ORIGIN` — Comma-separated allowed frontend origins
+- `APP_BASE_URL` — Public base URL of your frontend
+- `REVOLUT_SECRET_KEY` — Optional Revolut Merchant API secret key (`sk_sandbox_...` or `sk_...`)
+
+### 2. Install Dependencies & Initialize Database
+
+```bash
+# Backend
 cd backend
-cp .env.example .env
-# Configure DATABASE_URL in .env
 npm install
-npx prisma db push
-npx prisma db seed
-npm run dev
-```
-API runs on `http://localhost:5000`.
+npx prisma generate
+npm run db:push
+npm run db:seed
 
-### 2. Frontend Setup
-```bash
-cd frontend
+# Frontend
+cd ../frontend
 npm install
+```
+
+### 3. Run Locally
+
+Start the backend and frontend in separate terminals:
+
+```bash
+# Terminal 1 — Backend (http://localhost:5000)
+cd backend
+npm run dev
+
+# Terminal 2 — Frontend (http://localhost:4200)
+cd frontend
 npm start
 ```
-Storefront runs on `http://localhost:4200` (API requests are automatically proxied to port 5000).
+
+Or on Windows PowerShell, use `./run-local.ps1` (and `./stop-local.ps1` to stop).
+
+### 4. White-Labeling / Branding
+To customize the platform for a new restaurant:
+1. Update `RESTAURANT` and `BRANCHES` in `frontend/src/app/core/config/restaurant.config.ts`.
+2. Update `DEFAULT_BRANCHES` in `backend/src/config/branches.ts`.
+3. Replace `frontend/public/images/brand-logo.svg` with your restaurant's logo.
 
 ---
 
-## Revolut Merchant Payment Setup
+## Default Seeded Accounts (Development)
 
-Online card payments utilize **Revolut Hosted Checkout**.
+Change these credentials in production via environment variables (`DEFAULT_ADMIN_EMAIL`, `DEFAULT_ADMIN_PASSWORD`, `DEFAULT_BRANCH_PASSWORD`) or the database:
 
-1. Log in to [Revolut Business](https://business.revolut.com/).
-2. Navigate to **Merchant** → **API**.
-3. Generate or copy your **Secret Key** (starts with `sk_`). *Do not use a Public key (`pk_`).*
-4. Add the key to `.env` as `REVOLUT_SECRET_KEY`.
-5. Ensure `APP_BASE_URL` matches your live domain (`https://topwokcamberley.uk`).
-6. Webhook events are automatically processed at `/api/v1/payments/revolut/webhook`.
-7. Kitchen and admin staff can also manually verify payments on any order by clicking **Check Revolut status**.
-
-If `REVOLUT_SECRET_KEY` is not set or unavailable, the checkout interface automatically defaults to Cash on Delivery.
-
----
-
-## Admin Access & Security
-
-After importing `topwok_cpanel_database.sql` or running `prisma db seed`:
-
-| Credential | Value |
-| :--- | :--- |
-| **Admin Login URL** | `/admin/login` |
-| **Default Email** | `admin@topwok.com` |
-| **Default Password** | `admin123` |
-
-> [!CAUTION]
-> **Immediately change the default admin password** in the dashboard after initial setup.
-
-### Security Implementation:
-- **Server-Side Pricing:** All cart items, coupon discounts, and delivery charges are re-verified on the server; client-submitted totals are never trusted.
-- **JWT Authentication:** Admin and customer endpoints require signed bearer tokens.
-- **Rate Limiting:** IP-based rate limiting on all public API endpoints and payment routes.
-- **CORS Whitelist:** Strict origin checks preventing cross-site scripting abuses.
-
----
-
-## API Reference
-
-All API routes are served under `/api/v1`.
-
-| Method | Endpoint | Description | Auth |
+| Role | Email | Default Password | Scope |
 | :--- | :--- | :--- | :--- |
-| `GET` | `/health` | Server and database health check | Public |
-| `GET` | `/public/menu` | Complete menu categories and dishes | Public |
-| `GET` | `/settings` | Delivery fee and minimum order settings | Public |
-| `POST` | `/orders` | Place a new order (Cash on Delivery or Revolut) | Public / Customer |
-| `GET` | `/orders/:orderNumber` | Live order tracking and status | Public / Customer |
-| `POST` | `/payments/revolut/checkout` | Create Revolut hosted checkout session | Public / Customer |
-| `POST` | `/payments/revolut/verify` | Verify Revolut payment on return | Public |
-| `POST` | `/payments/revolut/webhook` | Revolut asynchronous payment webhook | Revolut |
-| `POST` | `/auth/customer/register` | Customer sign up | Public |
-| `POST` | `/auth/customer/login` | Customer sign in | Public |
-| `GET` | `/customer/profile` | View customer profile and order history | Customer Token |
-| `POST` | `/auth/login` | Admin staff login | Public |
-| `GET` | `/admin/orders` | Fetch live orders with filters | Admin Token |
-| `PATCH`| `/admin/orders/:id/status`| Update order preparation/delivery state | Admin Token |
-| `POST` | `/payments/revolut/admin-verify/:id` | Re-check payment status with Revolut | Admin Token |
-| `GET` | `/admin/inventory` | Inventory items and stock counts | Admin Token |
-| `POST` | `/admin/inventory/:id/restock` | Fast restock inventory item | Admin Token |
-| `GET` | `/admin/staff` | Staff directory, work logs, and payroll | Admin Token |
-| `POST` | `/admin/staff` | Create new staff member with hire date checks | Admin Token |
+| `SUPER_ADMIN` | `admin@restaurant.local` | `admin123` | All branches & platform settings |
+| `BRANCH_ADMIN` | `main@restaurant.local` | `branch123` | Main Branch |
+| `BRANCH_ADMIN` | `downtown@restaurant.local` | `branch123` | Downtown Branch |
 
 ---
 
-## License & Support
+## API Overview
 
-This project is proprietary software built for **Top Wok Restaurant**. All rights reserved. For support, contact the system administrator.
+Base prefix: `/api/v1`
 
+- `GET /api/v1/health` — Database, schema, and payment configuration health check
+- `POST /api/v1/auth/login` & `POST /api/v1/auth/register` — Authentication
+- `GET /api/v1/branches` — List active branches
+- `GET /api/v1/public/menu` — Public storefront menu
+- `GET/POST/PATCH /api/v1/orders` — Order placement, tracking, and kitchen status updates
+- `GET/POST/PATCH/DELETE /api/v1/products`, `/categories`, `/cuisines`, `/coupons`, `/settings` — Catalog & store management
+- `POST /api/v1/payments/revolut/create-order` & `/api/revolut-webhook` — Revolut payment checkout & webhook

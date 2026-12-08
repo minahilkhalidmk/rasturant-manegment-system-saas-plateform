@@ -1,7 +1,7 @@
 {
-  "name": "topwok-ordering-backend",
+  "name": "restaurant-saas-backend",
   "version": "1.0.0",
-  "description": "Production-level Node.js + Express backend with Clean Architecture and Socket.IO real-time ordering system",
+  "description": "Multi-branch Restaurant Management & Online Ordering SaaS Backend (Node.js + Express + Prisma + Socket.IO)",
   "main": "app.js",
   "engines": {
     "node": ">=18.0.0"

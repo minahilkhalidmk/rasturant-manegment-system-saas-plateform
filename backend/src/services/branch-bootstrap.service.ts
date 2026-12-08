@@ -205,33 +205,6 @@ async function seedBranchesAndStaff(prisma: any): Promise<void> {
     );
   }
 
-  // 2. Migrate existing Camberley branch records to Farnborough
-  await runSql(
-    prisma,
-    `UPDATE Branch SET id='${DEFAULT_BRANCHES[1].id}', name='Farnborough', slug='farnborough', city='Farnborough', address='12 High Street, Farnborough, Hampshire, GU14 7NA' WHERE id='branch-camberley-001' OR slug='camberley'`,
-    'migrate Camberley branch to Farnborough',
-  );
-  await runSql(
-    prisma,
-    `UPDATE \`Order\` SET branchId='${DEFAULT_BRANCHES[1].id}' WHERE branchId='branch-camberley-001'`,
-    'migrate orders to farnborough',
-  );
-  await runSql(
-    prisma,
-    `UPDATE Employee SET branchId='${DEFAULT_BRANCHES[1].id}' WHERE branchId='branch-camberley-001'`,
-    'migrate employees to farnborough',
-  );
-  await runSql(
-    prisma,
-    `UPDATE Ingredient SET branchId='${DEFAULT_BRANCHES[1].id}' WHERE branchId='branch-camberley-001'`,
-    'migrate ingredients to farnborough',
-  );
-  await runSql(
-    prisma,
-    `UPDATE \`User\` SET branchId='${DEFAULT_BRANCHES[1].id}' WHERE branchId='branch-camberley-001'`,
-    'migrate users to farnborough',
-  );
-
   try {
     await prisma.employee.updateMany({ where: { branchId: null }, data: { branchId: DEFAULT_BRANCH_ID } });
   } catch (err: any) {
@@ -250,32 +223,25 @@ async function seedBranchesAndStaff(prisma: any): Promise<void> {
   );
 
   await upsertStaffUser(prisma, {
-    email: 'admin@topwok.com',
+    email: process.env.DEFAULT_ADMIN_EMAIL || 'admin@restaurant.local',
     name: 'Super Admin',
     role: 'SUPER_ADMIN',
     branchId: null,
-    password: 'admin123',
+    password: process.env.DEFAULT_ADMIN_PASSWORD || 'admin123',
   });
   await upsertStaffUser(prisma, {
-    email: 'deepcut@topwok.com',
-    name: 'Deepcut Branch Admin',
+    email: 'main@restaurant.local',
+    name: 'Main Branch Admin',
     role: 'BRANCH_ADMIN',
     branchId: DEFAULT_BRANCHES[0].id,
-    password: 'branch123',
+    password: process.env.DEFAULT_BRANCH_PASSWORD || 'branch123',
   });
   await upsertStaffUser(prisma, {
-    email: 'farnborough@topwok.com',
-    name: 'Farnborough Branch Admin',
+    email: 'downtown@restaurant.local',
+    name: 'Downtown Branch Admin',
     role: 'BRANCH_ADMIN',
     branchId: DEFAULT_BRANCHES[1].id,
-    password: 'branch123',
-  });
-  await upsertStaffUser(prisma, {
-    email: 'camberley@topwok.com',
-    name: 'Farnborough Branch Admin',
-    role: 'BRANCH_ADMIN',
-    branchId: DEFAULT_BRANCHES[1].id,
-    password: 'branch123',
+    password: process.env.DEFAULT_BRANCH_PASSWORD || 'branch123',
   });
 }
 

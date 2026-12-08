@@ -3,17 +3,17 @@ import { PrismaClient } from '@prisma/client';
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log('Seeding Top Wok complete multi-cuisine menu and staff accounts...');
+  console.log('Seeding Restaurant SaaS demo menu and admin account...');
 
   // 1. Seed Admin User
   await prisma.user.upsert({
-    where: { email: 'admin@topwok.com' },
+    where: { email: process.env.DEFAULT_ADMIN_EMAIL || 'admin@restaurant.local' },
     update: {},
     create: {
-      name: 'Top Wok Admin',
-      email: 'admin@topwok.com',
-      password: 'admin123',
-      role: 'ADMIN',
+      name: 'Platform Admin',
+      email: process.env.DEFAULT_ADMIN_EMAIL || 'admin@restaurant.local',
+      password: process.env.DEFAULT_ADMIN_PASSWORD || 'admin123',
+      role: 'SUPER_ADMIN',
     },
   });
 

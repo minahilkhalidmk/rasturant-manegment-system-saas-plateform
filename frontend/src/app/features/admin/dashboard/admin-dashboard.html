@@ -8,11 +8,11 @@
   <aside class="admin-sidebar" [class.mobile-open]="mobileSidebarOpen()">
     <!-- Sidebar Header & Brand -->
     <div class="sidebar-header">
-      <div class="brand-box" (click)="toggleSidebar()" [title]="sidebarCollapsed() ? 'Click to expand sidebar' : 'Top Wok Control Center'" style="cursor: pointer;">
-        <img src="images/top-wok-logo.png" alt="Top Wok" class="brand-logo" />
+      <div class="brand-box" (click)="toggleSidebar()" [title]="sidebarCollapsed() ? 'Click to expand sidebar' : 'Restaurant Control Center'" style="cursor: pointer;">
+        <img src="images/brand-logo.svg" alt="RestroOS" class="brand-logo" />
         @if (!sidebarCollapsed()) {
           <div class="brand-title">
-            <span class="brand-name">Top Wok</span>
+            <span class="brand-name">RestroOS</span>
             <span class="brand-sub">{{ isSuperAdmin() ? 'Super Admin' : currentBranchName() }}</span>
           </div>
         }
@@ -2836,17 +2836,17 @@
 
             <div class="ticket-divider"></div>
             <div class="ticket-footer">
-              <span>Top Wok Kitchen Display System</span>
+              <span>Kitchen Display System</span>
             </div>
           }
 
           <!-- CUSTOMER / RIDER COPY MODE -->
           @else {
             <div class="receipt-brand-header">
-              <img src="images/top-wok-logo.png" alt="Top Wok Logo" class="receipt-logo" />
-              <h2>TOP WOK RESTAURANT</h2>
-              <p class="brand-subtext">Authentic Asian Cuisine · Farnborough</p>
-              <p class="brand-contact">Tel: +44 1235 611707 · info@topwokfarnborough.uk</p>
+              <img src="images/brand-logo.svg" alt="Restaurant Logo" class="receipt-logo" />
+              <h2>RESTAURANT ORDER RECEIPT</h2>
+              <p class="brand-subtext">Multi-Branch Kitchen &amp; Ordering System</p>
+              <p class="brand-contact">RestroOS Platform</p>
             </div>
 
             <div class="receipt-divider">================================</div>
@@ -2934,8 +2934,7 @@
             <div class="receipt-divider">================================</div>
 
             <div class="receipt-footer-msg">
-              <p>Thank you for ordering with Top Wok!</p>
-              <p>topwokfarnborough.uk</p>
+              <p>Thank you for your order!</p>
             </div>
           }
 

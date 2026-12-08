@@ -121,7 +121,7 @@ export class HealthController {
       status: 'UP',
       uptime: process.uptime(),
       timestamp: new Date().toISOString(),
-      service: 'Topwok Online Ordering API',
+      service: 'Restaurant Management SaaS API',
       environment: process.env.NODE_ENV || 'development',
       mysql,
       hasDatabaseUrl: Boolean(process.env.DATABASE_URL),

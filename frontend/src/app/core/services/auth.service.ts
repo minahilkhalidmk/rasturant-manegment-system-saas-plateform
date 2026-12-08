@@ -33,10 +33,10 @@ export interface AuthUser {
   savedCards?: SavedCard[];
 }
 
-const TOKEN_KEY = 'topwok_auth_token';
-const USER_KEY = 'topwok_auth_user';
-const LEGACY_TOKEN_KEY = 'topwok_admin_token';
-const LEGACY_USER_KEY = 'topwok_admin_user';
+const TOKEN_KEY = 'restro_auth_token';
+const USER_KEY = 'restro_auth_user';
+const LEGACY_TOKEN_KEY = 'restro_admin_token';
+const LEGACY_USER_KEY = 'restro_admin_user';
 
 const STAFF_ROLES = new Set(['ADMIN', 'SUPER_ADMIN', 'BRANCH_ADMIN']);
 const SUPER_ROLES = new Set(['ADMIN', 'SUPER_ADMIN']);

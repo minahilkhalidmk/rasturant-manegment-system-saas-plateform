@@ -16,7 +16,7 @@ import { RESTAURANT } from '../../core/config/restaurant.config';
 
         <article class="glass-card pad">
           <p>
-            These terms apply to online orders placed with Top Wok through this website. By placing
+            These terms apply to online orders placed with {{ info.name }} through this website. By placing
             an order you agree to them.
           </p>
 

@@ -77,7 +77,7 @@ export class PaymentController {
       amount: amountMinor,
       currency: 'GBP',
       capture_mode: 'automatic',
-      description: `Top Wok order ${order.orderNumber}`,
+      description: `Order ${order.orderNumber}`,
       redirect_url: redirectUrl,
       merchant_order_data: {
         reference: order.orderNumber,

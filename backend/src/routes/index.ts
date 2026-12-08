@@ -18,14 +18,14 @@ const router = Router();
 router.get('/', (req, res) => {
   res.json({
     status: 'ONLINE',
-    message: 'Top Wok REST API v1 is operational',
+    message: 'Restaurant SaaS REST API v1 is operational',
     version: '1.0.0',
     timestamp: new Date().toISOString(),
   });
 });
 
 /**
- * Direct Revolut Webhook Endpoint (https://topwokcamberley.uk/api/revolut-webhook)
+ * Direct Revolut Webhook Endpoint (/api/revolut-webhook)
  */
 router.post('/revolut-webhook', paymentController.handleWebhook);
 

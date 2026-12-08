@@ -1,1 +1,0 @@
-function n(t,e){let s=t,r=String(s?.error?.errors?.[0]?.message||s?.error?.message||s?.message||"").trim();return!r||/prisma|invocation|ECONN|sql|Http failure|:\\|:\/|\.ts:|\.js:|too large for the column/i.test(r)||r.length>180?e:r}export{n as a};

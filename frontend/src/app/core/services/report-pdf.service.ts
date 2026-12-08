@@ -48,11 +48,11 @@ export class ReportPdfService {
     doc.setFillColor(212, 175, 55); // #d4af37 Gold
     doc.rect(margin, y + 31, contentWidth, 1.2, 'F');
 
-    // Top Wok Title
+    // Report Title
     doc.setTextColor(255, 255, 255);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(16);
-    doc.text('TOP WOK AUTHENTIC ASIAN CUISINE', margin + 6, y + 9);
+    doc.text('RESTAURANT MANAGEMENT SYSTEM', margin + 6, y + 9);
 
     // Subtitle & Tagline
     doc.setTextColor(212, 175, 55);
@@ -343,7 +343,7 @@ export class ReportPdfService {
 
     // Download PDF file
     const fileDate = this.formatIsoDate(endDate);
-    const filename = `TopWok_${periodType.toLowerCase()}_sales_report_${fileDate}.pdf`;
+    const filename = `restaurant_${periodType.toLowerCase()}_sales_report_${fileDate}.pdf`;
     doc.save(filename);
   }
 
@@ -353,7 +353,7 @@ export class ReportPdfService {
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(10);
     doc.setTextColor(24, 24, 27);
-    doc.text(`TOP WOK • ${title.toUpperCase()}`, margin, 10);
+    doc.text(`SALES REPORT • ${title.toUpperCase()}`, margin, 10);
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(7.5);
     doc.setTextColor(113, 113, 122);
@@ -374,7 +374,7 @@ export class ReportPdfService {
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(7);
     doc.setTextColor(161, 161, 170);
-    doc.text('Top Wok Asian Cuisine Management System • Strictly Confidential Sales Data', margin, pageHeight - 7);
+    doc.text('Restaurant Management System SaaS • Confidential Sales Data', margin, pageHeight - 7);
     doc.text(`Page ${pageNum} of ${totalPages}`, pageWidth - margin - 18, pageHeight - 7);
   }
 

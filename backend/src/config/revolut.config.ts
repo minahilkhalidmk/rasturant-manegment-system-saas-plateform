@@ -1,6 +1,6 @@
 /**
  * Revolut Production Configuration Service
- * Top Wok Online Ordering System
+ * Restaurant Management System SaaS
  */
 
 import { logger } from '../utils/logger.js';
@@ -25,7 +25,7 @@ export class RevolutConfig {
   public static readonly API_VERSION = '2024-09-01';
 
   /**
-   * Currency strictly enforced across Top Wok
+   * Default currency for payment processing
    */
   public static readonly CURRENCY = 'GBP';
 
@@ -40,7 +40,7 @@ export class RevolutConfig {
    * Retrieve Base Application URL for redirects
    */
   public static get appBaseUrl(): string {
-    const raw = (process.env.APP_BASE_URL || 'https://topwokcamberley.uk').trim();
+    const raw = (process.env.APP_BASE_URL || 'http://localhost:4200').trim();
     return raw.replace(/\/+$/, '');
   }
 

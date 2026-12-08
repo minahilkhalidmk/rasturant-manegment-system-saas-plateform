@@ -14,11 +14,10 @@
           <h1>Payment Could Not Be Confirmed</h1>
         </div>
         <p class="apology-message">
-          We could not confirm this card payment on our side yet. If your bank or Revolut already charged you, do not pay again. Call Top Wok on +44 1235 611707 and we will match the payment to your order.
+          We could not confirm this card payment on our side yet. If your bank or Revolut already charged you, do not pay again. Please contact support and we will match the payment to your order.
         </p>
         <div class="ctas mt-4">
-          <a href="tel:+441235611707" class="btn btn-gold">Call Top Wok</a>
-          <a routerLink="/home" class="btn btn-ghost">Return to Home</a>
+          <a routerLink="/home" class="btn btn-gold">Return to Home</a>
         </div>
       </div>
     } @else if (order(); as o) {
@@ -26,7 +25,7 @@
         <div class="apology-card glass-card">
           <div class="apology-header">
             <div class="apology-icon" aria-hidden="true">!</div>
-            <p class="eyebrow-danger">Notice from Top Wok Kitchen</p>
+            <p class="eyebrow-danger">Notice from the Kitchen</p>
             <h1>We Sincerely Apologize</h1>
           </div>
 
@@ -57,9 +56,9 @@
               <path d="M22 37.5 32 47l20-24" />
             </svg>
           </div>
-          <p class="eyebrow">Top Wok</p>
+          <p class="eyebrow">Order Status</p>
           <h1>Order Confirmed</h1>
-          <p class="muted">Thank you for ordering from Top Wok.</p>
+          <p class="muted">Thank you for your order.</p>
           <p class="oid">Order #{{ o.orderNumber || o.id }}</p>
 
           @if (verificationResult() === 'PROCESSING' || o.paymentStatus === 'UNDER_PROCESSING' || o.paymentStatus === 'PENDING') {

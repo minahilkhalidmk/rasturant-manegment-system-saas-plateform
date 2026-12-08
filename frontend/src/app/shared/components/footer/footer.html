@@ -1,10 +1,10 @@
 <footer class="foot">
   <div class="container grid">
     <div class="brand-col">
-      <img src="images/top-wok-logo.png" alt="Top Wok" width="72" height="72" />
-      <h3>Top Wok</h3>
-      <p class="eyebrow">Authentic Asian Cuisine</p>
-      <p class="muted">Freshly prepared Chinese, Korean and Japanese dishes, delivered across Deepcut and Farnborough.</p>
+      <img src="images/brand-logo.svg" [alt]="info.name" width="72" height="72" />
+      <h3>{{ info.name }}</h3>
+      <p class="eyebrow">{{ info.tagline }}</p>
+      <p class="muted">Multi-branch restaurant ordering, kitchen management, and delivery platform.</p>
     </div>
 
     <div>
@@ -31,7 +31,7 @@
     <div>
       <h4>Opening Hours</h4>
       <p>Open daily</p>
-      <p>4:00 PM – 10:00 PM</p>
+      <p>{{ info.hoursShort }}</p>
       @if (hasSocial()) {
         <div class="social">
           @if (info.social.instagram) {
@@ -47,5 +47,5 @@
       }
     </div>
   </div>
-  <div class="copy">© {{ year }} Top Wok, Farnborough. All rights reserved. Website by <a href="https://codrax.org" target="_blank" rel="noopener noreferrer">codrax.org</a></div>
+  <div class="copy">© {{ year }} {{ info.name }}. All rights reserved.</div>
 </footer>

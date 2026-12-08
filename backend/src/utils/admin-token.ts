@@ -15,7 +15,7 @@ function secret(): string {
   return (
     process.env.ADMIN_TOKEN_SECRET ||
     process.env.REVOLUT_SECRET_KEY ||
-    'topwok-change-this-secret-in-production'
+    'restro-saas-change-this-secret-in-production'
   );
 }
 

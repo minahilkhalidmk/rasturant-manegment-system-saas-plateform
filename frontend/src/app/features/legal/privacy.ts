@@ -16,7 +16,7 @@ import { RESTAURANT } from '../../core/config/restaurant.config';
 
         <article class="glass-card pad">
           <p>
-            Top Wok (“we”, “us”) operates the online ordering website for our restaurant at
+            {{ info.name }} (“we”, “us”) operates the online ordering website for our restaurant at
             {{ info.address }}. This policy explains how we handle personal information when you
             place an order or contact us.
           </p>

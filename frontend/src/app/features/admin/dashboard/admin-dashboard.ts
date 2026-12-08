@@ -167,7 +167,7 @@ export class AdminDashboardPage implements OnInit, OnDestroy {
   private readonly printedOrderIds = this.readPrintedOrderIds();
   private readonly autoPrintQueue: Order[] = [];
   private isAutoPrinting = false;
-  readonly adminDisplayName = computed(() => this.auth.currentUser()?.name || 'Top Wok Admin');
+  readonly adminDisplayName = computed(() => this.auth.currentUser()?.name || 'Admin');
   readonly adminRoleLabel = computed(() =>
     this.isSuperAdmin() ? 'Super Admin' : this.isBranchAdmin() ? 'Branch Admin' : 'Administrator'
   );
@@ -1207,7 +1207,7 @@ export class AdminDashboardPage implements OnInit, OnDestroy {
     const next = !this.autoPrintEnabled();
     this.autoPrintEnabled.set(next);
     try {
-      localStorage.setItem('topwok_auto_print', String(next));
+      localStorage.setItem('restro_auto_print', String(next));
     } catch {
       // ignore storage errors
     }
@@ -1219,7 +1219,7 @@ export class AdminDashboardPage implements OnInit, OnDestroy {
 
   private readAutoPrintPref(): boolean {
     try {
-      const saved = localStorage.getItem('topwok_auto_print');
+      const saved = localStorage.getItem('restro_auto_print');
       if (saved === 'true') return true;
       if (saved === 'false') return false;
     } catch {
@@ -1230,7 +1230,7 @@ export class AdminDashboardPage implements OnInit, OnDestroy {
 
   private readPrintedOrderIds(): Set<string> {
     try {
-      const raw = localStorage.getItem('topwok_auto_printed_ids');
+      const raw = localStorage.getItem('restro_auto_printed_ids');
       const parsed = raw ? JSON.parse(raw) : [];
       return new Set(Array.isArray(parsed) ? parsed.map(String) : []);
     } catch {
@@ -1242,7 +1242,7 @@ export class AdminDashboardPage implements OnInit, OnDestroy {
     this.printedOrderIds.add(orderId);
     try {
       const recent = Array.from(this.printedOrderIds).slice(-200);
-      localStorage.setItem('topwok_auto_printed_ids', JSON.stringify(recent));
+      localStorage.setItem('restro_auto_printed_ids', JSON.stringify(recent));
     } catch {
       // ignore storage errors
     }
@@ -2244,7 +2244,7 @@ export class AdminDashboardPage implements OnInit, OnDestroy {
       customer: {
         name: form.customerName.trim(),
         phone: normalizeUkPhone(form.customerPhone) || '+44 0000000000',
-        email: form.customerEmail.trim() || 'walkin@topwokfarnborough.uk',
+        email: form.customerEmail.trim() || 'walkin@restaurant.local',
         deliveryAddress: form.orderType === 'DELIVERY' ? form.deliveryAddress.trim() : undefined,
         notes: form.notes.trim() || undefined,
       },
