@@ -15,17 +15,13 @@
   width: min(1080px, calc(100% - 32px));
   height: min(90vh, 860px);
   max-height: 90vh;
-  background: linear-gradient(135deg, rgba(22, 15, 15, 0.92) 0%, rgba(12, 8, 8, 0.96) 100%);
-  border: 1px solid rgba(229, 184, 57, 0.35);
-  border-top: 1px solid rgba(255, 255, 255, 0.4);
+  background: #ffffff;
+  border: 1px solid rgba(24, 24, 27, 0.12);
   border-radius: 32px;
   overflow: hidden;
-  backdrop-filter: blur(28px) saturate(190%);
-  -webkit-backdrop-filter: blur(28px) saturate(190%);
   box-shadow:
-    0 48px 100px rgba(0, 0, 0, 0.65),
-    0 0 40px rgba(229, 184, 57, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    0 32px 80px rgba(15, 23, 42, 0.18),
+    0 0 32px rgba(198, 146, 20, 0.1);
   animation: pop 0.42s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -225,18 +221,18 @@
   font-weight: 700;
   color: var(--tw-gold-soft);
   margin: 6px 0 14px;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
+  text-shadow: none;
 }
 
 .desc {
-  color: rgba(255, 250, 242, 0.78);
+  color: var(--tw-cream-dim);
   font-size: 0.98rem;
   line-height: 1.7;
   margin-bottom: 22px;
 }
 
 .warn {
-  color: #ffb4a8;
+  color: #b91c1c;
   display: flex;
   gap: 8px;
   align-items: center;
@@ -248,9 +244,8 @@
   margin: 10px 0 20px;
   padding: 16px 18px;
   border-radius: 18px;
-  border: 1px solid rgba(239, 68, 68, 0.35);
-  background: rgba(239, 68, 68, 0.1);
-  backdrop-filter: blur(10px);
+  border: 1px solid rgba(220, 38, 38, 0.25);
+  background: #fef2f2;
 }
 
 .allergens h4,
@@ -262,21 +257,21 @@
   font-size: 0.78rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(255, 250, 242, 0.65);
+  color: var(--tw-muted);
   margin: 22px 0 12px;
   font-weight: 800;
 }
 
 .allergens h4 {
   margin-top: 0;
-  color: #ffd0c8;
+  color: #991b1b;
 }
 
 .allergens p {
   font-size: 0.82rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(255, 250, 242, 0.55);
+  color: #7f1d1d;
   margin-bottom: 8px;
   font-weight: 700;
 }
@@ -289,7 +284,7 @@
 
 .hint {
   margin: -4px 0 12px;
-  color: rgba(255, 250, 242, 0.55);
+  color: var(--tw-muted);
   font-size: 0.82rem;
 }
 
@@ -298,8 +293,8 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 2px;
-  border: 1px solid rgba(229, 184, 57, 0.22);
-  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(24, 24, 27, 0.14);
+  background: #faf9f6;
   color: inherit;
   border-radius: 16px;
   padding: 10px 14px;
@@ -311,7 +306,7 @@
 }
 
 .toggle-chip small {
-  color: rgba(255, 250, 242, 0.5);
+  color: var(--tw-muted);
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -342,16 +337,16 @@
   min-height: 84px;
   resize: vertical;
   border-radius: 16px;
-  border: 1px solid rgba(229, 184, 57, 0.22);
-  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(24, 24, 27, 0.14);
+  background: #faf9f6;
   color: inherit;
   padding: 12px 14px;
   font: inherit;
 }
 
 .warn-chip {
-  border-color: rgba(239, 68, 68, 0.45);
-  color: #ffd0c8;
+  border-color: rgba(220, 38, 38, 0.35);
+  color: #991b1b;
 }
 
 .pills {
@@ -365,9 +360,8 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 4px;
-  border: 1px solid rgba(229, 184, 57, 0.22);
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(12px);
+  border: 1px solid rgba(24, 24, 27, 0.14);
+  background: #faf9f6;
   color: inherit;
   border-radius: 18px;
   padding: 16px 18px;
@@ -385,7 +379,7 @@
 }
 
 .pills button small {
-  color: rgba(255, 250, 242, 0.55);
+  color: var(--tw-muted);
   font-size: 0.8rem;
   font-weight: 600;
 }

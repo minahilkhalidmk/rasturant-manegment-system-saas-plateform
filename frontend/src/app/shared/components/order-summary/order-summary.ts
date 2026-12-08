@@ -29,7 +29,7 @@ import { PkrPipe } from '../../pipes/pkr.pipe';
   styles: `
     .box { padding: 22px; display: grid; gap: 8px; }
     h3 { font-size: 1.5rem; margin-bottom: 8px; }
-    .row { display: flex; justify-content: space-between; gap: 12px; color: rgba(255,248,238,.7); font-size: .92rem; }
+    .row { display: flex; justify-content: space-between; gap: 12px; color: var(--tw-cream-dim); font-size: .92rem; }
     .total { border-top: 1px solid rgba(212,175,55,.2); padding-top: 10px; color: var(--tw-cream); }
     .total strong { color: var(--tw-gold-soft); font-size: 1.2rem; }
   `,

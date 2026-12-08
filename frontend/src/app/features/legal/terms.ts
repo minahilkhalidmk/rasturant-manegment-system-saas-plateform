@@ -67,7 +67,7 @@ import { RESTAURANT } from '../../core/config/restaurant.config';
   styles: `
     .legal { max-width: 760px; }
     .pad { padding: 28px; }
-    article p { color: rgba(255,248,238,.78); line-height: 1.7; }
+    article p { color: var(--tw-cream-dim); line-height: 1.7; }
     article h2 { margin: 28px 0 10px; font-size: 1.25rem; }
     .btn { margin-top: 24px; }
   `,

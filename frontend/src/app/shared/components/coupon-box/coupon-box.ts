@@ -118,7 +118,7 @@ import { PkrPipe } from '../../pipes/pkr.pipe';
       min-width: 90px;
     }
     .error-msg {
-      color: #ff6b6b;
+      color: #dc2626;
       font-size: 0.82rem;
       margin-top: 6px;
     }
@@ -145,12 +145,12 @@ import { PkrPipe } from '../../pipes/pkr.pipe';
     }
     .coupon-desc {
       font-size: 0.82rem;
-      color: rgba(255, 255, 255, 0.8);
+      color: var(--tw-cream-dim);
     }
     .btn-remove-coupon {
-      background: rgba(239, 68, 68, 0.15);
-      border: 1px solid rgba(239, 68, 68, 0.4);
-      color: #ff8d8d;
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      color: #b91c1c;
       border-radius: 6px;
       padding: 4px 10px;
       font-size: 0.8rem;
@@ -167,7 +167,7 @@ import { PkrPipe } from '../../pipes/pkr.pipe';
     }
     .available-label {
       font-size: 0.78rem;
-      color: rgba(255, 255, 255, 0.6);
+      color: var(--tw-muted);
       display: block;
       margin-bottom: 6px;
     }

@@ -25,9 +25,9 @@ import { IconComponent } from '../icon/icon';
       gap: 10px;
       padding: 11px 16px;
       border-radius: 999px;
-      border: 1px solid rgba(212,175,55,.16);
-      background: rgba(255,255,255,.03);
-      color: rgba(255,248,238,.55);
+      border: 1px solid rgba(24,24,27,.14);
+      background: #ffffff;
+      color: var(--tw-muted);
     }
     input {
       flex: 1;
@@ -38,7 +38,7 @@ import { IconComponent } from '../icon/icon';
       font-size: .92rem;
     }
     input::placeholder {
-      color: rgba(255,248,238,.38);
+      color: var(--tw-muted);
     }
   `,
 })

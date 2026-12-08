@@ -16,9 +16,9 @@ h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); margin: 8px 0; }
   display: grid; grid-template-columns: 1fr 1fr; gap: 12px; text-align: left; margin-bottom: 24px;
 }
 .facts div {
-  padding: 14px; border-radius: 16px; border: 1px solid rgba(212,175,55,.16); background: rgba(255,255,255,.03);
+  padding: 14px; border-radius: 16px; border: 1px solid rgba(24,24,27,.1); background: #ffffff;
 }
-.facts span { display: block; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,248,238,.5); }
+.facts span { display: block; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--tw-muted); }
 .progress { padding: 20px; text-align: left; margin-bottom: 18px; }
 .ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
 @keyframes pop { from { transform: scale(.7); opacity: 0; } to { transform: none; opacity: 1; } }
@@ -30,9 +30,9 @@ h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); margin: 8px 0; }
   padding: 3rem 2rem;
   text-align: center;
   border-radius: 20px;
-  background: linear-gradient(180deg, rgba(38, 18, 18, 0.95), rgba(20, 10, 10, 0.98));
-  border: 1px solid rgba(226, 74, 74, 0.35);
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6), 0 0 30px rgba(226, 74, 74, 0.15);
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  box-shadow: 0 16px 40px rgba(220, 38, 38, 0.1);
   animation: pop 0.4s ease-out;
 
   .apology-icon {
@@ -45,12 +45,12 @@ h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); margin: 8px 0; }
     font-weight: 700;
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    color: #ff8d8d;
+    color: #b91c1c;
     margin-bottom: 0.5rem;
   }
 
   h1 {
-    color: #ffffff;
+    color: var(--tw-cream);
     font-size: clamp(2rem, 4vw, 2.8rem);
     margin-bottom: 1rem;
   }
@@ -58,36 +58,36 @@ h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); margin: 8px 0; }
   .apology-message {
     font-size: 1.15rem;
     line-height: 1.6;
-    color: rgba(255, 248, 238, 0.9);
+    color: var(--tw-cream-dim);
     margin-bottom: 1.5rem;
     max-width: 580px;
     margin-left: auto;
     margin-right: auto;
 
     strong {
-      color: #ffd700;
+      color: var(--tw-gold-soft);
     }
   }
 
   .reason-box {
-    background: rgba(226, 74, 74, 0.15);
-    border: 1px solid rgba(226, 74, 74, 0.4);
+    background: #ffffff;
+    border: 1px solid #fca5a5;
     border-radius: 12px;
     padding: 1rem 1.5rem;
-    color: #ffb4b4;
+    color: #991b1b;
     font-size: 1rem;
     max-width: 540px;
     margin: 0 auto 1.5rem;
 
     strong {
-      color: #ffffff;
+      color: #7f1d1d;
     }
   }
 
   .apology-subtext {
     font-size: 0.95rem;
     line-height: 1.5;
-    color: rgba(255, 248, 238, 0.6);
+    color: var(--tw-muted);
     max-width: 520px;
     margin: 0 auto 1.5rem;
   }

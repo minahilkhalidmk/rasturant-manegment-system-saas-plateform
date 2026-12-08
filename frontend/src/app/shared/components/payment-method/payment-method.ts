@@ -32,15 +32,15 @@ import { IconComponent, IconName } from '../icon/icon';
       text-align: left;
       padding: 14px;
       border-radius: 16px;
-      border: 1px solid rgba(212,175,55,.16);
-      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(24,24,27,.14);
+      background: #ffffff;
       color: inherit;
     }
     .method.on {
       border-color: var(--tw-gold);
-      box-shadow: 0 0 0 1px rgba(212,175,55,.35), 0 0 24px rgba(212,175,55,.12);
+      box-shadow: 0 0 0 1px rgba(198,146,20,.35), 0 8px 24px rgba(198,146,20,.12);
     }
-    small { display: block; color: rgba(255,248,238,.5); }
+    small { display: block; color: var(--tw-muted); }
   `,
 })
 export class PaymentMethodComponent {

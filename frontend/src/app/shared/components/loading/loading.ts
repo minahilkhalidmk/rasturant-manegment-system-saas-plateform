@@ -15,7 +15,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
       place-items: center;
       gap: 16px;
       padding: 48px 0;
-      color: rgba(255, 248, 238, 0.7);
+      color: var(--tw-muted);
     }
     .ring {
       width: 42px;

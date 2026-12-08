@@ -47,7 +47,7 @@ import { IconComponent } from '../icon/icon';
       max-width: 260px;
       font-size: 0.92rem;
       line-height: 1.5;
-      color: rgba(255, 248, 238, 0.62);
+      color: var(--tw-muted);
     }
     .btn { margin-top: 8px; }
   `,

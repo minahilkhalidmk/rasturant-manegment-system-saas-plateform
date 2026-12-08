@@ -144,7 +144,7 @@
 
 .auth-home {
   width: fit-content;
-  color: rgba(255, 248, 238, 0.55);
+  color: var(--tw-muted);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -166,7 +166,7 @@
 }
 
 .auth-copy .lede {
-  color: rgba(255, 248, 238, 0.64);
+  color: var(--tw-muted);
   font-size: 0.95rem;
   line-height: 1.5;
   max-width: 46ch;
@@ -191,7 +191,7 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   font-weight: 800;
-  color: rgba(255, 248, 238, 0.58);
+  color: var(--tw-cream-dim);
 }
 
 .input-wrap {
@@ -201,9 +201,9 @@
   min-height: 50px;
   padding: 0 8px 0 14px;
   border-radius: 12px;
-  border: 1px solid rgba(229, 184, 57, 0.22);
-  background: rgba(255, 255, 255, 0.045);
-  color: rgba(255, 248, 238, 0.7);
+  border: 1px solid rgba(24, 24, 27, 0.14);
+  background: #ffffff;
+  color: var(--tw-muted);
 }
 
 .input-wrap:focus-within {
@@ -229,7 +229,7 @@
   width: 100%;
   border: 0 !important;
   background: transparent !important;
-  color: #fff8ee;
+  color: var(--tw-cream);
   font: inherit;
   padding: 12px 4px !important;
   outline: none;
@@ -239,7 +239,7 @@
 }
 
 .input-wrap input::placeholder {
-  color: rgba(255, 248, 238, 0.32);
+  color: var(--tw-muted);
 }
 
 .reveal {
@@ -312,7 +312,7 @@
   justify-content: space-between;
   gap: 12px;
   font-size: 0.78rem;
-  color: rgba(255, 248, 238, 0.58);
+  color: var(--tw-muted);
 }
 
 .strength-meta strong {
@@ -351,7 +351,7 @@
 
 .auth-switch {
   margin: 8px 0 0;
-  color: rgba(255, 248, 238, 0.58);
+  color: var(--tw-muted);
   font-size: 0.92rem;
   text-align: left;
 }

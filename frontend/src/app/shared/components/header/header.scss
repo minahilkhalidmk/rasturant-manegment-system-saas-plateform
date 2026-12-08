@@ -10,13 +10,13 @@
 }
 
 .nav.glassy {
-  background: rgba(12, 8, 8, 0.76);
-  backdrop-filter: blur(28px) saturate(190%);
-  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
   box-shadow:
-    0 12px 48px rgba(0, 0, 0, 0.42),
-    inset 0 -1px 0 rgba(229, 184, 57, 0.22);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    0 8px 32px rgba(15, 23, 42, 0.08),
+    inset 0 -1px 0 rgba(24, 24, 27, 0.08);
+  border-bottom: 1px solid rgba(24, 24, 27, 0.08);
 }
 
 .nav-inner {
@@ -61,17 +61,16 @@
   font-size: 1.35rem;
   font-weight: 700;
   letter-spacing: 0.05em;
-  background: linear-gradient(135deg, #ffffff 0%, var(--tw-gold-soft) 100%);
+  background: linear-gradient(135deg, #18181b 0%, var(--tw-gold-soft) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  text-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
 }
 
 .brand-text small {
   font-size: 0.72rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(255, 250, 242, 0.65);
+  color: var(--tw-muted);
   font-weight: 700;
 }
 
@@ -86,15 +85,15 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   font-weight: 700;
-  color: rgba(255, 250, 242, 0.75);
+  color: var(--tw-cream-dim);
   position: relative;
   transition: color 0.28s ease, text-shadow 0.28s ease;
 }
 
 .links a.active,
 .links a:hover {
-  color: #ffffff;
-  text-shadow: 0 0 12px var(--tw-gold-glow);
+  color: var(--tw-cream);
+  text-shadow: none;
 }
 
 .links a.active::after {
@@ -117,8 +116,8 @@
 .icon-btn {
   width: 46px;
   height: 46px;
-  border: 1px solid rgba(229, 184, 57, 0.3);
-  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(24, 24, 27, 0.12);
+  background: rgba(24, 24, 27, 0.04);
   backdrop-filter: blur(14px);
   color: var(--tw-cream);
   border-radius: 50%;
@@ -171,8 +170,8 @@
   gap: 4px;
   padding: 4px;
   border-radius: 999px;
-  border: 1px solid rgba(229, 184, 57, 0.28);
-  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(24, 24, 27, 0.12);
+  background: rgba(24, 24, 27, 0.04);
 }
 
 .session-link,
@@ -191,11 +190,11 @@
 }
 
 .session-link {
-  color: rgba(255, 250, 242, 0.86);
+  color: var(--tw-cream-dim);
 }
 
 .session-link:hover {
-  color: #fff;
+  color: var(--tw-cream);
 }
 
 .session-join {

@@ -50,10 +50,10 @@ import { ToastService } from '../../../core/services/toast.service';
       max-width: 420px;
       padding: 14px 18px;
       border-radius: 16px;
-      background: rgba(18, 12, 12, 0.94);
-      border: 1.5px solid rgba(229, 184, 57, 0.3);
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(24, 24, 27, 0.12);
       backdrop-filter: blur(20px);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      box-shadow: 0 18px 44px rgba(15, 23, 42, 0.14);
       display: flex;
       align-items: flex-start;
       gap: 14px;
@@ -79,13 +79,13 @@ import { ToastService } from '../../../core/services/toast.service';
       margin: 0;
       font-size: 0.92rem;
       line-height: 1.45;
-      color: rgba(255, 250, 242, 0.92);
+      color: var(--tw-cream);
       font-weight: 600;
     }
     .close-btn {
       background: none;
       border: none;
-      color: rgba(255, 255, 255, 0.6);
+      color: var(--tw-muted);
       font-size: 1rem;
       cursor: pointer;
       padding: 2px 6px;
@@ -93,26 +93,26 @@ import { ToastService } from '../../../core/services/toast.service';
       line-height: 1;
       transition: all 0.2s ease;
       &:hover {
-        color: #ffffff;
-        background: rgba(255, 255, 255, 0.15);
+        color: var(--tw-cream);
+        background: rgba(24, 24, 27, 0.08);
       }
     }
     .error {
-      background: rgba(30, 10, 12, 0.96);
-      border-color: rgba(239, 68, 68, 0.75);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 25px rgba(239, 68, 68, 0.3);
-      .toast-title { color: #f87171; }
+      background: #fef2f2;
+      border-color: #fca5a5;
+      box-shadow: 0 14px 36px rgba(220, 38, 38, 0.14);
+      .toast-title { color: #b91c1c; }
     }
     .warning {
-      background: rgba(28, 20, 10, 0.96);
-      border-color: rgba(245, 158, 11, 0.75);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 25px rgba(245, 158, 11, 0.25);
-      .toast-title { color: #fbbf24; }
+      background: #fffbeb;
+      border-color: #fcd34d;
+      box-shadow: 0 14px 36px rgba(217, 119, 6, 0.14);
+      .toast-title { color: #b45309; }
     }
     .success {
-      background: rgba(12, 24, 14, 0.96);
-      border-color: rgba(34, 197, 94, 0.65);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 25px rgba(34, 197, 94, 0.2);
+      background: #f0fdf4;
+      border-color: #86efac;
+      box-shadow: 0 14px 36px rgba(22, 163, 74, 0.14);
       .toast-title { color: #4ade80; }
     }
     .info {

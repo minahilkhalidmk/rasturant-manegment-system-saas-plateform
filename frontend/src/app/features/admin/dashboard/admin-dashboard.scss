@@ -1,22 +1,21 @@
 /* ==========================================================================
-   Admin Dashboard Theme - Collapsible Left Vertical Sidebar & Visual Analytics
-   Palette: Imperial Gold (#d4af37), Crimson Red (#b5121b), Deep Ink (#0c0c0c), Warm Cream (#fff8ee)
+   Admin Dashboard Theme - Clean Light SaaS Workspace
    ========================================================================== */
 
 :host {
-  --admin-bg: var(--tw-ink, #0c0c0c);
-  --admin-card-bg: linear-gradient(180deg, rgba(26, 26, 26, 0.95), rgba(16, 16, 16, 0.98));
-  --admin-sidebar-bg: linear-gradient(180deg, rgba(20, 20, 20, 0.98), rgba(10, 10, 10, 0.99));
-  --admin-gold: var(--tw-gold, #d4af37);
-  --admin-gold-soft: var(--tw-gold-soft, #e8c766);
-  --admin-red: var(--tw-primary, #b5121b);
-  --admin-red-deep: var(--tw-deep, #720d12);
-  --admin-cream: var(--tw-cream, #fff8ee);
-  --admin-muted: rgba(255, 248, 238, 0.65);
-  --admin-border: rgba(212, 175, 55, 0.35);
-  --admin-ok: #3dba7e;
-  --admin-warning: #ffb74d;
-  --admin-danger: #e24a4a;
+  --admin-bg: var(--tw-ink, #faf9f6);
+  --admin-card-bg: #ffffff;
+  --admin-sidebar-bg: #ffffff;
+  --admin-gold: var(--tw-gold, #c69214);
+  --admin-gold-soft: var(--tw-gold-soft, #9a6e08);
+  --admin-red: var(--tw-primary, #c8102e);
+  --admin-red-deep: var(--tw-deep, #8b0d1f);
+  --admin-cream: var(--tw-cream, #18181b);
+  --admin-muted: var(--tw-muted, #64748b);
+  --admin-border: rgba(24, 24, 27, 0.1);
+  --admin-ok: #16a34a;
+  --admin-warning: #d97706;
+  --admin-danger: #dc2626;
 
   display: block;
   min-height: 100vh;
@@ -45,7 +44,7 @@
   height: 100vh;
   background: var(--admin-sidebar-bg);
   border-right: 1px solid var(--admin-border);
-  box-shadow: 4px 0 25px rgba(0, 0, 0, 0.5);
+  box-shadow: 4px 0 24px rgba(15, 23, 42, 0.06);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -4410,4 +4409,102 @@
 
 .history-row.is-paid {
   border-color: rgba(61, 186, 126, 0.35);
+}
+
+/* ==========================================================================
+   LIGHT THEME READABILITY & SURFACE OVERRIDES
+   ========================================================================== */
+.admin-main,
+.admin-topbar,
+.admin-content {
+  color: var(--admin-cream);
+}
+
+.admin-sidebar .nav-item {
+  color: var(--admin-cream);
+}
+
+.admin-sidebar .nav-item:hover {
+  background: rgba(198, 146, 20, 0.1);
+  color: var(--admin-cream);
+}
+
+.admin-sidebar .nav-item.active {
+  background: linear-gradient(135deg, var(--admin-red), var(--admin-red-deep));
+  color: #ffffff;
+}
+
+.kpi-card,
+.orders-table-wrapper,
+.chart-card,
+.panel-card,
+.settings-card,
+.modal-card,
+.modal-box,
+.drawer-card,
+.history-row {
+  background: #ffffff !important;
+  border-color: rgba(24, 24, 27, 0.1) !important;
+  color: var(--admin-cream) !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05) !important;
+}
+
+.kpi-card h3,
+.kpi-card strong,
+.orders-table th,
+.orders-table td,
+.orders-table strong,
+.orders-table .cust-name,
+.modal-card h1,
+.modal-card h2,
+.modal-card h3,
+.modal-card h4,
+.modal-box h1,
+.modal-box h2,
+.modal-box h3,
+.modal-box h4,
+.admin-main h1,
+.admin-main h2,
+.admin-main h3,
+.admin-main h4,
+.admin-main h5,
+.admin-main h6 {
+  color: var(--admin-cream);
+}
+
+.orders-table thead th {
+  background: #f8f7f4 !important;
+  color: var(--admin-muted) !important;
+  border-bottom: 1px solid rgba(24, 24, 27, 0.1) !important;
+}
+
+.orders-table tbody tr {
+  border-bottom: 1px solid rgba(24, 24, 27, 0.07) !important;
+}
+
+.orders-table tbody tr:hover {
+  background: #faf9f6 !important;
+}
+
+.orders-table .time-sub,
+.orders-table .cust-phone,
+.history-row p,
+.history-pay span,
+.admin-main .muted,
+.admin-main label {
+  color: var(--admin-muted);
+}
+
+.admin-main input:not([type='checkbox']):not([type='radio']),
+.admin-main textarea,
+.admin-main select,
+.modal-card input:not([type='checkbox']):not([type='radio']),
+.modal-card textarea,
+.modal-card select,
+.modal-box input:not([type='checkbox']):not([type='radio']),
+.modal-box textarea,
+.modal-box select {
+  background: #ffffff !important;
+  color: var(--admin-cream) !important;
+  border-color: rgba(24, 24, 27, 0.16) !important;
 }

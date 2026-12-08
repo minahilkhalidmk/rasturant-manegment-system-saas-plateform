@@ -1,8 +1,8 @@
-# Top Wok — Run Locally Helper Script
+# RestroOS — Run Locally Helper Script
 # Starts Local MySQL (Port 3307), Backend API (Port 5000), and Frontend (Port 4200)
 
 Write-Host "========================================" -ForegroundColor Cyan
-Write-Host "  Top Wok Restaurant - Local Launcher  " -ForegroundColor Yellow
+Write-Host "  RestroOS SaaS - Local Launcher        " -ForegroundColor Yellow
 Write-Host "========================================" -ForegroundColor Cyan
 
 $WorkspaceRoot = $PSScriptRoot
@@ -40,5 +40,5 @@ if (-not $frontendPortCheck) {
 
 Write-Host "`nAll services active!" -ForegroundColor Cyan
 Write-Host "  Storefront: http://localhost:4200" -ForegroundColor White
-Write-Host "  Admin Area: http://localhost:4200/admin/login (admin@topwok.com / admin123)" -ForegroundColor White
+Write-Host "  Admin Area: http://localhost:4200/admin/login (admin@restaurant.local / admin123)" -ForegroundColor White
 Write-Host "  Backend API: http://localhost:5000/api/v1/health" -ForegroundColor White

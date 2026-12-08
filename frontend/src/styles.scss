@@ -1,32 +1,32 @@
-/* Top Wok Design Tokens - Ultra Bold, Easy to Read & Mouth-Watering */
+/* RestroOS Design Tokens - Clean Light Theme */
 :root {
-  --tw-primary: #d1121d;
-  --tw-primary-glow: rgba(209, 18, 29, 0.45);
-  --tw-deep: #61090e;
-  --tw-gold: #e5b839;
-  --tw-gold-soft: #fada7a;
-  --tw-gold-glow: rgba(229, 184, 57, 0.35);
-  --tw-sizzle: #ff5232;
-  --tw-sizzle-glow: rgba(255, 82, 50, 0.4);
-  --tw-cream: #fffaf2;
-  --tw-cream-dim: #f3e5ce;
-  --tw-dark: #0f0a0a;
-  --tw-charcoal: #181111;
-  --tw-ink: #070404;
-  --tw-muted: #a69c8f;
-  --tw-line: rgba(229, 184, 57, 0.32);
-  --tw-glass: rgba(255, 255, 255, 0.08);
-  --tw-glass-water: rgba(255, 255, 255, 0.14);
-  --tw-glass-heavy: rgba(18, 12, 12, 0.78);
-  --tw-border-water: rgba(255, 255, 255, 0.22);
-  --tw-danger: #ef4444;
-  --tw-ok: #22c55e;
+  --tw-primary: #c8102e;
+  --tw-primary-glow: rgba(200, 16, 46, 0.22);
+  --tw-deep: #8b0d1f;
+  --tw-gold: #c69214;
+  --tw-gold-soft: #9a6e08;
+  --tw-gold-glow: rgba(198, 146, 20, 0.22);
+  --tw-sizzle: #e04826;
+  --tw-sizzle-glow: rgba(224, 72, 38, 0.22);
+  --tw-cream: #18181b;
+  --tw-cream-dim: #3f3f46;
+  --tw-dark: #ffffff;
+  --tw-charcoal: #f3f1ec;
+  --tw-ink: #faf9f6;
+  --tw-muted: #64748b;
+  --tw-line: rgba(198, 146, 20, 0.28);
+  --tw-glass: rgba(255, 255, 255, 0.84);
+  --tw-glass-water: rgba(255, 255, 255, 0.92);
+  --tw-glass-heavy: rgba(255, 255, 255, 0.96);
+  --tw-border-water: rgba(24, 24, 27, 0.1);
+  --tw-danger: #dc2626;
+  --tw-ok: #16a34a;
   --tw-serif: 'Cormorant Garamond', Georgia, serif;
   --tw-sans: 'Manrope', system-ui, sans-serif;
   --tw-radius-sm: 14px;
   --tw-radius: 22px;
   --tw-radius-lg: 30px;
-  --tw-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --tw-shadow: 0 18px 44px rgba(15, 23, 42, 0.08);
   --tw-nav-h: 92px;
   --tw-ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -103,17 +103,17 @@ h4,
   line-height: 1.12;
   margin: 0;
   color: var(--tw-cream);
-  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.65);
+  text-shadow: none;
 }
 
 .text-gold-gradient {
-  background: linear-gradient(135deg, #ffffff 0%, var(--tw-gold-soft) 45%, var(--tw-gold) 100%);
+  background: linear-gradient(135deg, #18181b 0%, var(--tw-gold-soft) 50%, var(--tw-gold) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .text-sizzle-gradient {
-  background: linear-gradient(135deg, #ffffff 0%, #ff8a75 50%, var(--tw-sizzle) 100%);
+  background: linear-gradient(135deg, #18181b 0%, #c8102e 50%, var(--tw-sizzle) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -121,19 +121,19 @@ h4,
 p {
   margin: 0;
   font-weight: 500;
-  color: rgba(255, 250, 242, 0.88);
+  color: rgba(24, 24, 27, 0.82);
 }
 
-/* Ambient Liquid Background */
+/* Ambient Light Background */
 .app-shell {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   position: relative;
   background:
-    radial-gradient(1000px 600px at 15% -10%, rgba(209, 18, 29, 0.26), transparent 60%),
-    radial-gradient(800px 500px at 85% 15%, rgba(229, 184, 57, 0.18), transparent 55%),
-    radial-gradient(900px 600px at 50% 90%, rgba(255, 82, 50, 0.14), transparent 60%),
+    radial-gradient(1000px 600px at 15% -10%, rgba(200, 16, 46, 0.06), transparent 60%),
+    radial-gradient(800px 500px at 85% 15%, rgba(198, 146, 20, 0.08), transparent 55%),
+    radial-gradient(900px 600px at 50% 90%, rgba(224, 72, 38, 0.05), transparent 60%),
     var(--tw-ink);
 }
 
@@ -162,7 +162,6 @@ p {
   text-transform: uppercase;
   color: var(--tw-gold-soft);
   font-weight: 800;
-  text-shadow: 0 0 18px var(--tw-gold-glow);
 }
 
 /* Big, Bold Mouth-Watering Buttons */
@@ -236,16 +235,16 @@ button:focus-visible {
 }
 
 .btn-ghost {
-  background: rgba(255, 255, 255, 0.07);
+  background: rgba(24, 24, 27, 0.04);
   color: var(--tw-cream);
-  border-color: rgba(229, 184, 57, 0.45);
+  border-color: rgba(24, 24, 27, 0.18);
   backdrop-filter: blur(14px);
 }
 
 .btn-ghost:hover {
   border-color: var(--tw-gold);
-  background: rgba(229, 184, 57, 0.18);
-  box-shadow: 0 0 28px rgba(229, 184, 57, 0.25);
+  background: rgba(198, 146, 20, 0.12);
+  box-shadow: 0 8px 24px rgba(198, 146, 20, 0.16);
   transform: translateY(-2px);
 }
 
@@ -277,8 +276,8 @@ button:focus-visible {
   padding: 0;
   margin: 0;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(24, 24, 27, 0.15);
+  background: rgba(24, 24, 27, 0.05);
   color: var(--tw-cream);
   display: inline-flex;
   align-items: center;
@@ -315,17 +314,16 @@ app-icon svg {
   flex-shrink: 0;
 }
 
-/* Watery Ultra-Glass Card */
+/* Light Elevated Glass Card */
 .glass-card {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.04) 100%);
-  border: 1.5px solid rgba(229, 184, 57, 0.28);
-  border-top: 1.5px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(24, 24, 27, 0.09);
   border-radius: var(--tw-radius);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
   box-shadow:
-    0 28px 64px rgba(0, 0, 0, 0.42),
-    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    0 16px 40px rgba(15, 23, 42, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
   transition:
     transform 0.35s var(--tw-ease),
     border-color 0.35s ease,
@@ -333,10 +331,10 @@ app-icon svg {
 }
 
 .glass-card:hover {
-  border-color: rgba(229, 184, 57, 0.55);
+  border-color: rgba(198, 146, 20, 0.45);
   box-shadow:
-    0 36px 80px rgba(0, 0, 0, 0.55),
-    0 0 40px rgba(229, 184, 57, 0.25);
+    0 22px 50px rgba(15, 23, 42, 0.11),
+    0 0 24px rgba(198, 146, 20, 0.12);
 }
 
 .section {
@@ -349,7 +347,7 @@ app-icon svg {
 }
 
 .muted {
-  color: rgba(255, 250, 242, 0.8);
+  color: var(--tw-muted);
   font-weight: 500;
 }
 
@@ -386,9 +384,9 @@ app-icon svg {
 .overlay-scrim {
   position: fixed;
   inset: 0;
-  background: rgba(4, 2, 2, 0.40);
-  backdrop-filter: blur(8px) saturate(150%);
-  -webkit-backdrop-filter: blur(8px) saturate(150%);
+  background: rgba(15, 23, 42, 0.36);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   z-index: 60;
 }
 
@@ -398,9 +396,8 @@ app-icon svg {
   gap: 7px;
   padding: 8px 16px;
   border-radius: 999px;
-  border: 1.5px solid rgba(229, 184, 57, 0.35);
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(12px);
+  border: 1px solid rgba(24, 24, 27, 0.12);
+  background: #ffffff;
   font-size: 0.88rem;
   font-weight: 800;
   color: var(--tw-cream);
@@ -417,11 +414,11 @@ app-icon svg {
   letter-spacing: 0.18em;
   text-transform: uppercase;
   font-weight: 800;
-  background: rgba(12, 8, 8, 0.78);
-  border: 1.5px solid rgba(229, 184, 57, 0.5);
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(198, 146, 20, 0.4);
   color: var(--tw-gold-soft);
   backdrop-filter: blur(14px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
 }
 
 .badge.popular {
@@ -477,22 +474,21 @@ app-icon svg {
   font-size: 0.86rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(255, 250, 242, 0.82);
+  color: var(--tw-cream-dim);
   font-weight: 800;
 }
 
 .field input,
 .field textarea,
 .field select {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1.5px solid rgba(229, 184, 57, 0.3);
+  background: #ffffff;
+  border: 1.5px solid rgba(24, 24, 27, 0.14);
   border-radius: 16px;
   color: var(--tw-cream);
   padding: 16px 18px;
   outline: none;
   font-size: 1.05rem;
   font-weight: 600;
-  backdrop-filter: blur(14px);
   transition: border-color 0.28s ease, background 0.28s ease, box-shadow 0.28s ease;
 }
 
@@ -500,8 +496,8 @@ app-icon svg {
 .field textarea:focus,
 .field select:focus {
   border-color: var(--tw-gold);
-  background: rgba(229, 184, 57, 0.14);
-  box-shadow: 0 0 24px rgba(229, 184, 57, 0.3);
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(198, 146, 20, 0.15);
 }
 
 /* Prominent Invalid Field Highlight & High-Contrast Error Text */
@@ -530,13 +526,13 @@ select.ng-invalid.ng-touched {
   gap: 12px;
   padding: 14px 18px;
   border-radius: 14px;
-  background: rgba(45, 12, 16, 0.92);
-  border: 1.5px solid rgba(239, 68, 68, 0.7);
-  color: #fca5a5;
+  background: #fef2f2;
+  border: 1.5px solid #fca5a5;
+  color: #b91c1c;
   font-size: 0.94rem;
   font-weight: 700;
   margin-bottom: 20px;
-  box-shadow: 0 10px 25px rgba(239, 68, 68, 0.2);
+  box-shadow: 0 8px 20px rgba(220, 38, 38, 0.08);
 
   .banner-icon {
     font-size: 1.2rem;
@@ -587,27 +583,27 @@ select.ng-invalid.ng-touched {
 
 }
 
-/* Universal Dark Styling for native <select> & <option> dropdowns (Eliminates white box eyesores) */
+/* Universal Light Styling for native <select> & <option> dropdowns */
 select,
 option,
 optgroup,
 .form-select,
 .status-select-dropdown {
-  background-color: #161410 !important;
-  color: #fff8ee !important;
+  background-color: #ffffff !important;
+  color: #18181b !important;
 }
 
 option {
-  background-color: #161410 !important;
-  color: #fff8ee !important;
+  background-color: #ffffff !important;
+  color: #18181b !important;
   padding: 10px 14px;
 }
 
 option:checked,
 option:hover,
 option:focus {
-  background-color: #d4af37 !important;
-  color: #0c0b08 !important;
+  background-color: #c69214 !important;
+  color: #ffffff !important;
 }
 
 /* Global Fixed +44 Phone Input Group */
@@ -615,24 +611,24 @@ option:focus {
   display: flex !important;
   align-items: stretch !important;
   border-radius: 10px !important;
-  border: 1px solid rgba(229, 184, 57, 0.25) !important;
-  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(24, 24, 27, 0.16) !important;
+  background: #ffffff !important;
   overflow: hidden !important;
   transition: all 0.2s ease !important;
   width: 100% !important;
 
   &:focus-within {
-    border-color: #e5b839 !important;
-    box-shadow: 0 0 10px rgba(229, 184, 57, 0.25) !important;
+    border-color: #c69214 !important;
+    box-shadow: 0 0 0 3px rgba(198, 146, 20, 0.16) !important;
   }
 
   .phone-prefix-tag {
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
-    background: rgba(229, 184, 57, 0.14) !important;
-    border-right: 1px solid rgba(229, 184, 57, 0.25) !important;
-    color: #e5b839 !important;
+    background: rgba(198, 146, 20, 0.1) !important;
+    border-right: 1px solid rgba(24, 24, 27, 0.12) !important;
+    color: #9a6e08 !important;
     font-size: 0.88rem !important;
     font-weight: 800 !important;
     padding: 0 12px !important;
@@ -647,7 +643,7 @@ option:focus {
     background: transparent !important;
     box-shadow: none !important;
     padding: 10px 14px !important;
-    color: #ffffff !important;
+    color: #18181b !important;
     outline: none !important;
     font-size: 0.95rem !important;
     width: 100% !important;

@@ -25,7 +25,7 @@ import { IconComponent } from '../icon/icon';
       align-items: center;
       position: relative;
       padding: 10px 0 18px;
-      color: rgba(255,248,238,.4);
+      color: var(--tw-muted);
     }
     li::before {
       content: '';
@@ -44,7 +44,7 @@ import { IconComponent } from '../icon/icon';
     }
     .active { color: var(--tw-cream); }
     .active .dot { background: var(--tw-gold); color: #1a1204; border-color: var(--tw-gold); box-shadow: 0 0 16px rgba(212,175,55,.35); }
-    .done { color: rgba(255,248,238,.8); }
+    .done { color: var(--tw-cream-dim); }
     .done .dot { background: var(--tw-primary); border-color: var(--tw-primary); color: white; }
   `,
 })
