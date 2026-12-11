@@ -20,16 +20,16 @@ export interface StoreTemplateMeta {
 export const STORE_TEMPLATES: StoreTemplateMeta[] = [
   {
     id: 'editorial',
-    name: 'Editorial Classic',
-    badge: 'Template 01',
-    tagline: 'Refined Serif & Gold Hospitality',
+    name: 'Editorial Noir (Dark)',
+    badge: 'Template 01 · Dark',
+    tagline: 'Luxury Dark Obsidian & Gold',
     description:
-      'Centered glassmorphic hero over full-bleed photography, classic 3-column story cards, and warm ivory & gold typography.',
-    palette: ['#FAF9F6', '#C69214', '#C8102E'],
+      'Rich obsidian dark theme with full-bleed hero photography, warm gold accents, serif display typography, and dark glassmorphic cards.',
+    palette: ['#0A0808', '#E5B839', '#D1121D'],
     highlights: [
-      'Full-bleed hero slider with centered showcase card',
+      'Full-bleed dark luxury hero & parallax banner',
+      'Obsidian surfaces with warm gold & crimson accents',
       'Cormorant Garamond serif editorial headings',
-      'Parallax culinary banner & 4-column menu grid',
     ],
     previewImage: 'images/hero-slide-1.jpg',
   },

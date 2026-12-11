@@ -436,3 +436,20 @@
     font-size: 1.7rem;
   }
 }
+
+/* Template 01: Editorial Noir Dark Auth Panel */
+:host-context([data-template='editorial']) .auth-page {
+  background: #0b0808;
+}
+
+:host-context([data-template='editorial']) .auth-panel {
+  background:
+    radial-gradient(520px 240px at 100% 0%, rgba(229, 184, 57, 0.08), transparent 60%),
+    radial-gradient(420px 220px at 0% 100%, rgba(209, 18, 29, 0.12), transparent 55%),
+    #110c0c;
+}
+
+:host-context([data-template='editorial']) .input-wrap {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(229, 184, 57, 0.25);
+}

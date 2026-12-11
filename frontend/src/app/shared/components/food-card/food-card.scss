@@ -311,6 +311,17 @@ p {
   }
 }
 
+/* Template 01: Editorial Noir Dark Card */
+:host-context([data-template='editorial']) .card {
+  background: linear-gradient(160deg, #1b1414 0%, #110c0c 100%);
+  border-color: rgba(229, 184, 57, 0.24);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+:host-context([data-template='editorial']) .card::after {
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
 /* Template 02: Warm Bistro Card */
 :host-context([data-template='bistro']) .card {
   border-radius: 26px;

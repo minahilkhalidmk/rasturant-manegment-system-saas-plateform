@@ -304,6 +304,18 @@
   }
 }
 
+/* Template 01: Editorial Noir Dark Header */
+:host-context([data-template='editorial']) .nav.glassy {
+  background: rgba(12, 8, 8, 0.84);
+  border-bottom-color: rgba(229, 184, 57, 0.2);
+}
+
+:host-context([data-template='editorial']) .brand-text strong {
+  background: linear-gradient(135deg, #ffffff 0%, #fada7a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
 /* Template 02: Warm Bistro Header */
 :host-context([data-template='bistro']) .nav.glassy {
   background: rgba(255, 251, 245, 0.94);

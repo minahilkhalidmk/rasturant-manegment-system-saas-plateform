@@ -409,3 +409,19 @@
     padding: 24px;
   }
 }
+
+/* Template 01: Editorial Noir Dark Cards */
+:host-context([data-template='editorial']) .highlights article {
+  background: linear-gradient(150deg, #1b1414 0%, #120d0d 100%);
+  border-color: rgba(229, 184, 57, 0.24);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.42);
+}
+
+:host-context([data-template='editorial']) .visit-card {
+  background:
+    radial-gradient(800px 300px at 100% 0%, rgba(209, 18, 29, 0.25), transparent 60%),
+    radial-gradient(600px 300px at 0% 100%, rgba(229, 184, 57, 0.16), transparent 55%),
+    linear-gradient(135deg, #1b1212, #100b0b);
+  border-color: rgba(229, 184, 57, 0.28);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.5);
+}

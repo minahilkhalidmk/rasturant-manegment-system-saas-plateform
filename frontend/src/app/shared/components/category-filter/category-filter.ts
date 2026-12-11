@@ -50,6 +50,15 @@ import { MenuService } from '../../../core/services/menu.service';
       box-shadow: 0 10px 28px rgba(229, 184, 57, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.6);
       transform: translateY(-2px) scale(1.03);
     }
+    :host-context([data-template='editorial']) button {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(229, 184, 57, 0.28);
+      color: rgba(255, 250, 242, 0.8);
+    }
+    :host-context([data-template='editorial']) button:hover {
+      background: rgba(229, 184, 57, 0.16);
+      color: #ffffff;
+    }
     :host-context([data-template='bistro']) button.active {
       color: #ffffff;
       background: linear-gradient(135deg, #ea580c, #c2410c);

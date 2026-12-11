@@ -99,6 +99,18 @@ h4 {
   text-decoration: none;
 }
 
+/* Template 01: Editorial Noir Dark Footer */
+:host-context([data-template='editorial']) .foot {
+  background:
+    radial-gradient(600px 200px at 50% 0%, rgba(209, 18, 29, 0.16), transparent 70%),
+    #0a0808;
+  border-top: 1px solid rgba(229, 184, 57, 0.16);
+}
+
+:host-context([data-template='editorial']) .copy {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
 /* Template 02: Warm Bistro Footer */
 :host-context([data-template='bistro']) .foot {
   background: #fef3e2;

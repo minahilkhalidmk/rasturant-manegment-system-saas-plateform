@@ -155,6 +155,13 @@
   }
 }
 
+/* Template 01: Editorial Noir Dark Filter Bar */
+:host-context([data-template='editorial']) .filter-bar {
+  background: rgba(20, 15, 15, 0.92);
+  border-color: rgba(229, 184, 57, 0.24);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
 /* Template 02: Warm Bistro Menu Header */
 :host-context([data-template='bistro']) .menu-hero {
   min-height: auto;

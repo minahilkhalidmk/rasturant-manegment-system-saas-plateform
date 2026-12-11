@@ -40,6 +40,10 @@ import { IconComponent } from '../icon/icon';
     input::placeholder {
       color: var(--tw-muted);
     }
+    :host-context([data-template='editorial']) .search {
+      background: #161111;
+      border-color: rgba(229, 184, 57, 0.28);
+    }
   `,
 })
 export class SearchComponent {

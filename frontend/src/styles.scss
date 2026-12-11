@@ -31,6 +31,71 @@
   --tw-ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Template 01: Editorial Noir (Dark Luxury Theme) */
+:root[data-template='editorial'] {
+  --tw-primary: #d1121d;
+  --tw-primary-glow: rgba(209, 18, 29, 0.45);
+  --tw-deep: #61090e;
+  --tw-gold: #e5b839;
+  --tw-gold-soft: #fada7a;
+  --tw-gold-glow: rgba(229, 184, 57, 0.32);
+  --tw-cream: #fffaf2;
+  --tw-cream-dim: rgba(255, 250, 242, 0.82);
+  --tw-dark: #120e0e;
+  --tw-charcoal: #1a1414;
+  --tw-ink: #0a0808;
+  --tw-muted: rgba(255, 250, 242, 0.64);
+  --tw-glass: rgba(20, 15, 15, 0.86);
+  --tw-glass-heavy: rgba(18, 12, 12, 0.94);
+  --tw-border-water: rgba(229, 184, 57, 0.24);
+  --tw-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+:root[data-template='editorial'] .app-shell {
+  background:
+    radial-gradient(1000px 600px at 15% -10%, rgba(209, 18, 29, 0.2), transparent 60%),
+    radial-gradient(800px 500px at 85% 15%, rgba(229, 184, 57, 0.14), transparent 55%),
+    var(--tw-ink);
+}
+
+:root[data-template='editorial'] p {
+  color: rgba(255, 250, 242, 0.84);
+}
+
+:root[data-template='editorial'] .glass-card {
+  background: rgba(22, 16, 16, 0.88);
+  border-color: rgba(229, 184, 57, 0.26);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+}
+
+:root[data-template='editorial'] .btn-ghost {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--tw-cream);
+  border-color: rgba(229, 184, 57, 0.35);
+}
+
+:root[data-template='editorial'] .chip,
+:root[data-template='editorial'] .badge {
+  background: rgba(18, 13, 13, 0.9);
+  border-color: rgba(229, 184, 57, 0.35);
+  color: var(--tw-cream);
+}
+
+:root[data-template='editorial'] .field input,
+:root[data-template='editorial'] .field textarea,
+:root[data-template='editorial'] .field select,
+:root[data-template='editorial'] select,
+:root[data-template='editorial'] option,
+:root[data-template='editorial'] .phone-input-wrap {
+  background-color: #161111 !important;
+  color: #fffaf2 !important;
+  border-color: rgba(229, 184, 57, 0.28) !important;
+}
+
+:root[data-template='editorial'] .phone-input-wrap input {
+  color: #fffaf2 !important;
+}
+
 /* Template 02: Warm Bistro Split */
 :root[data-template='bistro'] {
   --tw-primary: #c2410c;
