@@ -266,6 +266,8 @@ model StoreSettings {
   deliveryFee           Float    @default(2.50)
   freeDeliveryThreshold Float    @default(25.00)
   currency              String   @default("GBP")
+  storeTemplate         String   @default("editorial")
+  templateLocked        Boolean  @default(false)
   updatedAt             DateTime @updatedAt
 }
 

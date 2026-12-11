@@ -14,6 +14,7 @@
       @for (c of cuisines(); track c.id) {
         <a [routerLink]="['/menu', c.id]" routerLinkActive="active">{{ c.name.replace(' Kitchen', '') }}</a>
       }
+      <a routerLink="/templates" routerLinkActive="active">Templates</a>
     </nav>
 
     <div class="actions">

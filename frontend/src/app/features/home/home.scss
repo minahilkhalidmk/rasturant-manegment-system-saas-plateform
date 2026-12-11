@@ -215,3 +215,197 @@
     padding: 36px 26px;
   }
 }
+
+/* ==========================================================================
+   TEMPLATE 02: WARM BISTRO SPLIT
+   ========================================================================== */
+.bistro-hero {
+  padding: 56px 0 32px;
+}
+
+.bistro-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.bistro-pill {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(194, 65, 12, 0.1);
+  color: var(--tw-primary);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.bistro-copy h1 {
+  font-size: clamp(2.8rem, 5.2vw, 4.4rem);
+  margin-bottom: 16px;
+}
+
+.bistro-lede {
+  font-size: 1.08rem;
+  color: var(--tw-cream-dim);
+  max-width: 48ch;
+  margin-bottom: 28px;
+}
+
+.bistro-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.bistro-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 0.9rem;
+  color: var(--tw-muted);
+  font-weight: 600;
+}
+
+.bistro-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bistro-media {
+  border-radius: 32px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  box-shadow: 0 24px 60px rgba(124, 45, 18, 0.14);
+  border: 6px solid #ffffff;
+}
+
+.bistro-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bistro-strip {
+  padding: 28px 0;
+}
+
+.strip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.strip-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 22px;
+}
+
+.strip-item app-icon {
+  color: var(--tw-primary);
+  margin-top: 2px;
+}
+
+.strip-item p {
+  font-size: 0.88rem;
+  color: var(--tw-muted);
+  margin-top: 4px;
+}
+
+/* ==========================================================================
+   TEMPLATE 03: MODERN SAAS EXPRESS
+   ========================================================================== */
+.modern-hero {
+  padding: 40px 0 24px;
+}
+
+.modern-shell {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 32px;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  border-radius: 20px;
+  padding: 36px;
+  box-shadow: 0 14px 40px rgba(15, 23, 42, 0.06);
+}
+
+.modern-kicker {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tw-primary);
+  margin-bottom: 10px;
+}
+
+.modern-copy h1 {
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.modern-sub {
+  color: var(--tw-muted);
+  font-size: 1rem;
+  max-width: 50ch;
+  margin-bottom: 24px;
+}
+
+.modern-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.modern-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.modern-stats strong {
+  display: block;
+  font-size: 1.05rem;
+  color: var(--tw-cream);
+}
+
+.modern-stats span {
+  font-size: 0.8rem;
+  color: var(--tw-muted);
+}
+
+.modern-visual {
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+
+.modern-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  .bistro-grid,
+  .strip-grid,
+  .modern-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .modern-shell {
+    padding: 24px;
+  }
+}

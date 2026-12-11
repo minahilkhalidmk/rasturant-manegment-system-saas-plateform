@@ -1,66 +1,177 @@
-<div class="page-enter home">
-  <app-hero />
-  <app-cuisine-selector [cuisines]="cuisines()" />
-
-  <section class="section soul">
-    <div class="container">
-      <p class="eyebrow">Our culinary standard</p>
-      <h2 class="section-title">Made Fresh. Served With Soul.</h2>
-      <div class="gold-rule"></div>
-      <div class="highlights">
-        <article>
-          <span class="num">01</span>
-          <app-icon name="leaf" [size]="26" />
-          <h3>Fresh Ingredients</h3>
-          <p>Produce, meats and seafood sourced daily for wok-fired clarity of flavor.</p>
-        </article>
-        <article>
-          <span class="num">02</span>
-          <app-icon name="bowl" [size]="26" />
-          <h3>Authentic Recipes</h3>
-          <p>Korean, Chinese and Japanese kitchens, each honoring its own tradition.</p>
-        </article>
-        <article>
-          <span class="num">03</span>
-          <app-icon name="spark" [size]="26" />
-          <h3>Chef Crafted</h3>
-          <p>Every plate finished with the discipline of a restaurant kitchen — not a dark store.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Parallax Asian Culinary Showcase Banner -->
-  <section class="parallax-banner">
-    <div class="parallax-bg"></div>
-    <div class="parallax-overlay"></div>
-    <div class="container parallax-content">
-      <p class="eyebrow gold-glow">Wok Hei  ·  The Breath of the Wok</p>
-      <h2 class="parallax-headline">Mastered Over Open Flames</h2>
-      <p class="parallax-sub">
-        High-heat wok searing locks in intense aromas, smoky char, and vibrant natural flavors in every single dish.
-      </p>
-      <div class="gold-rule center"></div>
-      <a routerLink="/menu" class="btn btn-gold neon-btn">Explore Full Menu</a>
-    </div>
-  </section>
-
-  <section class="section selection">
-    <div class="container">
-      <div class="head">
-        <div>
-          <p class="eyebrow">From the pass</p>
-          <h2 class="section-title">Chef's Selection</h2>
-          <div class="gold-rule"></div>
+<div class="page-enter home" [attr.data-template]="tpl.effectiveTemplate()">
+  @if (tpl.effectiveTemplate() === 'bistro') {
+    <!-- TEMPLATE 02: WARM BISTRO SPLIT VIEW -->
+    <section class="bistro-hero">
+      <div class="container bistro-grid">
+        <div class="bistro-copy">
+          <span class="bistro-pill">{{ info.tagline }}</span>
+          <h1>{{ info.name }}</h1>
+          <p class="bistro-lede">
+            Warm neighborhood hospitality, freshly cooked seasonal plates, and seamless delivery or collection from our kitchen to your table.
+          </p>
+          <div class="bistro-ctas">
+            <a routerLink="/menu" class="btn btn-red">Browse Full Menu</a>
+            <a routerLink="/templates" class="btn btn-ghost">Compare Templates</a>
+          </div>
+          <div class="bistro-meta">
+            <span><app-icon name="clock" [size]="16" /> {{ info.hoursShort }}</span>
+            <span><app-icon name="map" [size]="16" /> {{ info.city }}</span>
+          </div>
         </div>
-        <a routerLink="/menu" class="btn btn-ghost desktop-more">View Full Menu</a>
+        <div class="bistro-media">
+          <img src="images/hero-slide-2.jpg" alt="Freshly plated dishes" />
+        </div>
       </div>
-      <app-food-grid [items]="popular()" />
-      <div class="more mobile-more">
-        <a routerLink="/menu" class="btn btn-ghost">View Full Menu</a>
+    </section>
+
+    <section class="section bistro-strip">
+      <div class="container strip-grid">
+        <div class="strip-item glass-card">
+          <app-icon name="leaf" [size]="22" />
+          <div>
+            <strong>Farm-Fresh Produce</strong>
+            <p>Prepared daily with locally sourced ingredients.</p>
+          </div>
+        </div>
+        <div class="strip-item glass-card">
+          <app-icon name="bowl" [size]="22" />
+          <div>
+            <strong>Cooked To Order</strong>
+            <p>Every dish is crafted fresh when you place your order.</p>
+          </div>
+        </div>
+        <div class="strip-item glass-card">
+          <app-icon name="spark" [size]="22" />
+          <div>
+            <strong>Live Order Tracking</strong>
+            <p>Follow your meal from kitchen prep to your doorstep.</p>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <section class="section selection">
+      <div class="container">
+        <div class="head">
+          <div>
+            <p class="eyebrow">Bistro Favorites</p>
+            <h2 class="section-title">Popular Dishes</h2>
+            <div class="gold-rule"></div>
+          </div>
+          <a routerLink="/menu" class="btn btn-ghost desktop-more">Explore Menu</a>
+        </div>
+        <app-food-grid [items]="popular()" />
+      </div>
+    </section>
+
+    <app-cuisine-selector [cuisines]="cuisines()" />
+
+  } @else if (tpl.effectiveTemplate() === 'modern') {
+    <!-- TEMPLATE 03: MODERN SAAS EXPRESS VIEW -->
+    <section class="modern-hero">
+      <div class="container modern-shell">
+        <div class="modern-copy">
+          <p class="modern-kicker">Online Ordering · Live Kitchen · Multi-Branch</p>
+          <h1>Order Fresh From {{ info.name }}</h1>
+          <p class="modern-sub">
+            Fast, reliable online ordering with real-time kitchen tracking, instant checkout, and multi-branch pickup or delivery.
+          </p>
+          <div class="modern-actions">
+            <a routerLink="/menu" class="btn btn-red">Start Your Order</a>
+            <a routerLink="/signup" class="btn btn-ghost">Create Account</a>
+          </div>
+          <div class="modern-stats">
+            <div><strong>{{ info.pickupTime }}</strong><span>Pickup Ready</span></div>
+            <div><strong>{{ info.standardDeliveryTime }}</strong><span>Delivery ETA</span></div>
+            <div><strong>{{ info.hoursShort }}</strong><span>Open Daily</span></div>
+          </div>
+        </div>
+        <div class="modern-visual">
+          <img src="images/hero-slide-3.jpg" alt="Modern culinary spread" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section selection">
+      <div class="container">
+        <div class="head">
+          <div>
+            <p class="eyebrow">Quick Order</p>
+            <h2 class="section-title">Trending On The Menu</h2>
+          </div>
+          <a routerLink="/menu" class="btn btn-ghost desktop-more">View All Dishes</a>
+        </div>
+        <app-food-grid [items]="popular()" />
+      </div>
+    </section>
+
+    <app-cuisine-selector [cuisines]="cuisines()" />
+
+  } @else {
+    <!-- TEMPLATE 01: EDITORIAL CLASSIC VIEW -->
+    <app-hero />
+    <app-cuisine-selector [cuisines]="cuisines()" />
+
+    <section class="section soul">
+      <div class="container">
+        <p class="eyebrow">Our culinary standard</p>
+        <h2 class="section-title">Made Fresh. Served With Soul.</h2>
+        <div class="gold-rule"></div>
+        <div class="highlights">
+          <article>
+            <span class="num">01</span>
+            <app-icon name="leaf" [size]="26" />
+            <h3>Fresh Ingredients</h3>
+            <p>Produce, meats and seafood sourced daily for wok-fired clarity of flavor.</p>
+          </article>
+          <article>
+            <span class="num">02</span>
+            <app-icon name="bowl" [size]="26" />
+            <h3>Authentic Recipes</h3>
+            <p>Korean, Chinese and Japanese kitchens, each honoring its own tradition.</p>
+          </article>
+          <article>
+            <span class="num">03</span>
+            <app-icon name="spark" [size]="26" />
+            <h3>Chef Crafted</h3>
+            <p>Every plate finished with the discipline of a restaurant kitchen — not a dark store.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Parallax Culinary Showcase Banner -->
+    <section class="parallax-banner">
+      <div class="parallax-bg"></div>
+      <div class="parallax-overlay"></div>
+      <div class="container parallax-content">
+        <p class="eyebrow gold-glow">Crafted Fresh  ·  Every Single Order</p>
+        <h2 class="parallax-headline">Mastered Over Open Flames</h2>
+        <p class="parallax-sub">
+          High-heat searing locks in intense aromas, smoky char, and vibrant natural flavors in every single dish.
+        </p>
+        <div class="gold-rule center"></div>
+        <a routerLink="/menu" class="btn btn-gold neon-btn">Explore Full Menu</a>
+      </div>
+    </section>
+
+    <section class="section selection">
+      <div class="container">
+        <div class="head">
+          <div>
+            <p class="eyebrow">From the pass</p>
+            <h2 class="section-title">Chef's Selection</h2>
+            <div class="gold-rule"></div>
+          </div>
+          <a routerLink="/menu" class="btn btn-ghost desktop-more">View Full Menu</a>
+        </div>
+        <app-food-grid [items]="popular()" />
+        <div class="more mobile-more">
+          <a routerLink="/menu" class="btn btn-ghost">View Full Menu</a>
+        </div>
+      </div>
+    </section>
+  }
 
   <section class="section visit">
     <div class="container visit-card">

@@ -70,6 +70,11 @@ export const routes: Routes = [
     title: 'Terms of Service | RestroOS',
   },
   {
+    path: 'templates',
+    loadComponent: () => import('./features/templates/templates').then((m) => m.TemplatesPage),
+    title: 'Templates | RestroOS',
+  },
+  {
     path: 'admin/login',
     redirectTo: 'login',
     pathMatch: 'full',

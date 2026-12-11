@@ -184,6 +184,8 @@ async function ensureLiveSchema(prisma: any): Promise<void> {
     ['Category.cuisineId', 'ALTER TABLE Category ADD COLUMN cuisineId VARCHAR(191) NULL'],
     ['OrderItem.selectedOptions', 'ALTER TABLE OrderItem ADD COLUMN selectedOptions TEXT NULL'],
     ['PayrollRecord.paidBy', 'ALTER TABLE PayrollRecord ADD COLUMN paidBy VARCHAR(191) NULL'],
+    ['StoreSettings.storeTemplate', "ALTER TABLE StoreSettings ADD COLUMN storeTemplate VARCHAR(32) NOT NULL DEFAULT 'editorial'"],
+    ['StoreSettings.templateLocked', 'ALTER TABLE StoreSettings ADD COLUMN templateLocked BOOLEAN NOT NULL DEFAULT false'],
   ];
 
   for (const [label, sql] of alters) {

@@ -4,8 +4,10 @@ import { requireAdmin } from '../middlewares/auth.middleware.js';
 
 const router = Router();
 
-// Public store settings endpoint
+// Public store settings endpoints
 router.get('/', settingsController.getPublicSettings);
+router.get('/template', settingsController.getTemplateState);
+router.post('/template/lock', settingsController.lockTemplate);
 
 // Admin store settings endpoints
 router.get('/admin', requireAdmin, settingsController.getAdminSettings);
