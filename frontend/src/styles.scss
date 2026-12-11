@@ -46,14 +46,37 @@
   --tw-radius-lg: 36px;
 }
 
+:root[data-template='bistro'] .app-shell {
+  background:
+    radial-gradient(900px 520px at 10% 0%, rgba(217, 119, 6, 0.09), transparent 60%),
+    radial-gradient(800px 520px at 90% 20%, rgba(194, 65, 12, 0.06), transparent 55%),
+    var(--tw-ink);
+}
+
+:root[data-template='bistro'] .btn-gold {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 60%, #b45309 100%);
+  color: #ffffff;
+  border-radius: 999px;
+}
+
+:root[data-template='bistro'] .btn-red {
+  border-radius: 999px;
+}
+
+:root[data-template='bistro'] .glass-card {
+  background: #fffdf9;
+  border: 1px solid rgba(194, 65, 12, 0.14);
+  box-shadow: 0 16px 40px rgba(124, 45, 18, 0.07);
+}
+
 /* Template 03: Modern SaaS Express */
 :root[data-template='modern'] {
   --tw-primary: #059669;
   --tw-primary-glow: rgba(5, 150, 105, 0.2);
   --tw-deep: #065f46;
-  --tw-gold: #0f766e;
+  --tw-gold: #059669;
   --tw-gold-soft: #0f766e;
-  --tw-gold-glow: rgba(15, 118, 110, 0.18);
+  --tw-gold-glow: rgba(5, 150, 105, 0.18);
   --tw-ink: #f8fafc;
   --tw-charcoal: #eef2f6;
   --tw-cream: #0f172a;
@@ -63,6 +86,33 @@
   --tw-radius-sm: 10px;
   --tw-radius: 14px;
   --tw-radius-lg: 18px;
+}
+
+:root[data-template='modern'] .app-shell {
+  background: #f8fafc;
+}
+
+:root[data-template='modern'] .btn {
+  border-radius: 10px;
+  letter-spacing: 0.02em;
+}
+
+:root[data-template='modern'] .btn-gold {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(5, 150, 105, 0.24);
+}
+
+:root[data-template='modern'] .btn-red {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
+}
+
+:root[data-template='modern'] .glass-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
 }
 
 /* Live Template Preview Bar */

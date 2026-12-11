@@ -50,6 +50,22 @@ import { MenuService } from '../../../core/services/menu.service';
       box-shadow: 0 10px 28px rgba(229, 184, 57, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.6);
       transform: translateY(-2px) scale(1.03);
     }
+    :host-context([data-template='bistro']) button.active {
+      color: #ffffff;
+      background: linear-gradient(135deg, #ea580c, #c2410c);
+      box-shadow: 0 8px 20px rgba(194, 65, 12, 0.25);
+    }
+    :host-context([data-template='modern']) button {
+      border-radius: 8px;
+      border-color: #e2e8f0;
+    }
+    :host-context([data-template='modern']) button.active {
+      color: #ffffff;
+      background: #059669;
+      border-color: #059669;
+      box-shadow: none;
+      transform: none;
+    }
     @media (max-width: 767px) {
       .scroller {
         gap: 8px;
