@@ -7,9 +7,9 @@ const router = Router();
 // Public store settings endpoints
 router.get('/', settingsController.getPublicSettings);
 router.get('/template', settingsController.getTemplateState);
-router.post('/template/lock', settingsController.lockTemplate);
 
 // Admin store settings endpoints
+router.post('/template/lock', requireAdmin, settingsController.lockTemplate);
 router.get('/admin', requireAdmin, settingsController.getAdminSettings);
 router.put('/admin', requireAdmin, settingsController.updateAdminSettings);
 

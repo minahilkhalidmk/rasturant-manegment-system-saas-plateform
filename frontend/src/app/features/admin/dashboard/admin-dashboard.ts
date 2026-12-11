@@ -10,6 +10,7 @@ import { ToastService } from '../../../core/services/toast.service';
 import { CartService } from '../../../core/services/cart.service';
 import { PaymentService } from '../../../core/services/payment.service';
 import { ReportPdfService } from '../../../core/services/report-pdf.service';
+import { TemplateId, TemplateService } from '../../../core/services/template.service';
 import {
   Order,
   OrderStatus,
@@ -168,6 +169,7 @@ export class AdminDashboardPage implements OnInit, OnDestroy {
   private readonly autoPrintQueue: Order[] = [];
   private isAutoPrinting = false;
   readonly adminDisplayName = computed(() => this.auth.currentUser()?.name || 'Admin');
+  readonly tpl = inject(TemplateService);
   readonly adminRoleLabel = computed(() =>
     this.isSuperAdmin() ? 'Super Admin' : this.isBranchAdmin() ? 'Branch Admin' : 'Administrator'
   );
@@ -3525,6 +3527,31 @@ export class AdminDashboardPage implements OnInit, OnDestroy {
 
   staffAdjustments(empId: string): { bonus: number; deductions: number } {
     return this.staffPayAdjustments()[empId] || { bonus: 0, deductions: 0 };
+  }
+
+  previewStorefrontTheme(id: TemplateId): void {
+    this.tpl.startPreview(id);
+    const name = this.tpl.templates.find((t) => t.id === id)?.name ?? id;
+    this.toast.show(`Previewing "${name}" on storefront.`, 'info');
+    window.open('/home', '_blank', 'noopener');
+  }
+
+  requestLockTemplate(id: TemplateId): void {
+    if (this.tpl.locked()) return;
+    const name = this.tpl.templates.find((t) => t.id === id)?.name ?? id;
+    this.openConfirmDialog(
+      `Lock "${name}" Permanently?`,
+      `Once you confirm "${name}", your customer storefront design is permanently locked and cannot be changed back to any other template.`,
+      async () => {
+        const res = await this.tpl.lockTemplate(id);
+        this.toast.show(res.message, res.ok ? 'success' : 'error');
+      },
+      'Yes, Lock Permanently',
+      'warning',
+      'This one-time selection cannot be undone',
+      'Cancel',
+      'btn-accept'
+    );
   }
 
   logout(): void {

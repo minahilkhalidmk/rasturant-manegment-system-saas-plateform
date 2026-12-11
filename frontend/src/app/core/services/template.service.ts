@@ -67,6 +67,7 @@ export const STORE_TEMPLATES: StoreTemplateMeta[] = [
 
 const TEMPLATE_KEY = 'restro.template';
 const LOCKED_KEY = 'restro.templateLocked';
+const PREVIEW_KEY = 'restro.previewTemplate';
 
 @Injectable({
   providedIn: 'root',
@@ -78,7 +79,7 @@ export class TemplateService {
   readonly templates = STORE_TEMPLATES;
   readonly activeTemplate = signal<TemplateId>(this.readStoredTemplate());
   readonly locked = signal<boolean>(this.readStoredLocked());
-  readonly previewTemplate = signal<TemplateId | null>(null);
+  readonly previewTemplate = signal<TemplateId | null>(this.readStoredPreview());
   readonly locking = signal(false);
 
   readonly effectiveTemplate = computed<TemplateId>(() =>
@@ -123,10 +124,20 @@ export class TemplateService {
   startPreview(id: TemplateId): void {
     if (this.locked()) return;
     this.previewTemplate.set(id);
+    try {
+      sessionStorage.setItem(PREVIEW_KEY, id);
+    } catch {
+      // Ignore storage errors
+    }
   }
 
   exitPreview(): void {
     this.previewTemplate.set(null);
+    try {
+      sessionStorage.removeItem(PREVIEW_KEY);
+    } catch {
+      // Ignore storage errors
+    }
   }
 
   async lockTemplate(id: TemplateId): Promise<{ ok: boolean; message: string }> {
@@ -180,6 +191,16 @@ export class TemplateService {
       return localStorage.getItem(LOCKED_KEY) === 'true';
     } catch {
       return false;
+    }
+  }
+
+  private readStoredPreview(): TemplateId | null {
+    try {
+      if (this.readStoredLocked()) return null;
+      const v = sessionStorage.getItem(PREVIEW_KEY) || '';
+      return this.isValidTemplate(v) ? v : null;
+    } catch {
+      return null;
     }
   }
 

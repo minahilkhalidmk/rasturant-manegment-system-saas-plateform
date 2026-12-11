@@ -3,8 +3,7 @@ import { Router, RouterOutlet, NavigationEnd } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { filter, map } from 'rxjs/operators';
 import { CartService } from './core/services/cart.service';
-import { TemplateId, TemplateService } from './core/services/template.service';
-import { ToastService } from './core/services/toast.service';
+import { TemplateService } from './core/services/template.service';
 import { UiService } from './core/services/ui.service';
 import { CartDrawerComponent } from './shared/components/cart-drawer/cart-drawer';
 import { FoodDetailDialogComponent } from './shared/components/food-detail-dialog/food-detail-dialog';
@@ -34,7 +33,6 @@ export class App implements OnInit {
   readonly cart = inject(CartService);
   readonly ui = inject(UiService);
   readonly tpl = inject(TemplateService);
-  private readonly toast = inject(ToastService);
   private readonly router = inject(Router);
 
   // Track if current route is under /admin to hide public customer header and footer
@@ -55,16 +53,6 @@ export class App implements OnInit {
   );
 
   ngOnInit(): void {}
-
-  switchPreview(id: TemplateId): void {
-    this.tpl.startPreview(id);
-  }
-
-  async lockActivePreview(): Promise<void> {
-    const id = this.tpl.effectiveTemplate();
-    const res = await this.tpl.lockTemplate(id);
-    this.toast.show(res.message, res.ok ? 'success' : 'error');
-  }
 
   private isAuthPath(url: string): boolean {
     const path = url.split('?')[0];

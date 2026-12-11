@@ -587,6 +587,86 @@
               </button>
             </div>
           </div>
+
+          <!-- SECTION 5: STOREFRONT THEME SELECTION (ONE-TIME LOCK-IN) -->
+          <div class="section-divider"></div>
+          <div class="content-header">
+            <div>
+              <h3>Storefront Theme &amp; Layout</h3>
+              <p class="section-subtitle">
+                @if (tpl.locked()) {
+                  Your customer storefront is permanently locked to <strong>{{ tpl.activeMeta().name }}</strong>.
+                } @else {
+                  Preview all 3 customer storefront designs, then lock your final choice. Once locked, it cannot be changed.
+                }
+              </p>
+            </div>
+          </div>
+
+          @if (tpl.locked()) {
+            <div class="theme-lock-banner">
+              <strong>Locked Theme: {{ tpl.activeMeta().name }}</strong>
+              <span>All customer-facing pages are permanently locked to this template. All admin controls remain identical.</span>
+            </div>
+          }
+
+          <div class="theme-grid">
+            @for (item of tpl.templates; track item.id) {
+              <article
+                class="theme-card"
+                [class.is-active]="tpl.effectiveTemplate() === item.id"
+                [class.is-dimmed]="tpl.locked() && tpl.activeTemplate() !== item.id"
+              >
+                <div class="theme-thumb">
+                  <img [src]="item.previewImage" [alt]="item.name" />
+                  <span class="theme-badge">{{ item.badge }}</span>
+                  @if (tpl.locked() && tpl.activeTemplate() === item.id) {
+                    <span class="theme-status is-locked">Locked</span>
+                  } @else if (!tpl.locked() && tpl.effectiveTemplate() === item.id) {
+                    <span class="theme-status is-preview">Active Preview</span>
+                  }
+                </div>
+                <div class="theme-body">
+                  <div class="theme-swatches">
+                    @for (color of item.palette; track color) {
+                      <span class="theme-swatch" [style.background]="color"></span>
+                    }
+                  </div>
+                  <h4>{{ item.name }}</h4>
+                  <p class="theme-tagline">{{ item.tagline }}</p>
+                  <p class="theme-desc">{{ item.description }}</p>
+                  <ul class="theme-list">
+                    @for (feat of item.highlights; track feat) {
+                      <li>{{ feat }}</li>
+                    }
+                  </ul>
+                  <div class="theme-actions">
+                    @if (!tpl.locked()) {
+                      <button type="button" class="btn-act" (click)="previewStorefrontTheme(item.id)">
+                        Preview Storefront
+                      </button>
+                      <button
+                        type="button"
+                        class="btn-act btn-accept"
+                        [disabled]="tpl.locking()"
+                        (click)="requestLockTemplate(item.id)"
+                      >
+                        Select &amp; Lock
+                      </button>
+                    } @else if (tpl.activeTemplate() === item.id) {
+                      <a href="/home" target="_blank" rel="noopener" class="btn-act btn-accept" style="grid-column: 1 / -1; text-align: center; text-decoration: none;">
+                        Open Live Storefront
+                      </a>
+                    } @else {
+                      <button type="button" class="btn-act" disabled style="grid-column: 1 / -1; opacity: 0.55;">
+                        Unavailable (Locked)
+                      </button>
+                    }
+                  </div>
+                </div>
+              </article>
+            }
+          </div>
           }
         </section>
       }

@@ -1,29 +1,6 @@
 <div class="app-shell" [class.admin-layout]="isAdminRoute()" [class.auth-layout]="isAuthRoute()" [attr.data-template]="tpl.effectiveTemplate()">
   <div class="grain" aria-hidden="true"></div>
 
-  @if (!isAdminRoute() && !tpl.locked() && tpl.previewTemplate()) {
-    <div class="tpl-preview-bar" role="region" aria-label="Template Preview Controls">
-      <span>Previewing <strong>{{ tpl.activeMeta().name }}</strong></span>
-      <div class="tpl-preview-pills">
-        @for (item of tpl.templates; track item.id) {
-          <button
-            type="button"
-            [class.on]="tpl.effectiveTemplate() === item.id"
-            (click)="switchPreview(item.id)"
-          >
-            {{ item.name }}
-          </button>
-        }
-      </div>
-      <div class="tpl-preview-cta">
-        <button type="button" class="lock-btn" [disabled]="tpl.locking()" (click)="lockActivePreview()">
-          {{ tpl.locking() ? 'Locking…' : 'Lock This Template' }}
-        </button>
-        <button type="button" class="exit-btn" (click)="tpl.exitPreview()">Exit Preview</button>
-      </div>
-    </div>
-  }
-
   @if (!isAdminRoute()) {
     <app-header />
   }
