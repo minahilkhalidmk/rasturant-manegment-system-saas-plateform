@@ -119,16 +119,33 @@ h4 {
   border-top: 1px solid rgba(35, 35, 31, 0.12);
 }
 
-/* Template 03: Unidine Bistro Express Footer (Ref 3) */
+/* Template 03: Restro Express Footer (Burgerrr Style) */
 :host-context([data-template='modern']) .foot {
-  background: #f4eee4;
-  border-top: 1px solid rgba(30, 24, 18, 0.08);
+  background: #0a0301;
+  color: #ffffff;
+  border-top: 4px solid #ff511a;
   padding-top: 56px;
 }
 
+:host-context([data-template='modern']) .foot h3,
+:host-context([data-template='modern']) .foot h4 {
+  color: #ffffff;
+}
+
+:host-context([data-template='modern']) .foot a,
+:host-context([data-template='modern']) .foot p,
+:host-context([data-template='modern']) .foot .muted {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+:host-context([data-template='modern']) .foot .eyebrow {
+  color: #fdc834;
+}
+
 :host-context([data-template='modern']) .copy {
-  background: #ede5d8;
-  border-top: 1px solid rgba(30, 24, 18, 0.08);
+  background: #050100;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.6);
 }
 
 @media (max-width: 900px) {

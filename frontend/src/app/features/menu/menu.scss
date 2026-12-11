@@ -202,11 +202,11 @@
   box-shadow: none;
 }
 
-/* Template 03: Unidine Bistro Menu Header (Ref 3) */
+/* Template 03: Restro Express Menu Header (Burgerrr Style) */
 :host-context([data-template='modern']) .menu-hero {
   min-height: auto;
-  background: #fbf7f0;
-  border-bottom: 1px solid rgba(30, 24, 18, 0.08);
+  background: #fff8f6;
+  border-bottom: 1px solid #e2e2e2;
   margin-bottom: 24px;
 }
 
@@ -221,25 +221,26 @@
 }
 
 :host-context([data-template='modern']) .hero-copy h1 {
+  font-family: 'Carter One', system-ui, sans-serif;
   font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 800;
-  color: #1e1812;
+  font-weight: 400;
+  color: #0a0301;
   text-shadow: none;
 }
 
 :host-context([data-template='modern']) .hero-copy .eyebrow,
 :host-context([data-template='modern']) .kitchens {
-  color: #e85d1a;
+  color: #ff511a;
 }
 
 :host-context([data-template='modern']) .lede {
-  color: #6b5e52;
+  color: #6b6766;
 }
 
 :host-context([data-template='modern']) .filter-bar {
   margin-top: 0;
   border-radius: 18px;
   background: #ffffff;
-  border-color: rgba(30, 24, 18, 0.08);
-  box-shadow: 0 6px 20px rgba(30, 24, 18, 0.04);
+  border-color: #e2e2e2;
+  box-shadow: 0 6px 20px rgba(10, 3, 1, 0.04);
 }

@@ -161,53 +161,54 @@
   box-shadow: none;
 }
 
-/* Template 03: Unidine Bistro Express (Ivory & Burnt Orange — Reference 3) */
+/* Template 03: Restro Express (Burgerrr Tokotema Style) */
 :root[data-template='modern'] {
-  --tw-primary: #e85d1a;
+  --tw-primary: #ff511a;
   --tw-primary-glow: transparent;
-  --tw-deep: #c2410c;
-  --tw-gold: #e85d1a;
-  --tw-gold-soft: #c2410c;
+  --tw-deep: #d93c0b;
+  --tw-gold: #fdc834;
+  --tw-gold-soft: #ff511a;
   --tw-gold-glow: transparent;
-  --tw-ink: #fbf7f0;
-  --tw-charcoal: #f4eee4;
-  --tw-cream: #1e1812;
-  --tw-cream-dim: #473c32;
-  --tw-muted: #786c60;
-  --tw-serif: 'Manrope', system-ui, sans-serif;
+  --tw-ink: #fff8f6;
+  --tw-charcoal: #f1efee;
+  --tw-cream: #0a0301;
+  --tw-cream-dim: #3d3735;
+  --tw-muted: #6b6766;
+  --tw-ok: #3e8d59;
+  --tw-serif: 'Carter One', 'Manrope', system-ui, sans-serif;
   --tw-radius-sm: 12px;
   --tw-radius: 18px;
   --tw-radius-lg: 24px;
 }
 
 :root[data-template='modern'] .app-shell {
-  background: #fbf7f0;
+  background: #fff8f6;
 }
 
 :root[data-template='modern'] .btn {
   border-radius: 999px;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
 }
 
 :root[data-template='modern'] .btn-gold,
 :root[data-template='modern'] .btn-red {
-  background: #e85d1a;
+  background: #ff511a;
   color: #ffffff;
-  border-color: #e85d1a;
-  box-shadow: 0 8px 20px rgba(232, 93, 26, 0.22);
+  border-color: #ff511a;
+  box-shadow: 0 8px 20px rgba(255, 81, 26, 0.24);
 }
 
 :root[data-template='modern'] .btn-ghost {
   background: #ffffff;
-  color: #1e1812;
-  border-color: rgba(30, 24, 18, 0.14);
+  color: #0a0301;
+  border-color: #e2e2e2;
 }
 
 :root[data-template='modern'] .glass-card {
   background: #ffffff;
-  border: 1px solid rgba(30, 24, 18, 0.08);
+  border: 1px solid #e2e2e2;
   backdrop-filter: none;
-  box-shadow: 0 8px 24px rgba(30, 24, 18, 0.05);
+  box-shadow: 0 8px 24px rgba(10, 3, 1, 0.05);
 }
 
 /* Live Template Preview Bar */

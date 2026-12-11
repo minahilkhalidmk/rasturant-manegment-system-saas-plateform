@@ -70,12 +70,12 @@ import { MenuService } from '../../../core/services/menu.service';
     }
     :host-context([data-template='modern']) button {
       border-radius: 999px;
-      border-color: rgba(30, 24, 18, 0.14);
+      border-color: #e2e2e2;
     }
     :host-context([data-template='modern']) button.active {
       color: #ffffff;
-      background: #1e1812;
-      border-color: #1e1812;
+      background: #ff511a;
+      border-color: #ff511a;
       box-shadow: none;
       transform: none;
     }

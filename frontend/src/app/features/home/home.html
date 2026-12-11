@@ -163,32 +163,115 @@
     <app-cuisine-selector [cuisines]="cuisines()" />
 
   } @else {
-    <!-- TEMPLATE 03: UNIDINE EXPRESS BISTRO (Ref 3) -->
-    <section class="uni-hero">
-      <div class="container uni-hero-inner">
-        <span class="uni-icon-badge" aria-hidden="true">
-          <app-icon name="bowl" [size]="20" />
-        </span>
-        <h1>Savor the Taste of<br />Perfection.</h1>
-        <p class="uni-sub">
-          Fresh ingredients, mouth-watering recipes, and a passion for good food delivered to your door or ready for pick-up.
-        </p>
-        <a routerLink="/menu" class="uni-orange-btn">Order Now &rarr;</a>
-
-        <div class="uni-hero-frame">
+    <!-- TEMPLATE 03: RESTRO EXPRESS (Exact Burgerrr Visual Color Blocks & Flow) -->
+    <section class="bg-hero">
+      <div class="container bg-hero-grid">
+        <div class="bg-hero-copy">
+          <h1>BITE INTO<br />PERFECTION</h1>
+          <p class="bg-sub">
+            {{ info.tagline }} from {{ info.name }} &mdash; freshly cooked to order and delivered hot to your door.
+          </p>
+          <div class="bg-ctas">
+            <a routerLink="/menu" class="bg-btn-green">Get Yours!</a>
+            <a routerLink="/menu" class="bg-btn-dark">Find a Store</a>
+          </div>
+        </div>
+        <div class="bg-hero-media">
           <img src="images/hero-slide-2.jpg" alt="Freshly prepared meal" />
         </div>
       </div>
     </section>
 
-    <section class="uni-section">
+    <div class="bg-orange-stats">
+      <div class="container bg-orange-stats-inner">
+        <div class="bg-stat-line">
+          <span class="bg-stat-num">OVER 500,000+</span>
+          <span>FRESH MEALS SERVED!</span>
+        </div>
+        <div class="bg-stat-line">
+          <span class="bg-stat-num">1,500+</span>
+          <span>5-STAR LOCAL REVIEWS</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-black-ticker">
+      <div class="bg-ticker-track">
+        <span>FREE DELIVERY FOR MINIMUM ORDER £25!</span>
+        <span>&bull;</span>
+        <span>COOKED FRESH TO ORDER</span>
+        <span>&bull;</span>
+        <span>LIVE KITCHEN TRACKING</span>
+        <span>&bull;</span>
+        <span>FREE DELIVERY FOR MINIMUM ORDER £25!</span>
+      </div>
+    </div>
+
+    <section class="bg-section bg-white-sec">
       <div class="container">
-        <div class="uni-head">
-          <h2>Our Signature Dishes</h2>
-          <p>From classic favorites to modern culinary creations, every dish is made with the freshest ingredients.</p>
+        <div class="bg-head-row">
+          <h2>OUR DELICIOUS MENU</h2>
+          <a routerLink="/menu" class="bg-btn-green">View Full Menu</a>
         </div>
 
-        <div class="uni-pills" role="tablist">
+        @if (cuisines().length > 0) {
+          <div class="bg-cuisine-strip">
+            @for (c of cuisines(); track c.id) {
+              <a [routerLink]="['/menu', c.id]" class="bg-cuisine-tile">
+                <img [src]="c.image" [alt]="c.name" />
+                <span>{{ c.name }}</span>
+              </a>
+            }
+          </div>
+        }
+
+        <div class="bg-promo-grid">
+          @if (topSpecials()[0]; as featured) {
+            <div class="bg-promo-dark" (click)="openDish(featured)">
+              <img [src]="featured.image" [alt]="featured.name" />
+              <div class="bg-promo-dark-veil"></div>
+              <div class="bg-promo-dark-copy">
+                <span class="bg-promo-kicker">New Arrival</span>
+                <h3>{{ featured.name.toUpperCase() }}</h3>
+                <button type="button" class="bg-btn-green" (click)="quickAdd(featured, $event)">
+                  Try It Today!
+                </button>
+              </div>
+            </div>
+          }
+          <div class="bg-promo-light">
+            <span class="bg-promo-kicker-orange">Member Perks</span>
+            <h3>JOIN &amp; SAVE ON EVERY ORDER!</h3>
+            <p>Create your account for saved addresses, faster checkout, and live order tracking.</p>
+            <a routerLink="/signup" class="bg-btn-green">Join Now</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-section bg-gray-sec">
+      <div class="container bg-story-grid">
+        <div class="bg-story-copy">
+          <h2>MORE THAN JUST<br />A MEAL</h2>
+          <p>
+            {{ info.venue }} brings together quality ingredients, disciplined kitchen craft, and seamless online ordering across {{ branches.length }} active branches.
+          </p>
+          <a routerLink="/menu" class="bg-btn-green">Discover Our Menu</a>
+        </div>
+        <div class="bg-story-media">
+          <img src="images/hero-slide-4.jpg" alt="Restaurant dining room" />
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-section bg-white-sec">
+      <div class="container">
+        <div class="bg-head">
+          <h2>TOP PICKS FROM OUR<br />KITCHEN!</h2>
+          <p>Chef-selected favorites from our live kitchen menu.</p>
+        </div>
+
+        <div class="bg-pills" role="tablist">
           <button
             type="button"
             [class.active]="selectedCuisine() === 'all'"
@@ -207,52 +290,105 @@
           }
         </div>
 
-        <div class="uni-dish-grid">
+        <div class="bg-picks-grid">
           @for (item of signatureDishes(); track item.id) {
-            <article class="uni-dish-card" (click)="openDish(item)">
-              <div class="uni-dish-media">
+            <article class="bg-pick-card" (click)="openDish(item)">
+              <div class="bg-pick-media">
                 <img [src]="item.image" [alt]="item.name" />
-                <button
-                  type="button"
-                  class="uni-quick-btn"
-                  aria-label="Add to order"
-                  (click)="quickAdd(item, $event)"
-                >
-                  +
-                </button>
+                <span class="bg-price-circle">{{ formatPrice(item.price) }}</span>
               </div>
-              <div class="uni-dish-body">
-                <div class="uni-dish-top">
-                  <h3>{{ item.name }}</h3>
-                  <strong>{{ formatPrice(item.price) }}</strong>
-                </div>
-                <p>{{ item.description }}</p>
-              </div>
+              <h3>{{ item.name }}</h3>
+              <p>{{ item.description }}</p>
             </article>
           }
         </div>
       </div>
     </section>
 
-    <section class="uni-section">
-      <div class="container">
-        <div class="uni-head">
-          <h2>A Feast for Your Eyes</h2>
+    <section class="bg-section bg-black-sec">
+      <div class="container bg-special-split">
+        <div class="bg-special-photo">
+          <img src="images/hero-slide-1.jpg" alt="Freshly plated meal" />
         </div>
-        <div class="uni-bento">
-          <img class="uni-bento-wide" src="images/hero-slide-1.jpg" alt="Fresh culinary spread" />
-          <img class="uni-bento-tall" src="images/hero-slide-3.jpg" alt="Chef plate" />
-          <img class="uni-bento-tall" src="images/hero-slide-4.jpg" alt="Dining room" />
+        <div class="bg-special-copy">
+          <h2>WHAT MAKES US<br />SPECIAL?</h2>
+          <p class="bg-special-sub">Every detail of our kitchen is built around speed, freshness, and flavor.</p>
+          <div class="bg-special-list">
+            <div class="bg-special-row">
+              <span class="bg-circle-num">01</span>
+              <div>
+                <strong>Fresh Ingredients</strong>
+                <p>Produce, proteins, and spices sourced daily for consistent quality.</p>
+              </div>
+            </div>
+            <div class="bg-special-row">
+              <span class="bg-circle-num">02</span>
+              <div>
+                <strong>Made To Order</strong>
+                <p>Every dish is cooked fresh when your order hits our live kitchen display.</p>
+              </div>
+            </div>
+            <div class="bg-special-row">
+              <span class="bg-circle-num">03</span>
+              <div>
+                <strong>Fast Delivery &amp; Pickup</strong>
+                <p>Real-time status tracking from kitchen prep to your doorstep.</p>
+              </div>
+            </div>
+          </div>
+          <a routerLink="/menu" class="bg-btn-green">Order Your Meal Now</a>
         </div>
       </div>
     </section>
 
-    <section class="uni-cta">
-      <div class="container uni-cta-box">
-        <h2>Don't Wait &ndash; Order Now!</h2>
-        <p>Fresh ingredients, mouth-watering recipes, and fast delivery or pickup from {{ info.name }}.</p>
-        <a routerLink="/menu" class="uni-orange-btn">Order Now &rarr;</a>
+    <section class="bg-section bg-white-sec">
+      <div class="container">
+        <div class="bg-head-row">
+          <h2>REAL REVIEWS FROM<br />HAPPY EATERS</h2>
+          <a routerLink="/menu" class="bg-btn-green">View Menu</a>
+        </div>
+        <div class="bg-review-grid">
+          <article class="bg-review-card">
+            <div class="bg-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p>"Hot, fresh, and arrived faster than expected. Ordering online took less than a minute."</p>
+            <strong>Alex M.</strong>
+          </article>
+          <article class="bg-review-card">
+            <div class="bg-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p>"Live tracking made pickup super easy — walked in right as my order was packed."</p>
+            <strong>Priya S.</strong>
+          </article>
+          <article class="bg-review-card">
+            <div class="bg-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p>"Consistently great food and clear allergen &amp; spice options on every dish."</p>
+            <strong>Daniel K.</strong>
+          </article>
+        </div>
       </div>
     </section>
+
+    <section class="bg-section bg-white-sec bg-final-cta">
+      <div class="container bg-final-inner">
+        <h2>DELICIOUSNESS IS JUST A<br />CLICK AWAY.</h2>
+        <p>Order online for fast delivery or collection from {{ info.name }}.</p>
+        <div class="bg-ctas is-center">
+          <a routerLink="/menu" class="bg-btn-green">Order Now</a>
+          <a routerLink="/menu" class="bg-btn-dark">Get Delivery</a>
+        </div>
+        <div class="bg-final-photo">
+          <img src="images/hero-slide-3.jpg" alt="Fresh dishes" />
+        </div>
+      </div>
+    </section>
+
+    <div class="bg-orange-banner">
+      <div class="container bg-orange-banner-inner">
+        <div>
+          <h3>STAY UPDATED &amp; GET EXCLUSIVE DEALS!</h3>
+          <p>Create your account to unlock faster checkout and order updates.</p>
+        </div>
+        <a routerLink="/signup" class="bg-btn-green">Join Now</a>
+      </div>
+    </div>
   }
 </div>

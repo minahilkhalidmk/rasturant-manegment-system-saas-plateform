@@ -50,16 +50,16 @@ export const STORE_TEMPLATES: StoreTemplateMeta[] = [
   },
   {
     id: 'modern',
-    name: 'Bistro Express (Light)',
+    name: 'Restro Express (Light)',
     badge: 'Template 03 · Light',
-    tagline: 'Warm Ivory & Burnt Orange',
+    tagline: 'Bold Fast-Casual & Vibrant Orange',
     description:
-      'Clean ivory & burnt-orange ordering layout with rounded hero showcase, quick-add signature dish cards, and bento gallery.',
-    palette: ['#FBF7F0', '#E85D1A', '#1E1812'],
+      'High-energy light theme inspired by Burgerrr: warm #FFF8F6 canvas, bold Carter One display headings, flame-orange CTAs, and mustard/green promo cards.',
+    palette: ['#FFF8F6', '#FF511A', '#FDC834'],
     highlights: [
-      'Bold sans-serif hero with rounded photo showcase',
-      'Signature dishes grid with one-tap quick add',
-      'Asymmetric bento photo gallery & clean footer',
+      'Bold Carter One display typography & promo ribbon',
+      'Top Picks grid with Popular tags & quick-add',
+      'Mustard & green promo cards with dark espresso footer',
     ],
     previewImage: 'images/hero-slide-2.jpg',
   },
