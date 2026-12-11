@@ -570,29 +570,3 @@
     }
   }
 }
-
-/* Template 01: Editorial Noir Dark Modal */
-:host-context([data-template='editorial']) .dialog {
-  background: #140f0f;
-  border-color: rgba(229, 184, 57, 0.3);
-  color: #fffaf2;
-}
-
-:host-context([data-template='editorial']) .toggle-chip,
-:host-context([data-template='editorial']) .pills button,
-:host-context([data-template='editorial']) .note-field textarea {
-  background: #1c1515;
-  border-color: rgba(229, 184, 57, 0.22);
-  color: #fffaf2;
-}
-
-:host-context([data-template='editorial']) .allergens {
-  background: rgba(209, 18, 29, 0.14);
-  border-color: rgba(239, 68, 68, 0.35);
-}
-
-:host-context([data-template='editorial']) .allergens h4,
-:host-context([data-template='editorial']) .allergens p,
-:host-context([data-template='editorial']) .warn-chip {
-  color: #fecaca;
-}

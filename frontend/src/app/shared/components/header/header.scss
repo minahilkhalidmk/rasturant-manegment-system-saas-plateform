@@ -305,9 +305,10 @@
 }
 
 /* Template 01: Chalkboard & Amber Grill Header */
+:host-context([data-template='editorial']) .nav,
 :host-context([data-template='editorial']) .nav.glassy {
   background: #141414;
-  border-bottom-color: rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: none;
 }
 
@@ -339,9 +340,10 @@
 }
 
 /* Template 02: Zesty Minimalist Header (Ref 1) */
+:host-context([data-template='bistro']) .nav,
 :host-context([data-template='bistro']) .nav.glassy {
   background: rgba(243, 237, 226, 0.96);
-  border-bottom-color: rgba(35, 35, 31, 0.1);
+  border-bottom: 1px solid rgba(35, 35, 31, 0.1);
   box-shadow: none;
 }
 

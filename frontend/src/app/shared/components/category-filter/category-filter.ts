@@ -51,15 +51,15 @@ import { MenuService } from '../../../core/services/menu.service';
       transform: translateY(-2px) scale(1.03);
     }
     :host-context([data-template='editorial']) button {
-      background: transparent;
-      border-color: rgba(255, 255, 255, 0.2);
-      color: #d4d4d4;
-      border-radius: 2px;
+      background: #ffffff;
+      border-color: #e5e5e5;
+      color: #141414;
+      border-radius: 4px;
     }
     :host-context([data-template='editorial']) button.active {
-      background: #e8b948;
-      border-color: #e8b948;
-      color: #161616;
+      background: #e63918;
+      border-color: #e63918;
+      color: #ffffff;
       box-shadow: none;
     }
     :host-context([data-template='bistro']) button.active {

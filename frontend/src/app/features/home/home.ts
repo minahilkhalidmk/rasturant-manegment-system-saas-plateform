@@ -8,12 +8,11 @@ import { ToastService } from '../../core/services/toast.service';
 import { UiService } from '../../core/services/ui.service';
 import { CuisineSelectorComponent } from '../../shared/components/cuisine-selector/cuisine-selector';
 import { FoodGridComponent } from '../../shared/components/food-grid/food-grid';
-import { IconComponent } from '../../shared/components/icon/icon';
 
 @Component({
   selector: 'app-home',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CuisineSelectorComponent, FoodGridComponent, IconComponent, RouterLink],
+  imports: [CuisineSelectorComponent, FoodGridComponent, RouterLink],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })
