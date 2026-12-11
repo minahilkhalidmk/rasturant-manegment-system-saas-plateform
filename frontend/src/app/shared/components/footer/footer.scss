@@ -99,14 +99,27 @@ h4 {
   text-decoration: none;
 }
 
-/* Template 01: Dark Luxury Editorial Footer (Ref 2) */
+/* Template 01: Chalkboard & Amber Grill Footer */
 :host-context([data-template='editorial']) .foot {
-  background: #111111;
+  background: #141414;
+  color: #ffffff;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+:host-context([data-template='editorial']) .foot h3,
+:host-context([data-template='editorial']) .foot h4 {
+  color: #ffffff;
+}
+
+:host-context([data-template='editorial']) .foot a,
+:host-context([data-template='editorial']) .foot p,
+:host-context([data-template='editorial']) .foot .muted {
+  color: rgba(255, 255, 255, 0.72);
 }
 
 :host-context([data-template='editorial']) .copy {
   border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.55);
 }
 
 /* Template 02: Zesty Minimalist Footer (Ref 1) */

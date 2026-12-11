@@ -47,6 +47,13 @@ export class HomePage {
     return (list.length ? list : this.allItems()).slice(0, 6);
   });
 
+  readonly fourMenuItems = computed(() => {
+    const pop = this.popular();
+    return (pop.length ? pop : this.allItems()).slice(0, 4);
+  });
+
+  readonly menuBoardItems = computed(() => this.allItems().slice(0, 10));
+
   formatPrice(val: number): string {
     return formatMoney(val);
   }

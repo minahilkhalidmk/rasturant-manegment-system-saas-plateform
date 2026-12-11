@@ -311,12 +311,12 @@ p {
   }
 }
 
-/* Template 01: Dark Luxury Card (Ref 2) */
+/* Template 01: Chalkboard & Amber Grill Card */
 :host-context([data-template='editorial']) .card {
   border-radius: 4px;
-  background: #1e1e1e;
-  border-color: rgba(255, 255, 255, 0.08);
-  box-shadow: none;
+  background: #ffffff;
+  border-color: #e5e5e5;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
 }
 
 :host-context([data-template='editorial']) .card::after {
@@ -324,15 +324,15 @@ p {
 }
 
 :host-context([data-template='editorial']) .add {
-  border-radius: 2px;
-  border-color: rgba(232, 185, 72, 0.55);
-  background: transparent;
-  color: #e8b948;
+  border-radius: 4px;
+  border-color: #e63918;
+  background: #e63918;
+  color: #ffffff;
 }
 
 :host-context([data-template='editorial']) .add:hover {
-  background: #e8b948;
-  color: #161616;
+  background: #b8290e;
+  color: #ffffff;
   box-shadow: none;
 }
 

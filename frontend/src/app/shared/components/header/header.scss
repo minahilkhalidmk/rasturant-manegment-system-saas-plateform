@@ -304,9 +304,9 @@
   }
 }
 
-/* Template 01: Dark Luxury Editorial Header (Ref 2) */
+/* Template 01: Chalkboard & Amber Grill Header */
 :host-context([data-template='editorial']) .nav.glassy {
-  background: rgba(22, 22, 22, 0.94);
+  background: #141414;
   border-bottom-color: rgba(255, 255, 255, 0.08);
   box-shadow: none;
 }
@@ -317,10 +317,24 @@
   color: #ffffff;
 }
 
+:host-context([data-template='editorial']) .links a {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+:host-context([data-template='editorial']) .links a.active {
+  color: #fbb016;
+}
+
+:host-context([data-template='editorial']) .icon-btn,
+:host-context([data-template='editorial']) .session-link {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
 :host-context([data-template='editorial']) .session-join {
-  background: #e8b948;
-  color: #161616;
-  border-radius: 2px;
+  background: #e63918;
+  color: #ffffff;
+  border-radius: 4px;
   box-shadow: none;
 }
 

@@ -20,18 +20,18 @@ export interface StoreTemplateMeta {
 export const STORE_TEMPLATES: StoreTemplateMeta[] = [
   {
     id: 'editorial',
-    name: 'Noir Fine Dining (Dark)',
-    badge: 'Template 01 · Dark',
-    tagline: 'Matte Charcoal & Gold Fine Dining',
+    name: 'Chalkboard & Amber Grill',
+    badge: 'Template 01 · Bold',
+    tagline: 'Chalkboard Charcoal, Amber & Red',
     description:
-      'Matte charcoal dark theme with full-bleed hero, 3-column Today\'s Special cards, and alternating 2-column dish showcase.',
-    palette: ['#161616', '#E8B948', '#FFFFFF'],
+      'High-impact split hero (black & golden amber), 4-column menu showcase, dark chalkboard 2-column price board, and amber promo sections.',
+    palette: ['#141414', '#FBB016', '#E63918'],
     highlights: [
-      'Matte dark charcoal aesthetic (no neon glow)',
-      'Today\'s Special 3-column card row',
-      'Dynamic category tabs & alternating dish showcase',
+      'Black & golden-amber split hero with fiery red CTAs',
+      '4-column menu showcase & 2-column chalkboard price list',
+      'Craft story split, photo mosaic & amber promo bands',
     ],
-    previewImage: 'images/hero-slide-4.jpg',
+    previewImage: 'images/hero-slide-2.jpg',
   },
   {
     id: 'bistro',

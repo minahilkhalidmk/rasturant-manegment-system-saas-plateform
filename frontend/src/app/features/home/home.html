@@ -1,114 +1,145 @@
 <div class="page-enter home" [attr.data-template]="tpl.effectiveTemplate()">
   @if (tpl.effectiveTemplate() === 'editorial') {
-    <!-- TEMPLATE 01: DARK LUXURY EDITORIAL (Ref 2) -->
-    <section class="ed-hero">
-      <img class="ed-hero-bg" src="images/hero-slide-4.jpg" alt="" />
-      <div class="ed-hero-scrim"></div>
-      <div class="container ed-hero-inner">
-        <p class="ed-kicker">{{ info.tagline }}</p>
-        <h1>TASTE THE RICH FLAVOR OF<br />{{ info.name.toUpperCase() }}</h1>
-        <p class="ed-sub">
-          Freshly prepared seasonal dishes from our kitchen, crafted to order for dining, collection, or delivery.
-        </p>
-        <a routerLink="/menu" class="ed-btn-gold">GO TO MENU &rarr;</a>
+    <!-- TEMPLATE 01: CHALKBOARD & AMBER GRILL (Uploaded Screenshot Layout) -->
+    <section class="cg-hero">
+      <div class="cg-hero-left">
+        <div class="cg-hero-copy">
+          <p class="cg-kicker">{{ info.tagline }}</p>
+          <h1>UNFORGETTABLE MEALS,<br />UNFORGETTABLE MEMORIES</h1>
+          <div class="cg-hero-icons">
+            <span><strong>100% Fresh</strong><small>Daily sourced</small></span>
+            <span><strong>Fast Prep</strong><small>{{ info.pickupTime }}</small></span>
+            <span><strong>Chef Crafted</strong><small>Cooked to order</small></span>
+          </div>
+          <a routerLink="/menu" class="cg-btn-red">ORDER NOW &rarr;</a>
+        </div>
+      </div>
+      <div class="cg-hero-right">
+        <img src="images/hero-slide-2.jpg" alt="Signature dish" />
       </div>
     </section>
 
-    <section class="ed-section">
+    <section class="cg-sec cg-white">
       <div class="container">
-        <div class="ed-head">
-          <p class="ed-kicker">Special Menu</p>
-          <h2>Today's Special</h2>
-          <p class="ed-head-sub">Chef-curated favorites from our live kitchen menu.</p>
+        <div class="cg-head">
+          <p class="cg-eyebrow">Our Menu</p>
+          <h2>UNLEASH YOUR CRAVINGS<br />WITH OUR MENU</h2>
         </div>
-        <div class="ed-specials-grid">
-          @for (item of topSpecials(); track item.id) {
-            <article class="ed-special-card" (click)="openDish(item)">
-              <div class="ed-special-img">
+        <div class="cg-four-grid">
+          @for (item of fourMenuItems(); track item.id) {
+            <article class="cg-four-card" (click)="openDish(item)">
+              <div class="cg-four-img">
                 <img [src]="item.image" [alt]="item.name" />
               </div>
-              <div class="ed-special-body">
-                <h3>{{ item.name }}</h3>
-                <p>{{ item.description }}</p>
-                <div class="ed-stars" aria-label="Rated 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                <button type="button" class="ed-btn-outline" (click)="quickAdd(item, $event)">
-                  ORDER NOW &rarr;
-                </button>
-              </div>
+              <h3>{{ item.name }}</h3>
+              <strong class="cg-four-price">{{ formatPrice(item.price) }}</strong>
             </article>
           }
         </div>
+        <div class="cg-center">
+          <a routerLink="/menu" class="cg-btn-red">VIEW FULL MENU &rarr;</a>
+        </div>
       </div>
     </section>
 
-    <section class="ed-banner">
-      <img src="images/hero-slide-1.jpg" alt="" />
-      <div class="ed-banner-scrim"></div>
+    <section class="cg-sec cg-white cg-craft">
+      <div class="container cg-craft-grid">
+        <div class="cg-craft-tall">
+          <img src="images/hero-slide-4.jpg" alt="Our kitchen" />
+        </div>
+        <div class="cg-craft-right">
+          <p class="cg-eyebrow">Our Craft</p>
+          <h2>DELICIOUS MEALS MADE FROM<br />THE FRESHEST INGREDIENTS</h2>
+          <p class="cg-copy">
+            {{ info.venue }} prepares every plate fresh to order using carefully selected produce, spices, and house sauces across {{ branches.length }} locations.
+          </p>
+          <div class="cg-craft-wide">
+            <img src="images/hero-slide-1.jpg" alt="Fresh ingredients" />
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="ed-section">
+    <section class="cg-mosaic">
+      <img class="cg-mosaic-big" src="images/hero-slide-3.jpg" alt="Culinary spread" />
+      <img src="images/hero-slide-2.jpg" alt="Fresh dish" />
+      <img src="images/hero-slide-1.jpg" alt="Table spread" />
+    </section>
+
+    <section class="cg-sec cg-chalkboard">
       <div class="container">
-        <div class="ed-head">
-          <p class="ed-kicker">Quality Food For You</p>
-          <h2>Our Specialities</h2>
-          <p class="ed-head-sub">Authentic dishes prepared fresh with quality ingredients.</p>
+        <div class="cg-head is-dark">
+          <p class="cg-eyebrow is-amber">Full Selection</p>
+          <h2>YOUR ONE-STOP KITCHEN</h2>
         </div>
-
-        <div class="ed-tabs" role="tablist">
-          <button
-            type="button"
-            [class.active]="selectedCuisine() === 'all'"
-            (click)="selectedCuisine.set('all')"
-          >
-            All
-          </button>
-          @for (c of cuisines(); track c.id) {
-            <button
-              type="button"
-              [class.active]="selectedCuisine() === c.id"
-              (click)="selectedCuisine.set(c.id)"
-            >
-              {{ c.name }}
-            </button>
-          }
-        </div>
-
-        <div class="ed-showcase-list">
-          @for (item of filteredShowcase(); track item.id; let idx = $index) {
-            <article class="ed-showcase-row" [class.is-reverse]="idx % 2 === 1" (click)="openDish(item)">
-              <div class="ed-showcase-img">
-                <img [src]="item.image" [alt]="item.name" />
-              </div>
-              <div class="ed-showcase-copy">
+        <div class="cg-board-grid">
+          @for (item of menuBoardItems(); track item.id) {
+            <article class="cg-board-row" (click)="openDish(item)">
+              <div class="cg-board-top">
                 <h3>{{ item.name }}</h3>
-                <p>{{ item.description }}</p>
-                <div class="ed-showcase-foot">
-                  <strong class="ed-price">{{ formatPrice(item.price) }}</strong>
-                  <button type="button" class="ed-btn-outline" (click)="quickAdd(item, $event)">
-                    ADD TO ORDER &rarr;
-                  </button>
-                </div>
+                <span class="cg-board-dots"></span>
+                <strong>{{ formatPrice(item.price) }}</strong>
               </div>
+              <p>{{ item.description }}</p>
             </article>
           }
         </div>
+        <div class="cg-center">
+          <a routerLink="/menu" class="cg-btn-red">ORDER FROM MENU &rarr;</a>
+        </div>
       </div>
     </section>
 
-    <section class="ed-section ed-branches">
+    <section class="cg-sec cg-amber-band">
+      <div class="container cg-amber-grid">
+        <div class="cg-amber-img">
+          <img src="images/hero-slide-2.jpg" alt="House special" />
+        </div>
+        <div class="cg-amber-copy">
+          <p class="cg-eyebrow">House Promise</p>
+          <h2>WE MAKE THE BEST MEALS<br />IN TOWN</h2>
+          <p>
+            Order online for fast delivery ({{ info.standardDeliveryTime }}) or express pickup ({{ info.pickupTime }}) with real-time kitchen tracking.
+          </p>
+          <a routerLink="/menu" class="cg-btn-red">EXPLORE MENU &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="cg-wide-photo">
+      <img src="images/parallax-banner.png" alt="Kitchen showcase" />
+    </section>
+
+    <section class="cg-sec cg-white">
       <div class="container">
-        <div class="ed-head">
-          <p class="ed-kicker">Visit Our Kitchens</p>
-          <h2>Our Locations</h2>
-          <p class="ed-head-sub">Order online for pickup or delivery from any active branch.</p>
+        <div class="cg-head">
+          <p class="cg-eyebrow">From Our Kitchen</p>
+          <h2>LATEST HIGHLIGHTS</h2>
         </div>
-        <div class="ed-branch-actions">
-          @for (b of branches; track b.id; let i = $index) {
-            <a routerLink="/menu" [class]="i === 0 ? 'ed-btn-gold' : 'ed-btn-outline'">
-              {{ b.name }} &middot; {{ b.hours }}
-            </a>
-          }
+        <div class="cg-news-grid">
+          <article class="cg-news-card">
+            <img src="images/hero-slide-1.jpg" alt="Daily prep" />
+            <h3>FRESH DAILY PREPARATION</h3>
+            <p>Every ingredient is prepped fresh each morning for consistent quality.</p>
+          </article>
+          <article class="cg-news-card">
+            <img src="images/hero-slide-3.jpg" alt="Multi-branch" />
+            <h3>MULTI-BRANCH ORDERING</h3>
+            <p>Order seamlessly from {{ branches.length }} active kitchens with live status updates.</p>
+          </article>
+          <article class="cg-news-card">
+            <img src="images/hero-slide-4.jpg" alt="Fast delivery" />
+            <h3>EXPRESS PICKUP &amp; DELIVERY</h3>
+            <p>Track your order from kitchen pass straight to your doorstep.</p>
+          </article>
         </div>
+      </div>
+    </section>
+
+    <section class="cg-amber-cta">
+      <div class="container cg-amber-cta-inner">
+        <h2>ORDER ONLINE FOR EXCLUSIVE DEALS &amp; FAST TRACKING!</h2>
+        <a routerLink="/signup" class="cg-btn-red">CREATE ACCOUNT &rarr;</a>
       </div>
     </section>
 

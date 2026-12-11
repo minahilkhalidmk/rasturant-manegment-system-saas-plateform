@@ -31,84 +31,64 @@
   --tw-ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Template 01: Editorial Noir (Dark Luxury — Reference 2) */
+/* Template 01: Chalkboard & Amber Grill (Dark + Amber Split) */
 :root[data-template='editorial'] {
-  --tw-primary: #e8b948;
+  --tw-primary: #e63918;
   --tw-primary-glow: transparent;
-  --tw-deep: #b88b22;
-  --tw-gold: #e8b948;
-  --tw-gold-soft: #e8b948;
+  --tw-deep: #b8290e;
+  --tw-gold: #fbb016;
+  --tw-gold-soft: #e63918;
   --tw-gold-glow: transparent;
-  --tw-cream: #ffffff;
-  --tw-cream-dim: #d4d4d4;
-  --tw-dark: #161616;
-  --tw-charcoal: #1f1f1f;
-  --tw-ink: #161616;
-  --tw-muted: #9ca3af;
-  --tw-glass: #1e1e1e;
-  --tw-glass-heavy: #1a1a1a;
-  --tw-border-water: rgba(255, 255, 255, 0.1);
-  --tw-radius-sm: 2px;
-  --tw-radius: 4px;
-  --tw-radius-lg: 6px;
-  --tw-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  --tw-cream: #141414;
+  --tw-cream-dim: #404040;
+  --tw-dark: #ffffff;
+  --tw-charcoal: #f5f5f4;
+  --tw-ink: #ffffff;
+  --tw-muted: #6b7280;
+  --tw-glass: #ffffff;
+  --tw-glass-heavy: #ffffff;
+  --tw-border-water: rgba(20, 20, 20, 0.1);
+  --tw-serif: 'Oswald', 'Manrope', system-ui, sans-serif;
+  --tw-radius-sm: 4px;
+  --tw-radius: 6px;
+  --tw-radius-lg: 8px;
+  --tw-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
 }
 
 :root[data-template='editorial'] .app-shell {
-  background: #161616;
+  background: #ffffff;
 }
 
 :root[data-template='editorial'] p {
-  color: #b5b5b5;
+  color: #525252;
 }
 
 :root[data-template='editorial'] .glass-card {
-  background: #1e1e1e;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
   backdrop-filter: none;
-  box-shadow: none;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
 }
 
 :root[data-template='editorial'] .btn {
-  border-radius: 2px;
-  letter-spacing: 0.1em;
+  border-radius: 4px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   font-size: 0.85rem;
 }
 
-:root[data-template='editorial'] .btn-gold {
-  background: #e8b948;
-  color: #161616;
+:root[data-template='editorial'] .btn-gold,
+:root[data-template='editorial'] .btn-red {
+  background: #e63918;
+  color: #ffffff;
   box-shadow: none;
-  border-color: #e8b948;
+  border-color: #e63918;
 }
 
 :root[data-template='editorial'] .btn-ghost {
   background: transparent;
-  color: #e8b948;
-  border-color: rgba(232, 185, 72, 0.55);
-}
-
-:root[data-template='editorial'] .chip,
-:root[data-template='editorial'] .badge {
-  background: #1e1e1e;
-  border-color: rgba(255, 255, 255, 0.14);
-  color: #ffffff;
-}
-
-:root[data-template='editorial'] .field input,
-:root[data-template='editorial'] .field textarea,
-:root[data-template='editorial'] .field select,
-:root[data-template='editorial'] select,
-:root[data-template='editorial'] option,
-:root[data-template='editorial'] .phone-input-wrap {
-  background-color: #1e1e1e !important;
-  color: #ffffff !important;
-  border-color: rgba(255, 255, 255, 0.16) !important;
-  border-radius: 4px !important;
-}
-
-:root[data-template='editorial'] .phone-input-wrap input {
-  color: #ffffff !important;
+  color: #141414;
+  border-color: #d4d4d4;
 }
 
 /* Template 02: Zesty Minimalist Editorial (Warm Linen — Reference 1) */
