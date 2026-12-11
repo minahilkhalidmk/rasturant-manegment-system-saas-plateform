@@ -8,7 +8,7 @@
   min-height: 100%;
   display: grid;
   grid-template-columns: minmax(300px, 0.92fr) minmax(420px, 1.08fr);
-  background: #0b0808;
+  background: #faf9f6;
   overflow: hidden;
 }
 
@@ -74,6 +74,7 @@
   margin-top: 4px;
   letter-spacing: 0.18em;
   font-size: 0.68rem;
+  color: #fada7a;
 }
 
 .visual-copy h2 {
@@ -128,9 +129,9 @@
   padding: 36px clamp(28px, 5vw, 72px) 32px;
   overflow-y: auto;
   background:
-    radial-gradient(520px 240px at 100% 0%, rgba(229, 184, 57, 0.08), transparent 60%),
-    radial-gradient(420px 220px at 0% 100%, rgba(181, 18, 27, 0.12), transparent 55%),
-    #110c0c;
+    radial-gradient(520px 240px at 100% 0%, rgba(198, 146, 20, 0.08), transparent 60%),
+    radial-gradient(420px 220px at 0% 100%, rgba(200, 16, 46, 0.04), transparent 55%),
+    #faf9f6;
 }
 
 .auth-body {
@@ -265,11 +266,11 @@
 }
 
 .field-hint.ok {
-  color: #4ade80;
+  color: #16a34a;
 }
 
 .field-hint.bad {
-  color: #fca5a5;
+  color: #dc2626;
 }
 
 .password-strength {
@@ -287,7 +288,7 @@
 .strength-track span {
   height: 5px;
   border-radius: 999px;
-  background: rgba(255, 248, 238, 0.12);
+  background: rgba(24, 24, 27, 0.1);
 }
 
 .password-strength[data-score='1'] .strength-track span.filled {
@@ -322,11 +323,11 @@
 }
 
 .password-strength[data-score='1'] .strength-meta strong {
-  color: #fca5a5;
+  color: #dc2626;
 }
 
 .password-strength[data-score='2'] .strength-meta strong {
-  color: #fbbf24;
+  color: #d97706;
 }
 
 .password-strength[data-score='3'] .strength-meta strong {
@@ -334,7 +335,7 @@
 }
 
 .password-strength[data-score='4'] .strength-meta strong {
-  color: #4ade80;
+  color: #16a34a;
 }
 
 .auth-form .btn-full {
