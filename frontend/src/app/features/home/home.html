@@ -1,105 +1,160 @@
 <div class="page-enter home" [attr.data-template]="tpl.effectiveTemplate()">
-  @if (tpl.effectiveTemplate() === 'bistro') {
-    <!-- TEMPLATE 02: WARM BISTRO SPLIT VIEW -->
-    <section class="bistro-hero">
-      <div class="container bistro-grid">
-        <div class="bistro-copy">
-          <span class="bistro-pill">{{ info.tagline }}</span>
-          <h1>{{ info.name }}</h1>
-          <p class="bistro-lede">
-            Warm neighborhood hospitality, freshly cooked seasonal plates, and seamless delivery or collection from our kitchen to your table.
-          </p>
-          <div class="bistro-ctas">
-            <a routerLink="/menu" class="btn btn-red">Browse Full Menu</a>
-            <a routerLink="/templates" class="btn btn-ghost">Compare Templates</a>
-          </div>
-          <div class="bistro-meta">
-            <span><app-icon name="clock" [size]="16" /> {{ info.hoursShort }}</span>
-            <span><app-icon name="map" [size]="16" /> {{ info.city }}</span>
-          </div>
-        </div>
-        <div class="bistro-media">
-          <img src="images/hero-slide-2.jpg" alt="Freshly plated dishes" />
-        </div>
+  @if (tpl.effectiveTemplate() === 'editorial') {
+    <!-- TEMPLATE 01: DARK LUXURY EDITORIAL (Ref 2) -->
+    <section class="ed-hero">
+      <img class="ed-hero-bg" src="images/hero-slide-4.jpg" alt="" />
+      <div class="ed-hero-scrim"></div>
+      <div class="container ed-hero-inner">
+        <p class="ed-kicker">{{ info.tagline }}</p>
+        <h1>TASTE THE RICH FLAVOR OF<br />{{ info.name.toUpperCase() }}</h1>
+        <p class="ed-sub">
+          Freshly prepared seasonal dishes from our kitchen, crafted to order for dining, collection, or delivery.
+        </p>
+        <a routerLink="/menu" class="ed-btn-gold">GO TO MENU &rarr;</a>
       </div>
     </section>
 
-    <section class="section bistro-strip">
-      <div class="container strip-grid">
-        <div class="strip-item glass-card">
-          <app-icon name="leaf" [size]="22" />
-          <div>
-            <strong>Farm-Fresh Produce</strong>
-            <p>Prepared daily with locally sourced ingredients.</p>
-          </div>
-        </div>
-        <div class="strip-item glass-card">
-          <app-icon name="bowl" [size]="22" />
-          <div>
-            <strong>Cooked To Order</strong>
-            <p>Every dish is crafted fresh when you place your order.</p>
-          </div>
-        </div>
-        <div class="strip-item glass-card">
-          <app-icon name="spark" [size]="22" />
-          <div>
-            <strong>Live Order Tracking</strong>
-            <p>Follow your meal from kitchen prep to your doorstep.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section selection">
+    <section class="ed-section">
       <div class="container">
-        <div class="head">
-          <div>
-            <p class="eyebrow">Bistro Favorites</p>
-            <h2 class="section-title">Popular Dishes</h2>
-            <div class="gold-rule"></div>
-          </div>
-          <a routerLink="/menu" class="btn btn-ghost desktop-more">Explore Menu</a>
+        <div class="ed-head">
+          <p class="ed-kicker">Special Menu</p>
+          <h2>Today's Special</h2>
+          <p class="ed-head-sub">Chef-curated favorites from our live kitchen menu.</p>
         </div>
-        <app-food-grid [items]="popular()" />
-      </div>
-    </section>
-
-    <app-cuisine-selector [cuisines]="cuisines()" />
-
-  } @else if (tpl.effectiveTemplate() === 'modern') {
-    <!-- TEMPLATE 03: MODERN SAAS EXPRESS VIEW -->
-    <section class="modern-hero">
-      <div class="container modern-shell">
-        <div class="modern-copy">
-          <p class="modern-kicker">Online Ordering · Live Kitchen · Multi-Branch</p>
-          <h1>Order Fresh From {{ info.name }}</h1>
-          <p class="modern-sub">
-            Fast, reliable online ordering with real-time kitchen tracking, instant checkout, and multi-branch pickup or delivery.
-          </p>
-          <div class="modern-actions">
-            <a routerLink="/menu" class="btn btn-red">Start Your Order</a>
-            <a routerLink="/signup" class="btn btn-ghost">Create Account</a>
-          </div>
-          <div class="modern-stats">
-            <div><strong>{{ info.pickupTime }}</strong><span>Pickup Ready</span></div>
-            <div><strong>{{ info.standardDeliveryTime }}</strong><span>Delivery ETA</span></div>
-            <div><strong>{{ info.hoursShort }}</strong><span>Open Daily</span></div>
-          </div>
-        </div>
-        <div class="modern-visual">
-          <img src="images/hero-slide-3.jpg" alt="Modern culinary spread" />
+        <div class="ed-specials-grid">
+          @for (item of topSpecials(); track item.id) {
+            <article class="ed-special-card" (click)="openDish(item)">
+              <div class="ed-special-img">
+                <img [src]="item.image" [alt]="item.name" />
+              </div>
+              <div class="ed-special-body">
+                <h3>{{ item.name }}</h3>
+                <p>{{ item.description }}</p>
+                <div class="ed-stars" aria-label="Rated 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <button type="button" class="ed-btn-outline" (click)="quickAdd(item, $event)">
+                  ORDER NOW &rarr;
+                </button>
+              </div>
+            </article>
+          }
         </div>
       </div>
     </section>
 
-    <section class="section selection">
+    <section class="ed-banner">
+      <img src="images/hero-slide-1.jpg" alt="" />
+      <div class="ed-banner-scrim"></div>
+    </section>
+
+    <section class="ed-section">
       <div class="container">
-        <div class="head">
+        <div class="ed-head">
+          <p class="ed-kicker">Quality Food For You</p>
+          <h2>Our Specialities</h2>
+          <p class="ed-head-sub">Authentic dishes prepared fresh with quality ingredients.</p>
+        </div>
+
+        <div class="ed-tabs" role="tablist">
+          <button
+            type="button"
+            [class.active]="selectedCuisine() === 'all'"
+            (click)="selectedCuisine.set('all')"
+          >
+            All
+          </button>
+          @for (c of cuisines(); track c.id) {
+            <button
+              type="button"
+              [class.active]="selectedCuisine() === c.id"
+              (click)="selectedCuisine.set(c.id)"
+            >
+              {{ c.name }}
+            </button>
+          }
+        </div>
+
+        <div class="ed-showcase-list">
+          @for (item of filteredShowcase(); track item.id; let idx = $index) {
+            <article class="ed-showcase-row" [class.is-reverse]="idx % 2 === 1" (click)="openDish(item)">
+              <div class="ed-showcase-img">
+                <img [src]="item.image" [alt]="item.name" />
+              </div>
+              <div class="ed-showcase-copy">
+                <h3>{{ item.name }}</h3>
+                <p>{{ item.description }}</p>
+                <div class="ed-showcase-foot">
+                  <strong class="ed-price">{{ formatPrice(item.price) }}</strong>
+                  <button type="button" class="ed-btn-outline" (click)="quickAdd(item, $event)">
+                    ADD TO ORDER &rarr;
+                  </button>
+                </div>
+              </div>
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="ed-section ed-branches">
+      <div class="container">
+        <div class="ed-head">
+          <p class="ed-kicker">Visit Our Kitchens</p>
+          <h2>Our Locations</h2>
+          <p class="ed-head-sub">Order online for pickup or delivery from any active branch.</p>
+        </div>
+        <div class="ed-branch-actions">
+          @for (b of branches; track b.id; let i = $index) {
+            <a routerLink="/menu" [class]="i === 0 ? 'ed-btn-gold' : 'ed-btn-outline'">
+              {{ b.name }} &middot; {{ b.hours }}
+            </a>
+          }
+        </div>
+      </div>
+    </section>
+
+  } @else if (tpl.effectiveTemplate() === 'bistro') {
+    <!-- TEMPLATE 02: ZESTY MINIMALIST EDITORIAL (Ref 1) -->
+    <section class="zesty-hero">
+      <div class="container zesty-hero-copy">
+        <p class="zesty-eyebrow">{{ info.name }}</p>
+        <h1>OUTSTANDING<br />CULINARY<br />EXPERIENCE</h1>
+        <p class="zesty-sub">
+          We use the finest fresh ingredients available, crafted daily in our kitchen for delivery and collection.
+        </p>
+        <a routerLink="/menu" class="zesty-pill-btn">EXPLORE MENU</a>
+      </div>
+      <div class="zesty-hero-wash"></div>
+    </section>
+
+    <section class="zesty-strip">
+      <img src="images/parallax-banner.png" alt="Culinary spread" />
+    </section>
+
+    <section class="zesty-about">
+      <div class="container zesty-about-grid">
+        <div class="zesty-about-copy">
+          <p class="zesty-eyebrow">About Us</p>
+          <h2>{{ info.name.toUpperCase() }}<br />GOURMET<br />KITCHEN</h2>
+          <p>
+            {{ info.venue }} brings together carefully sourced ingredients, attentive kitchen craft, and effortless online ordering across {{ branches.length }} locations.
+          </p>
+          <a routerLink="/menu" class="zesty-pill-btn">ORDER ONLINE</a>
+        </div>
+        <div class="zesty-about-media">
+          <img class="zesty-photo-main" src="images/hero-slide-4.jpg" alt="Dining room" />
+          <img class="zesty-photo-inset" src="images/hero-slide-2.jpg" alt="Fresh table" />
+        </div>
+      </div>
+    </section>
+
+    <section class="zesty-menu-sec">
+      <div class="container">
+        <div class="zesty-menu-head">
           <div>
-            <p class="eyebrow">Quick Order</p>
-            <h2 class="section-title">Trending On The Menu</h2>
+            <p class="zesty-eyebrow">From The Kitchen</p>
+            <h2>SIGNATURE SELECTION</h2>
           </div>
-          <a routerLink="/menu" class="btn btn-ghost desktop-more">View All Dishes</a>
+          <a routerLink="/menu" class="zesty-pill-btn">VIEW ALL DISHES</a>
         </div>
         <app-food-grid [items]="popular()" />
       </div>
@@ -108,82 +163,96 @@
     <app-cuisine-selector [cuisines]="cuisines()" />
 
   } @else {
-    <!-- TEMPLATE 01: EDITORIAL CLASSIC VIEW -->
-    <app-hero />
-    <app-cuisine-selector [cuisines]="cuisines()" />
-
-    <section class="section soul">
-      <div class="container">
-        <p class="eyebrow">Our culinary standard</p>
-        <h2 class="section-title">Made Fresh. Served With Soul.</h2>
-        <div class="gold-rule"></div>
-        <div class="highlights">
-          <article>
-            <span class="num">01</span>
-            <app-icon name="leaf" [size]="26" />
-            <h3>Fresh Ingredients</h3>
-            <p>Produce, meats and seafood sourced daily for wok-fired clarity of flavor.</p>
-          </article>
-          <article>
-            <span class="num">02</span>
-            <app-icon name="bowl" [size]="26" />
-            <h3>Authentic Recipes</h3>
-            <p>Korean, Chinese and Japanese kitchens, each honoring its own tradition.</p>
-          </article>
-          <article>
-            <span class="num">03</span>
-            <app-icon name="spark" [size]="26" />
-            <h3>Chef Crafted</h3>
-            <p>Every plate finished with the discipline of a restaurant kitchen — not a dark store.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Parallax Culinary Showcase Banner -->
-    <section class="parallax-banner">
-      <div class="parallax-bg"></div>
-      <div class="parallax-overlay"></div>
-      <div class="container parallax-content">
-        <p class="eyebrow gold-glow">Crafted Fresh  ·  Every Single Order</p>
-        <h2 class="parallax-headline">Mastered Over Open Flames</h2>
-        <p class="parallax-sub">
-          High-heat searing locks in intense aromas, smoky char, and vibrant natural flavors in every single dish.
+    <!-- TEMPLATE 03: UNIDINE EXPRESS BISTRO (Ref 3) -->
+    <section class="uni-hero">
+      <div class="container uni-hero-inner">
+        <span class="uni-icon-badge" aria-hidden="true">
+          <app-icon name="bowl" [size]="20" />
+        </span>
+        <h1>Savor the Taste of<br />Perfection.</h1>
+        <p class="uni-sub">
+          Fresh ingredients, mouth-watering recipes, and a passion for good food delivered to your door or ready for pick-up.
         </p>
-        <div class="gold-rule center"></div>
-        <a routerLink="/menu" class="btn btn-gold neon-btn">Explore Full Menu</a>
+        <a routerLink="/menu" class="uni-orange-btn">Order Now &rarr;</a>
+
+        <div class="uni-hero-frame">
+          <img src="images/hero-slide-2.jpg" alt="Freshly prepared meal" />
+        </div>
       </div>
     </section>
 
-    <section class="section selection">
+    <section class="uni-section">
       <div class="container">
-        <div class="head">
-          <div>
-            <p class="eyebrow">From the pass</p>
-            <h2 class="section-title">Chef's Selection</h2>
-            <div class="gold-rule"></div>
-          </div>
-          <a routerLink="/menu" class="btn btn-ghost desktop-more">View Full Menu</a>
+        <div class="uni-head">
+          <h2>Our Signature Dishes</h2>
+          <p>From classic favorites to modern culinary creations, every dish is made with the freshest ingredients.</p>
         </div>
-        <app-food-grid [items]="popular()" />
-        <div class="more mobile-more">
-          <a routerLink="/menu" class="btn btn-ghost">View Full Menu</a>
+
+        <div class="uni-pills" role="tablist">
+          <button
+            type="button"
+            [class.active]="selectedCuisine() === 'all'"
+            (click)="selectedCuisine.set('all')"
+          >
+            All Menu
+          </button>
+          @for (c of cuisines(); track c.id) {
+            <button
+              type="button"
+              [class.active]="selectedCuisine() === c.id"
+              (click)="selectedCuisine.set(c.id)"
+            >
+              {{ c.name }}
+            </button>
+          }
         </div>
+
+        <div class="uni-dish-grid">
+          @for (item of signatureDishes(); track item.id) {
+            <article class="uni-dish-card" (click)="openDish(item)">
+              <div class="uni-dish-media">
+                <img [src]="item.image" [alt]="item.name" />
+                <button
+                  type="button"
+                  class="uni-quick-btn"
+                  aria-label="Add to order"
+                  (click)="quickAdd(item, $event)"
+                >
+                  +
+                </button>
+              </div>
+              <div class="uni-dish-body">
+                <div class="uni-dish-top">
+                  <h3>{{ item.name }}</h3>
+                  <strong>{{ formatPrice(item.price) }}</strong>
+                </div>
+                <p>{{ item.description }}</p>
+              </div>
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="uni-section">
+      <div class="container">
+        <div class="uni-head">
+          <h2>A Feast for Your Eyes</h2>
+        </div>
+        <div class="uni-bento">
+          <img class="uni-bento-wide" src="images/hero-slide-1.jpg" alt="Fresh culinary spread" />
+          <img class="uni-bento-tall" src="images/hero-slide-3.jpg" alt="Chef plate" />
+          <img class="uni-bento-tall" src="images/hero-slide-4.jpg" alt="Dining room" />
+        </div>
+      </div>
+    </section>
+
+    <section class="uni-cta">
+      <div class="container uni-cta-box">
+        <h2>Don't Wait &ndash; Order Now!</h2>
+        <p>Fresh ingredients, mouth-watering recipes, and fast delivery or pickup from {{ info.name }}.</p>
+        <a routerLink="/menu" class="uni-orange-btn">Order Now &rarr;</a>
       </div>
     </section>
   }
-
-  <section class="section visit">
-    <div class="container visit-card">
-      <div>
-        <p class="eyebrow">Visit us</p>
-        <h2 class="section-title">{{ info.city }}</h2>
-        <div class="gold-rule"></div>
-        <p class="addr">{{ info.venue }}</p>
-        <p class="addr">{{ info.address }}</p>
-        <p class="hours">{{ info.hours }}</p>
-      </div>
-      <a routerLink="/menu" class="btn btn-gold">Order for delivery or pickup</a>
-    </div>
-  </section>
 </div>

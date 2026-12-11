@@ -31,54 +31,68 @@
   --tw-ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Template 01: Editorial Noir (Dark Luxury Theme) */
+/* Template 01: Editorial Noir (Dark Luxury — Reference 2) */
 :root[data-template='editorial'] {
-  --tw-primary: #d1121d;
-  --tw-primary-glow: rgba(209, 18, 29, 0.45);
-  --tw-deep: #61090e;
-  --tw-gold: #e5b839;
-  --tw-gold-soft: #fada7a;
-  --tw-gold-glow: rgba(229, 184, 57, 0.32);
-  --tw-cream: #fffaf2;
-  --tw-cream-dim: rgba(255, 250, 242, 0.82);
-  --tw-dark: #120e0e;
-  --tw-charcoal: #1a1414;
-  --tw-ink: #0a0808;
-  --tw-muted: rgba(255, 250, 242, 0.64);
-  --tw-glass: rgba(20, 15, 15, 0.86);
-  --tw-glass-heavy: rgba(18, 12, 12, 0.94);
-  --tw-border-water: rgba(229, 184, 57, 0.24);
-  --tw-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  --tw-primary: #e8b948;
+  --tw-primary-glow: transparent;
+  --tw-deep: #b88b22;
+  --tw-gold: #e8b948;
+  --tw-gold-soft: #e8b948;
+  --tw-gold-glow: transparent;
+  --tw-cream: #ffffff;
+  --tw-cream-dim: #d4d4d4;
+  --tw-dark: #161616;
+  --tw-charcoal: #1f1f1f;
+  --tw-ink: #161616;
+  --tw-muted: #9ca3af;
+  --tw-glass: #1e1e1e;
+  --tw-glass-heavy: #1a1a1a;
+  --tw-border-water: rgba(255, 255, 255, 0.1);
+  --tw-radius-sm: 2px;
+  --tw-radius: 4px;
+  --tw-radius-lg: 6px;
+  --tw-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
 }
 
 :root[data-template='editorial'] .app-shell {
-  background:
-    radial-gradient(1000px 600px at 15% -10%, rgba(209, 18, 29, 0.2), transparent 60%),
-    radial-gradient(800px 500px at 85% 15%, rgba(229, 184, 57, 0.14), transparent 55%),
-    var(--tw-ink);
+  background: #161616;
 }
 
 :root[data-template='editorial'] p {
-  color: rgba(255, 250, 242, 0.84);
+  color: #b5b5b5;
 }
 
 :root[data-template='editorial'] .glass-card {
-  background: rgba(22, 16, 16, 0.88);
-  border-color: rgba(229, 184, 57, 0.26);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+  background: #1e1e1e;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+:root[data-template='editorial'] .btn {
+  border-radius: 2px;
+  letter-spacing: 0.1em;
+  font-size: 0.85rem;
+}
+
+:root[data-template='editorial'] .btn-gold {
+  background: #e8b948;
+  color: #161616;
+  box-shadow: none;
+  border-color: #e8b948;
 }
 
 :root[data-template='editorial'] .btn-ghost {
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--tw-cream);
-  border-color: rgba(229, 184, 57, 0.35);
+  background: transparent;
+  color: #e8b948;
+  border-color: rgba(232, 185, 72, 0.55);
 }
 
 :root[data-template='editorial'] .chip,
 :root[data-template='editorial'] .badge {
-  background: rgba(18, 13, 13, 0.9);
-  border-color: rgba(229, 184, 57, 0.35);
-  color: var(--tw-cream);
+  background: #1e1e1e;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
 }
 
 :root[data-template='editorial'] .field input,
@@ -87,97 +101,113 @@
 :root[data-template='editorial'] select,
 :root[data-template='editorial'] option,
 :root[data-template='editorial'] .phone-input-wrap {
-  background-color: #161111 !important;
-  color: #fffaf2 !important;
-  border-color: rgba(229, 184, 57, 0.28) !important;
+  background-color: #1e1e1e !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  border-radius: 4px !important;
 }
 
 :root[data-template='editorial'] .phone-input-wrap input {
-  color: #fffaf2 !important;
+  color: #ffffff !important;
 }
 
-/* Template 02: Warm Bistro Split */
+/* Template 02: Zesty Minimalist Editorial (Warm Linen — Reference 1) */
 :root[data-template='bistro'] {
-  --tw-primary: #c2410c;
-  --tw-primary-glow: rgba(194, 65, 12, 0.22);
-  --tw-deep: #7c2d12;
-  --tw-gold: #d97706;
-  --tw-gold-soft: #9a3412;
-  --tw-gold-glow: rgba(217, 119, 6, 0.22);
-  --tw-ink: #fffbf5;
-  --tw-charcoal: #fef3e2;
-  --tw-radius-sm: 18px;
-  --tw-radius: 28px;
-  --tw-radius-lg: 36px;
+  --tw-primary: #23231f;
+  --tw-primary-glow: transparent;
+  --tw-deep: #181815;
+  --tw-gold: #8c6d46;
+  --tw-gold-soft: #6b5335;
+  --tw-gold-glow: transparent;
+  --tw-cream: #23231f;
+  --tw-cream-dim: #4a4a42;
+  --tw-ink: #f3ede2;
+  --tw-charcoal: #eae1d3;
+  --tw-muted: #6e6a61;
+  --tw-radius-sm: 4px;
+  --tw-radius: 6px;
+  --tw-radius-lg: 8px;
 }
 
 :root[data-template='bistro'] .app-shell {
-  background:
-    radial-gradient(900px 520px at 10% 0%, rgba(217, 119, 6, 0.09), transparent 60%),
-    radial-gradient(800px 520px at 90% 20%, rgba(194, 65, 12, 0.06), transparent 55%),
-    var(--tw-ink);
+  background: #f3ede2;
 }
 
-:root[data-template='bistro'] .btn-gold {
-  background: linear-gradient(135deg, #f59e0b 0%, #d97706 60%, #b45309 100%);
-  color: #ffffff;
+:root[data-template='bistro'] .btn {
   border-radius: 999px;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
+:root[data-template='bistro'] .btn-gold,
 :root[data-template='bistro'] .btn-red {
-  border-radius: 999px;
+  background: #23231f;
+  color: #f3ede2;
+  border-color: #23231f;
+  box-shadow: none;
+}
+
+:root[data-template='bistro'] .btn-ghost {
+  background: transparent;
+  color: #23231f;
+  border-color: rgba(35, 35, 31, 0.35);
 }
 
 :root[data-template='bistro'] .glass-card {
-  background: #fffdf9;
-  border: 1px solid rgba(194, 65, 12, 0.14);
-  box-shadow: 0 16px 40px rgba(124, 45, 18, 0.07);
+  background: #faf6ee;
+  border: 1px solid rgba(35, 35, 31, 0.1);
+  backdrop-filter: none;
+  box-shadow: none;
 }
 
-/* Template 03: Modern SaaS Express */
+/* Template 03: Unidine Bistro Express (Ivory & Burnt Orange — Reference 3) */
 :root[data-template='modern'] {
-  --tw-primary: #059669;
-  --tw-primary-glow: rgba(5, 150, 105, 0.2);
-  --tw-deep: #065f46;
-  --tw-gold: #059669;
-  --tw-gold-soft: #0f766e;
-  --tw-gold-glow: rgba(5, 150, 105, 0.18);
-  --tw-ink: #f8fafc;
-  --tw-charcoal: #eef2f6;
-  --tw-cream: #0f172a;
-  --tw-cream-dim: #334155;
-  --tw-muted: #64748b;
+  --tw-primary: #e85d1a;
+  --tw-primary-glow: transparent;
+  --tw-deep: #c2410c;
+  --tw-gold: #e85d1a;
+  --tw-gold-soft: #c2410c;
+  --tw-gold-glow: transparent;
+  --tw-ink: #fbf7f0;
+  --tw-charcoal: #f4eee4;
+  --tw-cream: #1e1812;
+  --tw-cream-dim: #473c32;
+  --tw-muted: #786c60;
   --tw-serif: 'Manrope', system-ui, sans-serif;
-  --tw-radius-sm: 10px;
-  --tw-radius: 14px;
-  --tw-radius-lg: 18px;
+  --tw-radius-sm: 12px;
+  --tw-radius: 18px;
+  --tw-radius-lg: 24px;
 }
 
 :root[data-template='modern'] .app-shell {
-  background: #f8fafc;
+  background: #fbf7f0;
 }
 
 :root[data-template='modern'] .btn {
-  border-radius: 10px;
-  letter-spacing: 0.02em;
+  border-radius: 999px;
+  letter-spacing: 0.01em;
 }
 
-:root[data-template='modern'] .btn-gold {
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-  color: #ffffff;
-  box-shadow: 0 8px 20px rgba(5, 150, 105, 0.24);
-}
-
+:root[data-template='modern'] .btn-gold,
 :root[data-template='modern'] .btn-red {
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  background: #e85d1a;
   color: #ffffff;
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
+  border-color: #e85d1a;
+  box-shadow: 0 8px 20px rgba(232, 93, 26, 0.22);
+}
+
+:root[data-template='modern'] .btn-ghost {
+  background: #ffffff;
+  color: #1e1812;
+  border-color: rgba(30, 24, 18, 0.14);
 }
 
 :root[data-template='modern'] .glass-card {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+  border: 1px solid rgba(30, 24, 18, 0.08);
+  backdrop-filter: none;
+  box-shadow: 0 8px 24px rgba(30, 24, 18, 0.05);
 }
 
 /* Live Template Preview Bar */

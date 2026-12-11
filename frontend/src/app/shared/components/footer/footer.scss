@@ -99,47 +99,36 @@ h4 {
   text-decoration: none;
 }
 
-/* Template 01: Editorial Noir Dark Footer */
+/* Template 01: Dark Luxury Editorial Footer (Ref 2) */
 :host-context([data-template='editorial']) .foot {
-  background:
-    radial-gradient(600px 200px at 50% 0%, rgba(209, 18, 29, 0.16), transparent 70%),
-    #0a0808;
-  border-top: 1px solid rgba(229, 184, 57, 0.16);
+  background: #111111;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 :host-context([data-template='editorial']) .copy {
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-/* Template 02: Warm Bistro Footer */
+/* Template 02: Zesty Minimalist Footer (Ref 1) */
 :host-context([data-template='bistro']) .foot {
-  background: #fef3e2;
-  border-radius: 36px 36px 0 0;
-  border-top: 1px solid rgba(194, 65, 12, 0.16);
+  background: #eae1d3;
+  border-top: 1px solid rgba(35, 35, 31, 0.12);
 }
 
-:host-context([data-template='bistro']) .grid a {
-  width: fit-content;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(194, 65, 12, 0.06);
+:host-context([data-template='bistro']) .copy {
+  border-top: 1px solid rgba(35, 35, 31, 0.12);
 }
 
-:host-context([data-template='bistro']) .grid a:hover {
-  background: rgba(194, 65, 12, 0.14);
-  color: var(--tw-primary);
-}
-
-/* Template 03: Modern SaaS Express Footer */
+/* Template 03: Unidine Bistro Express Footer (Ref 3) */
 :host-context([data-template='modern']) .foot {
-  background: #ffffff;
-  border-top: 1px solid #e2e8f0;
-  padding-top: 52px;
+  background: #f4eee4;
+  border-top: 1px solid rgba(30, 24, 18, 0.08);
+  padding-top: 56px;
 }
 
 :host-context([data-template='modern']) .copy {
-  background: #f8fafc;
-  border-top: 1px solid #e2e8f0;
+  background: #ede5d8;
+  border-top: 1px solid rgba(30, 24, 18, 0.08);
 }
 
 @media (max-width: 900px) {

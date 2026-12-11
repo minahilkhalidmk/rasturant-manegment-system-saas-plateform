@@ -311,22 +311,41 @@ p {
   }
 }
 
-/* Template 01: Editorial Noir Dark Card */
+/* Template 01: Dark Luxury Card (Ref 2) */
 :host-context([data-template='editorial']) .card {
-  background: linear-gradient(160deg, #1b1414 0%, #110c0c 100%);
-  border-color: rgba(229, 184, 57, 0.24);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  border-radius: 4px;
+  background: #1e1e1e;
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: none;
 }
 
 :host-context([data-template='editorial']) .card::after {
-  border-color: rgba(255, 255, 255, 0.06);
+  display: none;
 }
 
-/* Template 02: Warm Bistro Card */
+:host-context([data-template='editorial']) .add {
+  border-radius: 2px;
+  border-color: rgba(232, 185, 72, 0.55);
+  background: transparent;
+  color: #e8b948;
+}
+
+:host-context([data-template='editorial']) .add:hover {
+  background: #e8b948;
+  color: #161616;
+  box-shadow: none;
+}
+
+/* Template 02: Zesty Minimalist Card (Ref 1) */
 :host-context([data-template='bistro']) .card {
-  border-radius: 26px;
-  background: #fffdf9;
-  border-color: rgba(194, 65, 12, 0.14);
+  border-radius: 6px;
+  background: #faf6ee;
+  border-color: rgba(35, 35, 31, 0.1);
+  box-shadow: none;
+}
+
+:host-context([data-template='bistro']) .card::after {
+  display: none;
 }
 
 :host-context([data-template='bistro']) .media {
@@ -334,21 +353,23 @@ p {
 }
 
 :host-context([data-template='bistro']) .add {
-  border-color: rgba(194, 65, 12, 0.35);
-  background: rgba(194, 65, 12, 0.08);
-  color: var(--tw-primary);
+  border-color: rgba(35, 35, 31, 0.35);
+  background: transparent;
+  color: #23231f;
 }
 
 :host-context([data-template='bistro']) .add:hover {
-  background: var(--tw-primary);
-  color: #ffffff;
+  background: #23231f;
+  color: #f3ede2;
+  box-shadow: none;
 }
 
-/* Template 03: Modern SaaS Express Card */
+/* Template 03: Unidine Bistro Card (Ref 3) */
 :host-context([data-template='modern']) .card {
-  border-radius: 12px;
-  border-color: #e2e8f0;
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  border-radius: 18px;
+  background: #ffffff;
+  border-color: rgba(30, 24, 18, 0.08);
+  box-shadow: 0 6px 20px rgba(30, 24, 18, 0.04);
 }
 
 :host-context([data-template='modern']) .card::after {
@@ -356,17 +377,18 @@ p {
 }
 
 :host-context([data-template='modern']) .media {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
 }
 
 :host-context([data-template='modern']) .add {
-  border-radius: 8px;
-  border-color: #059669;
-  background: #059669;
+  border-radius: 999px;
+  border-color: #e85d1a;
+  background: #e85d1a;
   color: #ffffff;
 }
 
 :host-context([data-template='modern']) .add:hover {
-  background: #047857;
+  background: #c2410c;
   color: #ffffff;
+  box-shadow: none;
 }

@@ -155,18 +155,19 @@
   }
 }
 
-/* Template 01: Editorial Noir Dark Filter Bar */
+/* Template 01: Dark Luxury Menu Filter Bar (Ref 2) */
 :host-context([data-template='editorial']) .filter-bar {
-  background: rgba(20, 15, 15, 0.92);
-  border-color: rgba(229, 184, 57, 0.24);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  background: #1e1e1e;
+  border-color: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  box-shadow: none;
 }
 
-/* Template 02: Warm Bistro Menu Header */
+/* Template 02: Zesty Minimalist Menu Header (Ref 1) */
 :host-context([data-template='bistro']) .menu-hero {
   min-height: auto;
-  background: linear-gradient(135deg, #fffbf5 0%, #fef3e2 100%);
-  border-bottom: 1px solid rgba(194, 65, 12, 0.14);
+  background: #f3ede2;
+  border-bottom: 1px solid rgba(35, 35, 31, 0.1);
   margin-bottom: 28px;
 }
 
@@ -176,34 +177,36 @@
 }
 
 :host-context([data-template='bistro']) .hero-copy {
-  padding: 40px 0 36px;
+  padding: 44px 0 36px;
 }
 
 :host-context([data-template='bistro']) .hero-copy h1 {
-  color: var(--tw-cream);
+  color: #23231f;
   text-shadow: none;
 }
 
 :host-context([data-template='bistro']) .hero-copy .eyebrow,
 :host-context([data-template='bistro']) .kitchens {
-  color: var(--tw-primary);
+  color: #6b5335;
 }
 
 :host-context([data-template='bistro']) .lede {
-  color: var(--tw-cream-dim);
+  color: #5c584f;
 }
 
 :host-context([data-template='bistro']) .filter-bar {
   margin-top: 0;
-  border-radius: 28px;
-  border-color: rgba(194, 65, 12, 0.14);
+  border-radius: 6px;
+  background: #faf6ee;
+  border-color: rgba(35, 35, 31, 0.1);
+  box-shadow: none;
 }
 
-/* Template 03: Modern SaaS Express Menu Header */
+/* Template 03: Unidine Bistro Menu Header (Ref 3) */
 :host-context([data-template='modern']) .menu-hero {
   min-height: auto;
-  background: #ffffff;
-  border-bottom: 1px solid #e2e8f0;
+  background: #fbf7f0;
+  border-bottom: 1px solid rgba(30, 24, 18, 0.08);
   margin-bottom: 24px;
 }
 
@@ -214,28 +217,29 @@
 }
 
 :host-context([data-template='modern']) .hero-copy {
-  padding: 28px 0 24px;
+  padding: 32px 0 24px;
 }
 
 :host-context([data-template='modern']) .hero-copy h1 {
   font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 800;
-  color: #0f172a;
+  color: #1e1812;
   text-shadow: none;
 }
 
 :host-context([data-template='modern']) .hero-copy .eyebrow,
 :host-context([data-template='modern']) .kitchens {
-  color: #059669;
+  color: #e85d1a;
 }
 
 :host-context([data-template='modern']) .lede {
-  color: #64748b;
+  color: #6b5e52;
 }
 
 :host-context([data-template='modern']) .filter-bar {
   margin-top: 0;
-  border-radius: 14px;
-  border-color: #e2e8f0;
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  border-radius: 18px;
+  background: #ffffff;
+  border-color: rgba(30, 24, 18, 0.08);
+  box-shadow: 0 6px 20px rgba(30, 24, 18, 0.04);
 }

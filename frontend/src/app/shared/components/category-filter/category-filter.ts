@@ -51,27 +51,31 @@ import { MenuService } from '../../../core/services/menu.service';
       transform: translateY(-2px) scale(1.03);
     }
     :host-context([data-template='editorial']) button {
-      background: rgba(255, 255, 255, 0.06);
-      border-color: rgba(229, 184, 57, 0.28);
-      color: rgba(255, 250, 242, 0.8);
+      background: transparent;
+      border-color: rgba(255, 255, 255, 0.2);
+      color: #d4d4d4;
+      border-radius: 2px;
     }
-    :host-context([data-template='editorial']) button:hover {
-      background: rgba(229, 184, 57, 0.16);
-      color: #ffffff;
+    :host-context([data-template='editorial']) button.active {
+      background: #e8b948;
+      border-color: #e8b948;
+      color: #161616;
+      box-shadow: none;
     }
     :host-context([data-template='bistro']) button.active {
-      color: #ffffff;
-      background: linear-gradient(135deg, #ea580c, #c2410c);
-      box-shadow: 0 8px 20px rgba(194, 65, 12, 0.25);
+      color: #f3ede2;
+      background: #23231f;
+      border-color: #23231f;
+      box-shadow: none;
     }
     :host-context([data-template='modern']) button {
-      border-radius: 8px;
-      border-color: #e2e8f0;
+      border-radius: 999px;
+      border-color: rgba(30, 24, 18, 0.14);
     }
     :host-context([data-template='modern']) button.active {
       color: #ffffff;
-      background: #059669;
-      border-color: #059669;
+      background: #1e1812;
+      border-color: #1e1812;
       box-shadow: none;
       transform: none;
     }
