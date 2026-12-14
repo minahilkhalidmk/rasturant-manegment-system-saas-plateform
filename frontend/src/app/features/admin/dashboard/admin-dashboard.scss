@@ -339,9 +339,9 @@
       }
 
       &:hover:not(.active) {
-        background: rgba(255, 255, 255, 0.04);
-        color: #ffffff;
-        border-color: rgba(212, 175, 55, 0.2);
+        background: rgba(180, 83, 9, 0.08);
+        color: #18181b;
+        border-color: rgba(180, 83, 9, 0.25);
       }
     }
   }
@@ -694,7 +694,7 @@
   &:hover {
     background: rgba(212, 175, 55, 0.22);
     border-color: var(--admin-gold);
-    color: #ffffff;
+    color: #18181b;
   }
 
   option {
@@ -904,10 +904,10 @@
       right: 12px;
       background: none;
       border: none;
-      color: rgba(255, 255, 255, 0.5);
+      color: #71717a;
       cursor: pointer;
       font-size: 0.9rem;
-      &:hover { color: #fff; }
+      &:hover { color: #18181b; }
     }
   }
 
@@ -1745,14 +1745,14 @@
       transition: all 0.2s ease;
 
       &:hover {
-        color: #fff;
-        background: rgba(255, 255, 255, 0.06);
+        color: #18181b;
+        background: rgba(24, 24, 27, 0.06);
       }
 
       &.active {
         background: rgba(212, 175, 55, 0.2);
-        color: #e5b839;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        color: #92400e;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
       }
     }
   }
@@ -1786,9 +1786,9 @@
       }
 
       &.btn-pdf-weekly {
-        background: linear-gradient(135deg, rgba(61, 186, 126, 0.18), rgba(61, 186, 126, 0.08));
-        border-color: rgba(61, 186, 126, 0.45);
-        color: #5eead4;
+        background: #ecfdf5;
+        border-color: rgba(16, 185, 129, 0.45);
+        color: #065f46;
 
         &:hover {
           background: linear-gradient(135deg, #10b981, #059669);
@@ -1799,9 +1799,9 @@
       }
 
       &.btn-pdf-monthly {
-        background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(212, 175, 55, 0.08));
-        border-color: rgba(212, 175, 55, 0.5);
-        color: #fde047;
+        background: #fffbeb;
+        border-color: rgba(217, 119, 6, 0.45);
+        color: #92400e;
 
         &:hover {
           background: linear-gradient(135deg, #e5b839, #d4af37);
@@ -4436,9 +4436,11 @@
   color: #18181b;
 }
 
-.admin-sidebar .nav-item:hover {
-  background: rgba(180, 83, 9, 0.08);
-  color: #18181b;
+.admin-sidebar .nav-item:hover,
+.admin-sidebar .nav-item:hover:not(.active) {
+  background: rgba(180, 83, 9, 0.08) !important;
+  color: #18181b !important;
+  border-color: rgba(180, 83, 9, 0.25) !important;
 }
 
 .admin-sidebar .nav-item.active {
@@ -4597,6 +4599,17 @@
 .confirm-modal-card .modal-footer {
   background: #faf9f6 !important;
   border-top: 1px solid rgba(24, 24, 27, 0.1) !important;
+}
+
+.confirm-modal-card .modal-footer .btn-ghost {
+  background: #f4f4f5 !important;
+  border-color: rgba(24, 24, 27, 0.16) !important;
+  color: #18181b !important;
+}
+
+.confirm-modal-card .modal-footer .btn-ghost:hover {
+  background: #e4e4e7 !important;
+  color: #18181b !important;
 }
 
 .confirm-modal-card .modal-header {
