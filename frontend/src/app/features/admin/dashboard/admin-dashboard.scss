@@ -4608,14 +4608,75 @@
 .modal-card .modal-header,
 .confirm-modal-card .modal-header,
 .modal-dialog .modal-header {
+  padding: 1.15rem 1.5rem !important;
+  background: #ffffff !important;
   border-bottom: 1px solid rgba(24, 24, 27, 0.1) !important;
+}
+
+.modal-card {
+  border-radius: 16px !important;
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.18) !important;
+  color-scheme: light;
+}
+
+.modal-card .modal-body {
+  padding: 1.4rem 1.5rem !important;
+  gap: 1.1rem !important;
+}
+
+.modal-card .modal-body .form-group label {
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+  color: #78350f !important;
+  letter-spacing: 0.01em;
+}
+
+.modal-card .modal-body input:not([type='checkbox']):not([type='radio']),
+.modal-card .modal-body select,
+.modal-card .modal-body textarea {
+  min-height: 42px;
+  padding: 0.62rem 0.9rem !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(24, 24, 27, 0.18) !important;
+  background-color: #ffffff !important;
+  color: #18181b !important;
+  font-size: 0.92rem !important;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease !important;
+  color-scheme: light;
+}
+
+.modal-card .modal-body select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.4rem !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2352525b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 12px center !important;
+  background-size: 15px !important;
+  cursor: pointer;
+}
+
+.modal-card .modal-body input:not([type='checkbox']):not([type='radio']):focus,
+.modal-card .modal-body select:focus,
+.modal-card .modal-body textarea:focus {
+  outline: none !important;
+  border-color: #b45309 !important;
+  box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.14) !important;
+}
+
+.modal-card .modal-body textarea {
+  min-height: 88px;
+  resize: vertical;
+  line-height: 1.5;
 }
 
 .modal-card .modal-footer,
 .confirm-modal-card .modal-footer,
 .modal-dialog .modal-footer {
+  padding: 1rem 1.5rem !important;
   background: #faf9f6 !important;
   border-top: 1px solid rgba(24, 24, 27, 0.1) !important;
+  gap: 0.75rem !important;
 }
 
 .modal-card .modal-header .btn-close,
@@ -4727,6 +4788,80 @@
 
 .detail-list dd {
   color: #18181b !important;
+}
+
+.detail-item {
+  border-bottom-color: rgba(24, 24, 27, 0.08) !important;
+  color: #18181b !important;
+}
+
+.detail-item p {
+  color: #52525b !important;
+}
+
+.detail-totals {
+  color: #18181b !important;
+}
+
+.inline-check {
+  color: #18181b !important;
+}
+
+.pos-modal .modal-header h2,
+.pos-modal .pos-total-grand,
+.history-totals strong,
+.pay-summary strong,
+.pay-net span {
+  color: #18181b !important;
+}
+
+.pos-modal .modal-subtitle,
+.pos-modal .pos-totals span,
+.pay-summary span,
+.history-row p {
+  color: #52525b !important;
+}
+
+.custom-dish-picker-container .custom-dropdown-overlay .dropdown-search-box .dropdown-search-input {
+  color: #18181b !important;
+}
+
+.custom-dish-picker-container .custom-dropdown-overlay .dropdown-search-box .dropdown-search-input::placeholder {
+  color: #71717a !important;
+}
+
+.custom-dish-picker-container .custom-dropdown-overlay .dropdown-search-box .clear-search-x {
+  color: #71717a !important;
+}
+
+.custom-dish-picker-container .custom-dropdown-overlay .dropdown-search-box .clear-search-x:hover {
+  color: #18181b !important;
+}
+
+.custom-dish-picker-container .custom-dropdown-overlay .dropdown-items-scroll .dropdown-item-row {
+  background: #ffffff !important;
+  color: #18181b !important;
+  border-bottom-color: rgba(24, 24, 27, 0.08) !important;
+}
+
+.custom-dish-picker-container .custom-dropdown-overlay .dropdown-items-scroll .dropdown-item-row:hover,
+.custom-dish-picker-container .custom-dropdown-overlay .dropdown-items-scroll .dropdown-item-row.active-item {
+  background: #fef3c7 !important;
+}
+
+.custom-dish-picker-container .custom-dropdown-overlay .dropdown-items-scroll .dropdown-item-row .item-meta .item-name-text,
+.custom-dish-picker-container .custom-dropdown-overlay .dropdown-items-scroll .dropdown-item-row:hover .item-name-text,
+.custom-dish-picker-container .custom-dropdown-overlay .dropdown-items-scroll .dropdown-item-row.active-item .item-name-text {
+  color: #18181b !important;
+}
+
+.custom-dish-picker-container .custom-dropdown-overlay .dropdown-items-scroll .dropdown-item-row .item-meta .item-category-tag {
+  color: #52525b !important;
+  background: #f4f4f5 !important;
+}
+
+.custom-dish-picker-container .custom-dropdown-overlay .dropdown-items-scroll .dropdown-empty-row {
+  color: #52525b !important;
 }
 
 /* Filter Pills, View Toggles, Dropdowns, & Secondary Buttons */
