@@ -67,7 +67,6 @@ export const STORE_TEMPLATES: StoreTemplateMeta[] = [
 
 const TEMPLATE_KEY = 'restro.template';
 const LOCKED_KEY = 'restro.templateLocked';
-const PREVIEW_KEY = 'restro.previewTemplate';
 
 @Injectable({
   providedIn: 'root',
@@ -79,11 +78,13 @@ export class TemplateService {
   readonly templates = STORE_TEMPLATES;
   readonly activeTemplate = signal<TemplateId>(this.readStoredTemplate());
   readonly locked = signal<boolean>(this.readStoredLocked());
-  readonly previewTemplate = signal<TemplateId | null>(this.readStoredPreview());
+  readonly demoTemplate = signal<TemplateId | null>(this.readDemoFromContext());
   readonly locking = signal(false);
 
-  readonly effectiveTemplate = computed<TemplateId>(() =>
-    this.locked() ? this.activeTemplate() : (this.previewTemplate() ?? this.activeTemplate())
+  readonly isDemoMode = computed<boolean>(() => this.demoTemplate() !== null);
+
+  readonly effectiveTemplate = computed<TemplateId>(
+    () => this.demoTemplate() ?? this.activeTemplate()
   );
 
   readonly activeMeta = computed<StoreTemplateMeta>(
@@ -91,6 +92,7 @@ export class TemplateService {
   );
 
   constructor() {
+    this.clearLegacyPreview();
     effect(() => {
       const tpl = this.effectiveTemplate();
       this.doc.documentElement.setAttribute('data-template', tpl);
@@ -112,31 +114,9 @@ export class TemplateService {
       }
       if (typeof data?.locked === 'boolean') {
         this.locked.set(data.locked);
-        if (data.locked) {
-          this.previewTemplate.set(null);
-        }
       }
     } catch {
       // Offline / fallback to localStorage
-    }
-  }
-
-  startPreview(id: TemplateId): void {
-    if (this.locked()) return;
-    this.previewTemplate.set(id);
-    try {
-      sessionStorage.setItem(PREVIEW_KEY, id);
-    } catch {
-      // Ignore storage errors
-    }
-  }
-
-  exitPreview(): void {
-    this.previewTemplate.set(null);
-    try {
-      sessionStorage.removeItem(PREVIEW_KEY);
-    } catch {
-      // Ignore storage errors
     }
   }
 
@@ -159,7 +139,6 @@ export class TemplateService {
       const confirmed = res?.data?.template ?? id;
       this.activeTemplate.set(confirmed);
       this.locked.set(true);
-      this.previewTemplate.set(null);
       this.persistLocal(confirmed, true);
       return { ok: true, message: res?.message || `Template "${confirmed}" is now permanently locked.` };
     } catch (err: any) {
@@ -194,13 +173,32 @@ export class TemplateService {
     }
   }
 
-  private readStoredPreview(): TemplateId | null {
+  private readDemoFromContext(): TemplateId | null {
     try {
-      if (this.readStoredLocked()) return null;
-      const v = sessionStorage.getItem(PREVIEW_KEY) || '';
-      return this.isValidTemplate(v) ? v : null;
+      const win = this.doc.defaultView;
+      if (!win) return null;
+      const search = new URLSearchParams(win.location?.search || '');
+      const q = search.get('demo') || '';
+      if (this.isValidTemplate(q)) {
+        return q;
+      }
+      if (win.self !== win.top && typeof win.name === 'string' && win.name.startsWith('RESTRO_DEMO:')) {
+        const fromName = win.name.slice('RESTRO_DEMO:'.length);
+        if (this.isValidTemplate(fromName)) {
+          return fromName;
+        }
+      }
+      return null;
     } catch {
       return null;
+    }
+  }
+
+  private clearLegacyPreview(): void {
+    try {
+      sessionStorage.removeItem('restro.previewTemplate');
+    } catch {
+      // Ignore storage errors
     }
   }
 

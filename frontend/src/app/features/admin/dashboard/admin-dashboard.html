@@ -614,7 +614,7 @@
             @for (item of tpl.templates; track item.id) {
               <article
                 class="theme-card"
-                [class.is-active]="tpl.effectiveTemplate() === item.id"
+                [class.is-active]="tpl.activeTemplate() === item.id"
                 [class.is-dimmed]="tpl.locked() && tpl.activeTemplate() !== item.id"
               >
                 <div class="theme-thumb">
@@ -622,8 +622,8 @@
                   <span class="theme-badge">{{ item.badge }}</span>
                   @if (tpl.locked() && tpl.activeTemplate() === item.id) {
                     <span class="theme-status is-locked">Locked</span>
-                  } @else if (!tpl.locked() && tpl.effectiveTemplate() === item.id) {
-                    <span class="theme-status is-preview">Active Preview</span>
+                  } @else if (!tpl.locked() && tpl.activeTemplate() === item.id) {
+                    <span class="theme-status is-preview">Live Default</span>
                   }
                 </div>
                 <div class="theme-body">
@@ -643,7 +643,7 @@
                   <div class="theme-actions">
                     @if (!tpl.locked()) {
                       <button type="button" class="btn-act" (click)="previewStorefrontTheme(item.id)">
-                        Preview Storefront
+                        Preview Demo
                       </button>
                       <button
                         type="button"
@@ -3594,6 +3594,66 @@
       <div class="modal-footer">
         <button type="button" class="btn btn-ghost" (click)="closeConfirmModal()">{{ config.cancelText || 'Cancel' }}</button>
         <button type="button" [class]="'btn ' + (config.confirmBtnClass || 'btn-danger')" (click)="executeConfirmAction()">{{ config.confirmText || 'Yes, Delete' }}</button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- ISOLATED TEMPLATE DEMO MODAL (ADMIN-ONLY DEMO, DOES NOT CHANGE CUSTOMER SITE) -->
+@if (demoModalTemplateId(); as demoId) {
+  <div class="demo-modal-overlay" (click)="closeDemoModal()">
+    <div class="demo-modal-shell" (click)="$event.stopPropagation()">
+      <div class="demo-modal-bar">
+        <div class="demo-modal-info">
+          <span class="demo-pill">DEMO ONLY</span>
+          <div>
+            <strong>{{ demoMeta()?.name || demoId }}</strong>
+            <small>Interactive preview inside Admin — your live customer storefront is unaffected.</small>
+          </div>
+        </div>
+        <div class="demo-modal-controls">
+          <div class="demo-viewport-toggle">
+            <button
+              type="button"
+              [class.active]="demoViewport() === 'desktop'"
+              (click)="demoViewport.set('desktop')"
+            >
+              Desktop
+            </button>
+            <button
+              type="button"
+              [class.active]="demoViewport() === 'mobile'"
+              (click)="demoViewport.set('mobile')"
+            >
+              Mobile
+            </button>
+          </div>
+          @if (!tpl.locked()) {
+            <button
+              type="button"
+              class="btn-act btn-accept"
+              [disabled]="tpl.locking()"
+              (click)="closeDemoModal(); requestLockTemplate(demoId)"
+            >
+              Select &amp; Lock
+            </button>
+          }
+          <button type="button" class="btn-close-demo" (click)="closeDemoModal()" aria-label="Close demo">
+            × Close
+          </button>
+        </div>
+      </div>
+
+      <div class="demo-iframe-stage">
+        <div class="demo-iframe-wrap" [class.is-mobile]="demoViewport() === 'mobile'">
+          @if (demoIframeUrl(); as safeUrl) {
+            <iframe
+              [src]="safeUrl"
+              [attr.name]="'RESTRO_DEMO:' + demoId"
+              title="Storefront Template Demo"
+            ></iframe>
+          }
+        </div>
       </div>
     </div>
   </div>

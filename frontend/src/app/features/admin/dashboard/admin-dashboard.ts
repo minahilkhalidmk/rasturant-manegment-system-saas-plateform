@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, OnInit, OnDestroy, inject, signal, 
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { Subscription } from 'rxjs';
 import { AdminService } from '../../../core/services/admin.service';
 import { MenuService } from '../../../core/services/menu.service';
@@ -191,6 +192,18 @@ export class AdminDashboardPage implements OnInit, OnDestroy {
   readonly salesPeriodFilter = signal<string>('ALL');
   // Order Items Read More / Expand State
   readonly expandedOrders = signal<Set<string>>(new Set());
+
+  // Isolated Admin Template Demo Modal (never alters live customer storefront)
+  private readonly sanitizer = inject(DomSanitizer);
+  readonly demoModalTemplateId = signal<TemplateId | null>(null);
+  readonly demoViewport = signal<'desktop' | 'mobile'>('desktop');
+  readonly demoMeta = computed(() =>
+    this.tpl.templates.find((t) => t.id === this.demoModalTemplateId()) ?? null
+  );
+  readonly demoIframeUrl = computed<SafeResourceUrl | null>(() => {
+    const id = this.demoModalTemplateId();
+    return id ? this.sanitizer.bypassSecurityTrustResourceUrl(`/home?demo=${id}`) : null;
+  });
 
   toggleOrderExpanded(orderId: string): void {
     const current = new Set(this.expandedOrders());
@@ -3530,10 +3543,14 @@ export class AdminDashboardPage implements OnInit, OnDestroy {
   }
 
   previewStorefrontTheme(id: TemplateId): void {
-    this.tpl.startPreview(id);
-    const name = this.tpl.templates.find((t) => t.id === id)?.name ?? id;
-    this.toast.show(`Previewing "${name}" on storefront.`, 'info');
-    window.open('/home', '_blank', 'noopener');
+    this.demoViewport.set('desktop');
+    this.demoModalTemplateId.set(id);
+    this.lockBodyScroll();
+  }
+
+  closeDemoModal(): void {
+    this.demoModalTemplateId.set(null);
+    this.unlockBodyScroll();
   }
 
   requestLockTemplate(id: TemplateId): void {

@@ -3,19 +3,19 @@
    ========================================================================== */
 
 :host {
-  --admin-bg: var(--tw-ink, #faf9f6);
+  --admin-bg: #faf9f6;
   --admin-card-bg: #ffffff;
   --admin-sidebar-bg: #ffffff;
-  --admin-gold: var(--tw-gold, #c69214);
-  --admin-gold-soft: var(--tw-gold-soft, #9a6e08);
-  --admin-red: var(--tw-primary, #c8102e);
-  --admin-red-deep: var(--tw-deep, #8b0d1f);
-  --admin-cream: var(--tw-cream, #18181b);
-  --admin-muted: var(--tw-muted, #64748b);
-  --admin-border: rgba(24, 24, 27, 0.1);
-  --admin-ok: #16a34a;
-  --admin-warning: #d97706;
-  --admin-danger: #dc2626;
+  --admin-gold: #b45309;
+  --admin-gold-soft: #92400e;
+  --admin-red: #c8102e;
+  --admin-red-deep: #8b0d1f;
+  --admin-cream: #18181b;
+  --admin-muted: #52525b;
+  --admin-border: rgba(24, 24, 27, 0.12);
+  --admin-ok: #15803d;
+  --admin-warning: #b45309;
+  --admin-danger: #b91c1c;
 
   display: block;
   min-height: 100vh;
@@ -4416,22 +4416,34 @@
    ========================================================================== */
 .admin-main,
 .admin-topbar,
-.admin-content {
-  color: var(--admin-cream);
+.admin-content,
+.admin-shell {
+  color: #18181b;
+}
+
+.admin-topbar {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-bottom-color: rgba(24, 24, 27, 0.1) !important;
+}
+
+.admin-sidebar {
+  background: #ffffff !important;
+  border-right-color: rgba(24, 24, 27, 0.1) !important;
+  color: #18181b !important;
 }
 
 .admin-sidebar .nav-item {
-  color: var(--admin-cream);
+  color: #18181b;
 }
 
 .admin-sidebar .nav-item:hover {
-  background: rgba(198, 146, 20, 0.1);
-  color: var(--admin-cream);
+  background: rgba(180, 83, 9, 0.08);
+  color: #18181b;
 }
 
 .admin-sidebar .nav-item.active {
   background: linear-gradient(135deg, var(--admin-red), var(--admin-red-deep));
-  color: #ffffff;
+  color: #ffffff !important;
 }
 
 .kpi-card,
@@ -4439,14 +4451,47 @@
 .chart-card,
 .panel-card,
 .settings-card,
+.settings-card-glass,
 .modal-card,
 .modal-box,
+.modal-dialog,
 .drawer-card,
-.history-row {
+.history-row,
+.tree-filter-bar,
+.empty-tree-notice,
+.tree-wrapper .tree-cuisine-node,
+.tree-wrapper .tree-cuisine-node .tree-category-node,
+.tree-wrapper .tree-cuisine-node .tree-item-card,
+.inventory-grid .stock-item-card,
+.analytics-metrics-grid .metric-card,
+.roles-cards-grid .role-summary-card,
+.live-calculator-box,
+.pay-adjust-card,
+.rider-kpi,
+.history-totals > div,
+.confirm-modal-card {
   background: #ffffff !important;
-  border-color: rgba(24, 24, 27, 0.1) !important;
-  color: var(--admin-cream) !important;
+  border-color: rgba(24, 24, 27, 0.12) !important;
+  color: #18181b !important;
   box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05) !important;
+}
+
+.tree-wrapper .tree-cuisine-node .tree-category-node,
+.tree-wrapper .tree-cuisine-node .tree-item-card,
+.history-totals > div,
+.rider-kpi,
+.live-calculator-box {
+  background: #faf9f6 !important;
+}
+
+.pay-adjust-card.bonus-card {
+  background: #f0fdf4 !important;
+  border-color: rgba(21, 128, 61, 0.28) !important;
+}
+
+.pay-adjust-card.deduct-card {
+  background: #fef2f2 !important;
+  border-color: rgba(185, 28, 28, 0.28) !important;
 }
 
 .kpi-card h3,
@@ -4463,18 +4508,47 @@
 .modal-box h2,
 .modal-box h3,
 .modal-box h4,
+.modal-dialog h1,
+.modal-dialog h2,
+.modal-dialog h3,
+.modal-dialog h4,
+.confirm-modal-card .modal-header .confirm-title-box h2,
+.confirm-modal-card .modal-body .confirm-message-text,
+.analytics-metrics-grid .metric-card .metric-body .metric-value,
+.roles-cards-grid .role-summary-card .role-card-top h4,
+.inventory-grid .stock-item-card h4,
+.tree-wrapper .tree-cuisine-node .tree-category-node .category-level h5,
+.tree-wrapper .tree-cuisine-node .tree-item-card .item-details h6,
+.live-calculator-box .calc-result-row .calc-result-label,
+.custom-dish-picker-container .custom-dropdown-trigger .selected-dish-text strong,
 .admin-main h1,
 .admin-main h2,
 .admin-main h3,
 .admin-main h4,
 .admin-main h5,
 .admin-main h6 {
-  color: var(--admin-cream);
+  color: #18181b !important;
+}
+
+.analytics-metrics-grid .metric-card.green-metric .metric-value,
+.live-calculator-box .calc-result-row .calc-result-val,
+.pay-adj.bonus {
+  color: #15803d !important;
+}
+
+.analytics-metrics-grid .metric-card.blue-metric .metric-value,
+.roles-cards-grid .role-summary-card .role-card-footer .role-emp-count {
+  color: #1d4ed8 !important;
+}
+
+.analytics-metrics-grid .metric-card.red-metric .metric-value,
+.pay-adj.deduct {
+  color: #b91c1c !important;
 }
 
 .orders-table thead th {
   background: #f8f7f4 !important;
-  color: var(--admin-muted) !important;
+  color: #52525b !important;
   border-bottom: 1px solid rgba(24, 24, 27, 0.1) !important;
 }
 
@@ -4486,15 +4560,153 @@
   background: #faf9f6 !important;
 }
 
+.stock-alerts-table tbody tr.row-out-of-stock {
+  background: #fef2f2 !important;
+}
+
+.stock-alerts-table tbody tr.row-out-of-stock:hover {
+  background: #fee2e2 !important;
+  box-shadow: 0 4px 12px rgba(185, 28, 28, 0.12) !important;
+}
+
 .orders-table .time-sub,
 .orders-table .cust-phone,
 .history-row p,
 .history-pay span,
 .admin-main .muted,
-.admin-main label {
-  color: var(--admin-muted);
+.admin-main label,
+.empty-tree-notice,
+.pay-adjust-card .pay-adjust-label,
+.pay-adjust-card small,
+.pos-grid .form-group span,
+.pos-add-row span,
+.pos-items-table th,
+.pos-items-table td small,
+.pos-empty,
+.rider-kpi span,
+.paid-meta,
+.empty-table-note,
+.pay-staff-card .modal-subtitle,
+.pay-history-card .modal-subtitle,
+.history-totals span,
+.confirm-modal-card .modal-header .confirm-title-box .modal-subtitle,
+.next-idle {
+  color: #52525b !important;
 }
 
+.confirm-modal-card .modal-footer {
+  background: #faf9f6 !important;
+  border-top: 1px solid rgba(24, 24, 27, 0.1) !important;
+}
+
+.confirm-modal-card .modal-header {
+  border-bottom: 1px solid rgba(24, 24, 27, 0.1) !important;
+}
+
+.confirm-modal-card .modal-header .btn-close,
+.modal-dialog .modal-header .btn-close {
+  background: #f4f4f5 !important;
+  color: #18181b !important;
+}
+
+.confirm-modal-card .modal-header .btn-close:hover,
+.modal-dialog .modal-header .btn-close:hover {
+  background: #e4e4e7 !important;
+  color: #18181b !important;
+}
+
+/* Filter Pills, View Toggles, Dropdowns, & Secondary Buttons */
+.filter-pills button,
+.view-toggle-group,
+.tree-filter-bar .tree-category-filter .category-pills .cat-pill-btn,
+.btn-order-tool.is-receipt,
+.orders-toolbar .btn-auto-print,
+.secondary-add,
+.modal-dialog .modal-footer .btn-cancel,
+.branch-chip.unassigned,
+.rider-chip:empty {
+  background: #f4f4f5 !important;
+  border-color: rgba(24, 24, 27, 0.14) !important;
+  color: #18181b !important;
+}
+
+.filter-pills button:hover,
+.tree-filter-bar .tree-category-filter .category-pills .cat-pill-btn:hover,
+.view-toggle-group .view-toggle-btn:hover,
+.btn-order-tool.is-receipt:hover,
+.orders-toolbar .btn-auto-print:hover {
+  background: #fef3c7 !important;
+  border-color: #d97706 !important;
+  color: #92400e !important;
+}
+
+.filter-pills button.active,
+.tree-filter-bar .tree-category-filter .category-pills .cat-pill-btn.active {
+  background: linear-gradient(135deg, #f59e0b, #d97706) !important;
+  color: #ffffff !important;
+  border-color: #b45309 !important;
+}
+
+.view-toggle-group .view-toggle-btn {
+  color: #52525b !important;
+}
+
+.view-toggle-group .view-toggle-btn.active {
+  background: #ffffff !important;
+  color: #92400e !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1) !important;
+}
+
+.orders-toolbar .btn-auto-print.active {
+  background: #dcfce7 !important;
+  border-color: #16a34a !important;
+  color: #15803d !important;
+}
+
+.cat-pill-btn.pill-danger.active {
+  background: #fee2e2 !important;
+  border-color: #dc2626 !important;
+  color: #b91c1c !important;
+}
+
+.cat-pill-btn.pill-warning.active {
+  background: #fef3c7 !important;
+  border-color: #d97706 !important;
+  color: #92400e !important;
+}
+
+/* Badges & Action Buttons */
+.btn-reject,
+.btn-delete,
+.stock-alerts-table tbody tr .deficit-badge.danger,
+.stock-badge.badge-danger {
+  background: #fee2e2 !important;
+  color: #b91c1c !important;
+  border-color: rgba(185, 28, 28, 0.35) !important;
+}
+
+.stock-alerts-table tbody tr .deficit-badge.warning,
+.stock-badge.badge-warning {
+  background: #fef3c7 !important;
+  color: #92400e !important;
+  border-color: rgba(180, 83, 9, 0.35) !important;
+}
+
+.status-select-dropdown,
+.action-select {
+  background: #ffffff !important;
+  color: #18181b !important;
+  border-color: rgba(24, 24, 27, 0.2) !important;
+}
+
+.status-select-dropdown option,
+.action-select option,
+.pos-grid .form-group select option {
+  background: #ffffff !important;
+  color: #18181b !important;
+}
+
+/* Inputs, Search Boxes, & Custom Dish Picker */
 .admin-main input:not([type='checkbox']):not([type='radio']),
 .admin-main textarea,
 .admin-main select,
@@ -4503,10 +4715,65 @@
 .modal-card select,
 .modal-box input:not([type='checkbox']):not([type='radio']),
 .modal-box textarea,
-.modal-box select {
+.modal-box select,
+.modal-dialog .form-group input,
+.modal-dialog .form-group select,
+.modal-dialog .form-group textarea,
+.filter-bar .search-box input,
+.form-input,
+.tree-filter-bar .tree-search-box input,
+.settings-card-glass .settings-grid .form-group .input-with-symbol .form-control,
+.pos-grid .form-group input,
+.pos-grid .form-group select,
+.pos-qty input,
+.pos-notes input,
+.money-input,
+.money-input input,
+.custom-dish-picker-container .custom-dropdown-trigger {
   background: #ffffff !important;
-  color: var(--admin-cream) !important;
+  color: #18181b !important;
+  border-color: rgba(24, 24, 27, 0.18) !important;
+}
+
+.admin-main input::placeholder,
+.admin-main textarea::placeholder,
+.modal-dialog input::placeholder,
+.modal-dialog textarea::placeholder,
+.filter-bar .search-box input::placeholder,
+.form-input::placeholder,
+.custom-dish-picker-container .custom-dropdown-trigger .placeholder-text {
+  color: #71717a !important;
+}
+
+.custom-dish-picker-container .custom-dropdown-overlay,
+.pos-modal .custom-dropdown-overlay {
+  background: #ffffff !important;
   border-color: rgba(24, 24, 27, 0.16) !important;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.16) !important;
+}
+
+.custom-dish-picker-container .custom-dropdown-overlay .dropdown-search-box {
+  background: #faf9f6 !important;
+  border-bottom-color: rgba(24, 24, 27, 0.1) !important;
+}
+
+.custom-dish-picker-container .custom-dropdown-overlay .dropdown-search-box input {
+  color: #18181b !important;
+}
+
+.custom-dish-picker-container .custom-dropdown-overlay .dropdown-item {
+  color: #18181b !important;
+  border-bottom-color: rgba(24, 24, 27, 0.07) !important;
+}
+
+.custom-dish-picker-container .custom-dropdown-overlay .dropdown-item:hover {
+  background: #fef3c7 !important;
+}
+
+.pos-items-table th,
+.pos-items-table td {
+  border-bottom-color: rgba(24, 24, 27, 0.1) !important;
+  color: #18181b;
 }
 
 /* Storefront Theme Selector in Admin Dashboard */
@@ -4658,5 +4925,152 @@
 @media (max-width: 1024px) {
   .theme-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Isolated Admin Template Demo Modal */
+.demo-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.demo-modal-shell {
+  width: min(1360px, 96vw);
+  height: min(880px, 92vh);
+  background: #ffffff;
+  border: 1px solid rgba(24, 24, 27, 0.14);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+}
+
+.demo-modal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 18px;
+  background: #ffffff;
+  border-bottom: 1px solid rgba(24, 24, 27, 0.1);
+  flex-wrap: wrap;
+}
+
+.demo-modal-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  strong {
+    display: block;
+    font-size: 0.95rem;
+    color: #18181b;
+  }
+
+  small {
+    display: block;
+    font-size: 0.76rem;
+    color: #52525b;
+  }
+}
+
+.demo-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  color: #92400e;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.demo-modal-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.demo-viewport-toggle {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 8px;
+  background: #f4f4f5;
+  border: 1px solid rgba(24, 24, 27, 0.12);
+
+  button {
+    border: none;
+    background: transparent;
+    color: #52525b;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+
+    &.active {
+      background: #ffffff;
+      color: #18181b;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+    }
+  }
+}
+
+.btn-close-demo {
+  appearance: none;
+  border: 1px solid rgba(24, 24, 27, 0.16);
+  background: #f4f4f5;
+  color: #18181b;
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:hover {
+    background: #e4e4e7;
+  }
+}
+
+.demo-iframe-stage {
+  flex: 1;
+  min-height: 0;
+  background: #e4e4e7;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  padding: 12px;
+}
+
+.demo-iframe-wrap {
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(24, 24, 27, 0.14);
+  transition: width 0.25s ease;
+
+  &.is-mobile {
+    width: 412px;
+    max-width: 100%;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+  }
+
+  iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    background: #ffffff;
   }
 }
