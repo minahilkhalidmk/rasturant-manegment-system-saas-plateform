@@ -186,6 +186,15 @@ async function ensureLiveSchema(prisma: any): Promise<void> {
     ['PayrollRecord.paidBy', 'ALTER TABLE PayrollRecord ADD COLUMN paidBy VARCHAR(191) NULL'],
     ['StoreSettings.storeTemplate', "ALTER TABLE StoreSettings ADD COLUMN storeTemplate VARCHAR(32) NOT NULL DEFAULT 'editorial'"],
     ['StoreSettings.templateLocked', 'ALTER TABLE StoreSettings ADD COLUMN templateLocked BOOLEAN NOT NULL DEFAULT false'],
+    ['StoreSettings.brandName', "ALTER TABLE StoreSettings ADD COLUMN brandName VARCHAR(120) NULL DEFAULT 'RestroOS'"],
+    ['StoreSettings.brandTagline', "ALTER TABLE StoreSettings ADD COLUMN brandTagline VARCHAR(191) NULL DEFAULT 'Multi-Branch Restaurant Management & Ordering'"],
+    ['StoreSettings.logoUrl', 'ALTER TABLE StoreSettings ADD COLUMN logoUrl TEXT NULL'],
+    ['StoreSettings.footerDescription', 'ALTER TABLE StoreSettings ADD COLUMN footerDescription TEXT NULL'],
+    ['StoreSettings.footerPhone', 'ALTER TABLE StoreSettings ADD COLUMN footerPhone VARCHAR(64) NULL'],
+    ['StoreSettings.footerEmail', 'ALTER TABLE StoreSettings ADD COLUMN footerEmail VARCHAR(120) NULL'],
+    ['StoreSettings.footerAddress', 'ALTER TABLE StoreSettings ADD COLUMN footerAddress VARCHAR(255) NULL'],
+    ['StoreSettings.footerHours', 'ALTER TABLE StoreSettings ADD COLUMN footerHours VARCHAR(120) NULL'],
+    ['StoreSettings.footerCopyright', 'ALTER TABLE StoreSettings ADD COLUMN footerCopyright VARCHAR(191) NULL'],
   ];
 
   for (const [label, sql] of alters) {

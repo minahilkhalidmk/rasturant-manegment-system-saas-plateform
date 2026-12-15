@@ -6,6 +6,7 @@ import { CartService } from '../../../core/services/cart.service';
 import { MenuService } from '../../../core/services/menu.service';
 import { UiService } from '../../../core/services/ui.service';
 import { AuthService } from '../../../core/services/auth.service';
+import { TemplateService } from '../../../core/services/template.service';
 import { IconComponent } from '../icon/icon';
 
 @Component({
@@ -19,6 +20,8 @@ export class HeaderComponent {
   readonly cart = inject(CartService);
   readonly ui = inject(UiService);
   readonly auth = inject(AuthService);
+  readonly tpl = inject(TemplateService);
+  readonly brand = this.tpl.effectiveBranding;
   private readonly menu = inject(MenuService);
   readonly cuisines = this.menu.cuisines;
   readonly scrolled = signal(false);

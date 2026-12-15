@@ -65,8 +65,34 @@ export const STORE_TEMPLATES: StoreTemplateMeta[] = [
   },
 ];
 
+export interface StoreBranding {
+  brandName: string;
+  brandTagline: string;
+  logoUrl: string;
+  footerDescription: string;
+  footerPhone: string;
+  footerEmail: string;
+  footerAddress: string;
+  footerHours: string;
+  footerCopyright: string;
+}
+
+export const DEFAULT_BRANDING: StoreBranding = {
+  brandName: 'RestroOS',
+  brandTagline: 'Multi-Branch Restaurant Management & Ordering',
+  logoUrl: 'images/brand-logo.svg',
+  footerDescription: 'Multi-branch restaurant ordering, kitchen management, and delivery platform.',
+  footerPhone: '+44 20 7946 0001',
+  footerEmail: 'hello@restaurant.local',
+  footerAddress: '100 Main Street, City Center',
+  footerHours: '11:00 AM – 11:00 PM',
+  footerCopyright: '',
+};
+
 const TEMPLATE_KEY = 'restro.template';
 const LOCKED_KEY = 'restro.templateLocked';
+const BRANDING_KEY = 'restro.branding';
+const DEMO_BRANDING_KEY = 'restro.demoBranding';
 
 @Injectable({
   providedIn: 'root',
@@ -78,13 +104,19 @@ export class TemplateService {
   readonly templates = STORE_TEMPLATES;
   readonly activeTemplate = signal<TemplateId>(this.readStoredTemplate());
   readonly locked = signal<boolean>(this.readStoredLocked());
+  readonly branding = signal<StoreBranding>(this.readStoredBranding());
   readonly demoTemplate = signal<TemplateId | null>(this.readDemoFromContext());
+  readonly demoBranding = signal<StoreBranding | null>(this.readDemoBrandingFromContext());
   readonly locking = signal(false);
 
   readonly isDemoMode = computed<boolean>(() => this.demoTemplate() !== null);
 
   readonly effectiveTemplate = computed<TemplateId>(
     () => this.demoTemplate() ?? this.activeTemplate()
+  );
+
+  readonly effectiveBranding = computed<StoreBranding>(() =>
+    this.isDemoMode() && this.demoBranding() ? this.demoBranding()! : this.branding()
   );
 
   readonly activeMeta = computed<StoreTemplateMeta>(
@@ -103,44 +135,80 @@ export class TemplateService {
   async syncFromServer(): Promise<void> {
     try {
       const res = await firstValueFrom(
-        this.http.get<{ data?: { template?: TemplateId; locked?: boolean } }>(
-          `${API_CONFIG.baseUrl}/settings/template`
-        )
+        this.http.get<{
+          data?: {
+            template?: TemplateId;
+            locked?: boolean;
+            branding?: Partial<StoreBranding>;
+          };
+        }>(`${API_CONFIG.baseUrl}/settings/template`)
       );
       const data = res?.data;
-      if (data?.template && this.isValidTemplate(data.template)) {
-        this.activeTemplate.set(data.template);
-        this.persistLocal(data.template, Boolean(data.locked));
-      }
-      if (typeof data?.locked === 'boolean') {
-        this.locked.set(data.locked);
-      }
+      const nextTemplate =
+        data?.template && this.isValidTemplate(data.template)
+          ? data.template
+          : this.activeTemplate();
+      const nextLocked = typeof data?.locked === 'boolean' ? data.locked : this.locked();
+      const nextBranding = data?.branding ? this.normalizeBranding(data.branding) : this.branding();
+
+      this.activeTemplate.set(nextTemplate);
+      this.locked.set(nextLocked);
+      this.branding.set(nextBranding);
+      this.persistLocal(nextTemplate, nextLocked, nextBranding);
     } catch {
       // Offline / fallback to localStorage
     }
   }
 
-  async lockTemplate(id: TemplateId): Promise<{ ok: boolean; message: string }> {
+  setDemoBrandingDraft(draft: Partial<StoreBranding> | null): void {
+    try {
+      if (!draft) {
+        sessionStorage.removeItem(DEMO_BRANDING_KEY);
+      } else {
+        sessionStorage.setItem(DEMO_BRANDING_KEY, JSON.stringify(this.normalizeBranding(draft)));
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
+  async lockTemplate(
+    id: TemplateId,
+    brandingDraft?: Partial<StoreBranding>
+  ): Promise<{ ok: boolean; message: string }> {
     if (this.locked()) {
       return {
         ok: false,
-        message: `Template is already permanently locked to "${this.activeTemplate()}" and cannot be changed.`,
+        message: `Template and branding are already permanently locked to "${this.activeTemplate()}" and cannot be changed.`,
       };
     }
+
+    const payloadBranding = this.normalizeBranding(brandingDraft ?? this.branding());
 
     this.locking.set(true);
     try {
       const res = await firstValueFrom(
-        this.http.post<{ message?: string; data?: { template: TemplateId; locked: boolean } }>(
-          `${API_CONFIG.baseUrl}/settings/template/lock`,
-          { template: id }
-        )
+        this.http.post<{
+          message?: string;
+          data?: { template: TemplateId; locked: boolean; branding?: Partial<StoreBranding> };
+        }>(`${API_CONFIG.baseUrl}/settings/template/lock`, {
+          template: id,
+          branding: payloadBranding,
+        })
       );
       const confirmed = res?.data?.template ?? id;
+      const confirmedBranding = this.normalizeBranding(res?.data?.branding ?? payloadBranding);
       this.activeTemplate.set(confirmed);
+      this.branding.set(confirmedBranding);
       this.locked.set(true);
-      this.persistLocal(confirmed, true);
-      return { ok: true, message: res?.message || `Template "${confirmed}" is now permanently locked.` };
+      this.setDemoBrandingDraft(null);
+      this.persistLocal(confirmed, true, confirmedBranding);
+      return {
+        ok: true,
+        message:
+          res?.message ||
+          `Template "${confirmed}" and branding for "${confirmedBranding.brandName}" are now permanently locked.`,
+      };
     } catch (err: any) {
       const msg = err?.error?.message || 'Could not lock template. Please try again.';
       if (err?.status === 409) {
@@ -150,6 +218,22 @@ export class TemplateService {
     } finally {
       this.locking.set(false);
     }
+  }
+
+  normalizeBranding(raw?: Partial<StoreBranding> | null): StoreBranding {
+    const clean = (v: unknown, fb: string) =>
+      typeof v === 'string' && v.trim().length > 0 ? v.trim() : fb;
+    return {
+      brandName: clean(raw?.brandName, DEFAULT_BRANDING.brandName),
+      brandTagline: clean(raw?.brandTagline, DEFAULT_BRANDING.brandTagline),
+      logoUrl: clean(raw?.logoUrl, DEFAULT_BRANDING.logoUrl),
+      footerDescription: clean(raw?.footerDescription, DEFAULT_BRANDING.footerDescription),
+      footerPhone: clean(raw?.footerPhone, DEFAULT_BRANDING.footerPhone),
+      footerEmail: clean(raw?.footerEmail, DEFAULT_BRANDING.footerEmail),
+      footerAddress: clean(raw?.footerAddress, DEFAULT_BRANDING.footerAddress),
+      footerHours: clean(raw?.footerHours, DEFAULT_BRANDING.footerHours),
+      footerCopyright: typeof raw?.footerCopyright === 'string' ? raw.footerCopyright.trim() : '',
+    };
   }
 
   private isValidTemplate(val: string): val is TemplateId {
@@ -170,6 +254,16 @@ export class TemplateService {
       return localStorage.getItem(LOCKED_KEY) === 'true';
     } catch {
       return false;
+    }
+  }
+
+  private readStoredBranding(): StoreBranding {
+    try {
+      const raw = localStorage.getItem(BRANDING_KEY);
+      if (!raw) return { ...DEFAULT_BRANDING };
+      return this.normalizeBranding(JSON.parse(raw));
+    } catch {
+      return { ...DEFAULT_BRANDING };
     }
   }
 
@@ -194,6 +288,17 @@ export class TemplateService {
     }
   }
 
+  private readDemoBrandingFromContext(): StoreBranding | null {
+    try {
+      if (!this.readDemoFromContext()) return null;
+      const raw = sessionStorage.getItem(DEMO_BRANDING_KEY);
+      if (!raw) return null;
+      return this.normalizeBranding(JSON.parse(raw));
+    } catch {
+      return null;
+    }
+  }
+
   private clearLegacyPreview(): void {
     try {
       sessionStorage.removeItem('restro.previewTemplate');
@@ -202,10 +307,11 @@ export class TemplateService {
     }
   }
 
-  private persistLocal(template: TemplateId, locked: boolean): void {
+  private persistLocal(template: TemplateId, locked: boolean, branding: StoreBranding): void {
     try {
       localStorage.setItem(TEMPLATE_KEY, template);
       localStorage.setItem(LOCKED_KEY, String(locked));
+      localStorage.setItem(BRANDING_KEY, JSON.stringify(branding));
     } catch {
       // Ignore storage errors
     }

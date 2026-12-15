@@ -1,10 +1,10 @@
 <header class="nav" [class.scrolled]="scrolled()" [class.glassy]="scrolled() || innerPage() || ui.mobileNavOpen()">
   <div class="nav-inner">
-    <a routerLink="/home" class="brand" aria-label="Restaurant home">
-      <img src="images/brand-logo.svg" alt="RestroOS" width="54" height="54" />
+    <a routerLink="/home" class="brand" [attr.aria-label]="brand().brandName + ' home'">
+      <img [src]="brand().logoUrl" [alt]="brand().brandName" width="54" height="54" />
       <span class="brand-text">
-        <strong>RestroOS</strong>
-        <small>Restaurant Platform</small>
+        <strong>{{ brand().brandName }}</strong>
+        <small>{{ brand().brandTagline }}</small>
       </span>
     </a>
 

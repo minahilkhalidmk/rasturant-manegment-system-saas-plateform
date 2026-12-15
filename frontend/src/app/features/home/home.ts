@@ -21,6 +21,7 @@ export class HomePage {
   private readonly ui = inject(UiService);
   private readonly toast = inject(ToastService);
   readonly tpl = inject(TemplateService);
+  readonly brand = this.tpl.effectiveBranding;
 
   readonly cuisines = this.menu.cuisines;
   readonly popular = this.menu.popular;

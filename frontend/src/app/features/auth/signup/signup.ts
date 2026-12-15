@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } 
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../../core/services/auth.service';
+import { TemplateService } from '../../../core/services/template.service';
 import { ToastService } from '../../../core/services/toast.service';
 import { IconComponent } from '../../../shared/components/icon/icon';
 import { userFacingError } from '../../../core/utils/user-error';
@@ -19,6 +20,8 @@ export class SignupPage implements OnInit {
   private readonly auth = inject(AuthService);
   private readonly toast = inject(ToastService);
   private readonly router = inject(Router);
+  readonly tpl = inject(TemplateService);
+  readonly brand = this.tpl.effectiveBranding;
 
   readonly name = signal('');
   readonly email = signal('');

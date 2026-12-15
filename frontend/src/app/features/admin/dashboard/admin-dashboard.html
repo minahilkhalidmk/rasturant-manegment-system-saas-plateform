@@ -9,10 +9,10 @@
     <!-- Sidebar Header & Brand -->
     <div class="sidebar-header">
       <div class="brand-box" (click)="toggleSidebar()" [title]="sidebarCollapsed() ? 'Click to expand sidebar' : 'Restaurant Control Center'" style="cursor: pointer;">
-        <img src="images/brand-logo.svg" alt="RestroOS" class="brand-logo" />
+        <img [src]="tpl.branding().logoUrl" [alt]="tpl.branding().brandName" class="brand-logo" />
         @if (!sidebarCollapsed()) {
           <div class="brand-title">
-            <span class="brand-name">RestroOS</span>
+            <span class="brand-name">{{ tpl.branding().brandName }}</span>
             <span class="brand-sub">{{ isSuperAdmin() ? 'Super Admin' : currentBranchName() }}</span>
           </div>
         }
@@ -155,6 +155,16 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
           @if (!sidebarCollapsed()) { <span class="nav-text">Sales Analytics</span> }
         </button>
+
+        @if (!tpl.locked()) {
+          <button [class.active]="activeTab() === 'templates'" (click)="selectTab('templates')" title="Website Templates">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+            @if (!sidebarCollapsed()) {
+              <span class="nav-text">Website Templates</span>
+              <span class="badge-warn">1x</span>
+            }
+          </button>
+        }
       </div>
       }
     </nav>
@@ -206,7 +216,8 @@
               activeTab() === 'staff' ? 'Staff & Roles Management' :
               activeTab() === 'riders' ? 'Riders Management' :
               activeTab() === 'payroll' ? 'Time Sheet & Payroll Calculator' :
-              activeTab() === 'coupons' ? 'Discount Coupons' : 'Sales Analytics & Visual Charts'
+              activeTab() === 'coupons' ? 'Discount Coupons' :
+              activeTab() === 'templates' ? 'Website Templates & Branding' : 'Sales Analytics & Visual Charts'
             }}
           </span>
         </div>
@@ -587,42 +598,185 @@
               </button>
             </div>
           </div>
+          }
+        </section>
+      }
 
-          <!-- SECTION 5: STOREFRONT THEME SELECTION (ONE-TIME LOCK-IN) -->
-          <div class="section-divider"></div>
+      <!-- TAB: WEBSITE TEMPLATES & ONE-TIME BRANDING SETUP (AUTO-REMOVED ONCE LOCKED) -->
+      @if (activeTab() === 'templates' && isSuperAdmin() && !tpl.locked()) {
+        <section class="tab-content">
           <div class="content-header">
             <div>
-              <h3>Storefront Theme &amp; Layout</h3>
+              <h3>Website Templates &amp; One-Time Storefront Setup</h3>
               <p class="section-subtitle">
-                @if (tpl.locked()) {
-                  Your customer storefront is permanently locked to <strong>{{ tpl.activeMeta().name }}</strong>.
-                } @else {
-                  Preview all 3 customer storefront designs, then lock your final choice. Once locked, it cannot be changed.
-                }
+                Customize your restaurant's <strong>Name</strong>, <strong>Logo</strong>, and <strong>Footer</strong>, preview any of the 3 templates, then lock your final choice. Once selected and locked, these cannot be changed and this section will be automatically removed.
               </p>
             </div>
           </div>
 
-          @if (tpl.locked()) {
-            <div class="theme-lock-banner">
-              <strong>Locked Theme: {{ tpl.activeMeta().name }}</strong>
-              <span>All customer-facing pages are permanently locked to this template. All admin controls remain identical.</span>
+          <div class="theme-lock-banner branding-once-notice">
+            <strong>One-Time Configuration Only</strong>
+            <span>Set your Brand Name, Logo, and Footer below before clicking <strong>Select &amp; Lock</strong> on your chosen template. Preview Demo shows your custom branding inside Admin without changing the live customer site.</span>
+          </div>
+
+          <!-- STEP 1: BRAND NAME, LOGO & FOOTER FORM -->
+          <div class="branding-setup-card">
+            <div class="branding-card-head">
+              <h4>1. Storefront Identity &amp; Footer</h4>
+              <span class="branding-once-pill">Editable Once Until Locked</span>
             </div>
-          }
+
+            <div class="branding-logo-row">
+              <div class="branding-logo-preview">
+                <img [src]="brandingForm().logoUrl" [alt]="brandingForm().brandName" />
+              </div>
+              <div class="branding-logo-controls">
+                <label class="branding-field-label">Storefront Logo</label>
+                <div class="branding-logo-actions">
+                  <label class="btn-act btn-upload-logo">
+                    <input
+                      type="file"
+                      accept="image/png,image/jpeg,image/webp,image/svg+xml"
+                      (change)="onBrandLogoSelected($event)"
+                      [disabled]="uploadingBrandLogo() || tpl.locking()"
+                      hidden
+                    />
+                    {{ uploadingBrandLogo() ? 'Uploading Logo...' : 'Upload Logo Image' }}
+                  </label>
+                  <button
+                    type="button"
+                    class="btn-act"
+                    (click)="resetBrandLogo()"
+                    [disabled]="uploadingBrandLogo() || tpl.locking()"
+                  >
+                    Reset Default
+                  </button>
+                </div>
+                <input
+                  type="text"
+                  class="branding-input"
+                  [ngModel]="brandingForm().logoUrl"
+                  (ngModelChange)="updateBrandingField('logoUrl', $event)"
+                  placeholder="Or paste logo image URL (e.g. /uploads/logo.png)"
+                />
+              </div>
+            </div>
+
+            <div class="branding-form-grid">
+              <label class="branding-field">
+                <span>Restaurant / Brand Name *</span>
+                <input
+                  type="text"
+                  class="branding-input"
+                  [ngModel]="brandingForm().brandName"
+                  (ngModelChange)="updateBrandingField('brandName', $event)"
+                  placeholder="e.g. Saffron Kitchen"
+                  maxlength="120"
+                />
+              </label>
+
+              <label class="branding-field">
+                <span>Header &amp; Footer Tagline</span>
+                <input
+                  type="text"
+                  class="branding-input"
+                  [ngModel]="brandingForm().brandTagline"
+                  (ngModelChange)="updateBrandingField('brandTagline', $event)"
+                  placeholder="e.g. Artisanal Kitchen & Express Delivery"
+                  maxlength="191"
+                />
+              </label>
+
+              <label class="branding-field branding-span-2">
+                <span>Footer About / Description</span>
+                <textarea
+                  class="branding-input branding-textarea"
+                  rows="2"
+                  [ngModel]="brandingForm().footerDescription"
+                  (ngModelChange)="updateBrandingField('footerDescription', $event)"
+                  placeholder="Short description shown in your website footer..."
+                  maxlength="500"
+                ></textarea>
+              </label>
+
+              <label class="branding-field">
+                <span>Footer Contact Phone</span>
+                <input
+                  type="text"
+                  class="branding-input"
+                  [ngModel]="brandingForm().footerPhone"
+                  (ngModelChange)="updateBrandingField('footerPhone', $event)"
+                  placeholder="+44 20 7946 0001"
+                  maxlength="64"
+                />
+              </label>
+
+              <label class="branding-field">
+                <span>Footer Contact Email</span>
+                <input
+                  type="email"
+                  class="branding-input"
+                  [ngModel]="brandingForm().footerEmail"
+                  (ngModelChange)="updateBrandingField('footerEmail', $event)"
+                  placeholder="hello@yourrestaurant.com"
+                  maxlength="120"
+                />
+              </label>
+
+              <label class="branding-field">
+                <span>Footer Address / Location</span>
+                <input
+                  type="text"
+                  class="branding-input"
+                  [ngModel]="brandingForm().footerAddress"
+                  (ngModelChange)="updateBrandingField('footerAddress', $event)"
+                  placeholder="100 Main Street, City Center"
+                  maxlength="255"
+                />
+              </label>
+
+              <label class="branding-field">
+                <span>Footer Opening Hours</span>
+                <input
+                  type="text"
+                  class="branding-input"
+                  [ngModel]="brandingForm().footerHours"
+                  (ngModelChange)="updateBrandingField('footerHours', $event)"
+                  placeholder="11:00 AM – 11:00 PM"
+                  maxlength="120"
+                />
+              </label>
+
+              <label class="branding-field branding-span-2">
+                <span>Footer Copyright Line (optional)</span>
+                <input
+                  type="text"
+                  class="branding-input"
+                  [ngModel]="brandingForm().footerCopyright"
+                  (ngModelChange)="updateBrandingField('footerCopyright', $event)"
+                  placeholder="Leave blank for automatic: © 2026 Your Brand Name. All rights reserved."
+                  maxlength="191"
+                />
+              </label>
+            </div>
+          </div>
+
+          <!-- STEP 2: CHOOSE & LOCK WEBSITE TEMPLATE -->
+          <div class="branding-templates-heading">
+            <h4>2. Choose &amp; Lock Website Template</h4>
+            <p class="section-subtitle">Click <strong>Preview Demo</strong> to see any template with your Name, Logo &amp; Footer above, then click <strong>Select &amp; Lock</strong> to make it permanent.</p>
+          </div>
 
           <div class="theme-grid">
             @for (item of tpl.templates; track item.id) {
               <article
                 class="theme-card"
                 [class.is-active]="tpl.activeTemplate() === item.id"
-                [class.is-dimmed]="tpl.locked() && tpl.activeTemplate() !== item.id"
               >
                 <div class="theme-thumb">
                   <img [src]="item.previewImage" [alt]="item.name" />
                   <span class="theme-badge">{{ item.badge }}</span>
-                  @if (tpl.locked() && tpl.activeTemplate() === item.id) {
-                    <span class="theme-status is-locked">Locked</span>
-                  } @else if (!tpl.locked() && tpl.activeTemplate() === item.id) {
+                  @if (tpl.activeTemplate() === item.id) {
                     <span class="theme-status is-preview">Live Default</span>
                   }
                 </div>
@@ -641,33 +795,22 @@
                     }
                   </ul>
                   <div class="theme-actions">
-                    @if (!tpl.locked()) {
-                      <button type="button" class="btn-act" (click)="previewStorefrontTheme(item.id)">
-                        Preview Demo
-                      </button>
-                      <button
-                        type="button"
-                        class="btn-act btn-accept"
-                        [disabled]="tpl.locking()"
-                        (click)="requestLockTemplate(item.id)"
-                      >
-                        Select &amp; Lock
-                      </button>
-                    } @else if (tpl.activeTemplate() === item.id) {
-                      <a href="/home" target="_blank" rel="noopener" class="btn-act btn-accept" style="grid-column: 1 / -1; text-align: center; text-decoration: none;">
-                        Open Live Storefront
-                      </a>
-                    } @else {
-                      <button type="button" class="btn-act" disabled style="grid-column: 1 / -1; opacity: 0.55;">
-                        Unavailable (Locked)
-                      </button>
-                    }
+                    <button type="button" class="btn-act" (click)="previewStorefrontTheme(item.id)">
+                      Preview Demo
+                    </button>
+                    <button
+                      type="button"
+                      class="btn-act btn-accept"
+                      [disabled]="tpl.locking() || uploadingBrandLogo()"
+                      (click)="requestLockTemplate(item.id)"
+                    >
+                      Select &amp; Lock
+                    </button>
                   </div>
                 </div>
               </article>
             }
           </div>
-          }
         </section>
       }
 
@@ -2923,10 +3066,10 @@
           <!-- CUSTOMER / RIDER COPY MODE -->
           @else {
             <div class="receipt-brand-header">
-              <img src="images/brand-logo.svg" alt="Restaurant Logo" class="receipt-logo" />
-              <h2>RESTAURANT ORDER RECEIPT</h2>
-              <p class="brand-subtext">Multi-Branch Kitchen &amp; Ordering System</p>
-              <p class="brand-contact">RestroOS Platform</p>
+              <img [src]="tpl.branding().logoUrl" [alt]="tpl.branding().brandName" class="receipt-logo" />
+              <h2>{{ tpl.branding().brandName.toUpperCase() }} ORDER RECEIPT</h2>
+              <p class="brand-subtext">{{ tpl.branding().brandTagline }}</p>
+              <p class="brand-contact">{{ tpl.branding().footerPhone }} · {{ tpl.branding().footerAddress }}</p>
             </div>
 
             <div class="receipt-divider">================================</div>

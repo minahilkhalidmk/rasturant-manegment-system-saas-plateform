@@ -4,7 +4,7 @@
     <section class="cg-hero">
       <div class="cg-hero-left">
         <div class="cg-hero-copy">
-          <p class="cg-kicker">{{ info.tagline }}</p>
+          <p class="cg-kicker">{{ brand().brandTagline }}</p>
           <h1>UNFORGETTABLE MEALS,<br />UNFORGETTABLE MEMORIES</h1>
           <div class="cg-hero-icons">
             <span><strong>100% Fresh</strong><small>Daily sourced</small></span>
@@ -51,7 +51,7 @@
           <p class="cg-eyebrow">Our Craft</p>
           <h2>DELICIOUS MEALS MADE FROM<br />THE FRESHEST INGREDIENTS</h2>
           <p class="cg-copy">
-            {{ info.venue }} prepares every plate fresh to order using carefully selected produce, spices, and house sauces across {{ branches.length }} locations.
+            {{ brand().brandName }} prepares every plate fresh to order using carefully selected produce, spices, and house sauces across {{ branches.length }} locations.
           </p>
           <div class="cg-craft-wide">
             <img src="images/hero-slide-1.jpg" alt="Fresh ingredients" />
@@ -147,7 +147,7 @@
     <!-- TEMPLATE 02: ZESTY MINIMALIST EDITORIAL (Ref 1) -->
     <section class="zesty-hero">
       <div class="container zesty-hero-copy">
-        <p class="zesty-eyebrow">{{ info.name }}</p>
+        <p class="zesty-eyebrow">{{ brand().brandName }}</p>
         <h1>OUTSTANDING<br />CULINARY<br />EXPERIENCE</h1>
         <p class="zesty-sub">
           We use the finest fresh ingredients available, crafted daily in our kitchen for delivery and collection.
@@ -165,9 +165,9 @@
       <div class="container zesty-about-grid">
         <div class="zesty-about-copy">
           <p class="zesty-eyebrow">About Us</p>
-          <h2>{{ info.name.toUpperCase() }}<br />GOURMET<br />KITCHEN</h2>
+          <h2>{{ brand().brandName.toUpperCase() }}<br />GOURMET<br />KITCHEN</h2>
           <p>
-            {{ info.venue }} brings together carefully sourced ingredients, attentive kitchen craft, and effortless online ordering across {{ branches.length }} locations.
+            {{ brand().brandName }} brings together carefully sourced ingredients, attentive kitchen craft, and effortless online ordering across {{ branches.length }} locations.
           </p>
           <a routerLink="/menu" class="zesty-pill-btn">ORDER ONLINE</a>
         </div>
@@ -200,7 +200,7 @@
         <div class="bg-hero-copy">
           <h1>BITE INTO<br />PERFECTION</h1>
           <p class="bg-sub">
-            {{ info.tagline }} from {{ info.name }} &mdash; freshly cooked to order and delivered hot to your door.
+            {{ brand().brandTagline }} from {{ brand().brandName }} &mdash; freshly cooked to order and delivered hot to your door.
           </p>
           <div class="bg-ctas">
             <a routerLink="/menu" class="bg-btn-green">Get Yours!</a>
@@ -285,7 +285,7 @@
         <div class="bg-story-copy">
           <h2>MORE THAN JUST<br />A MEAL</h2>
           <p>
-            {{ info.venue }} brings together quality ingredients, disciplined kitchen craft, and seamless online ordering across {{ branches.length }} active branches.
+            {{ brand().brandName }} brings together quality ingredients, disciplined kitchen craft, and seamless online ordering across {{ branches.length }} active branches.
           </p>
           <a routerLink="/menu" class="bg-btn-green">Discover Our Menu</a>
         </div>
@@ -401,7 +401,7 @@
     <section class="bg-section bg-white-sec bg-final-cta">
       <div class="container bg-final-inner">
         <h2>DELICIOUSNESS IS JUST A<br />CLICK AWAY.</h2>
-        <p>Order online for fast delivery or collection from {{ info.name }}.</p>
+        <p>Order online for fast delivery or collection from {{ brand().brandName }}.</p>
         <div class="bg-ctas is-center">
           <a routerLink="/menu" class="bg-btn-green">Order Now</a>
           <a routerLink="/menu" class="bg-btn-dark">Get Delivery</a>

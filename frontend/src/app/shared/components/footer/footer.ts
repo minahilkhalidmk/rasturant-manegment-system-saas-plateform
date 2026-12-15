@@ -1,7 +1,8 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { RESTAURANT } from '../../../core/config/restaurant.config';
 import { MenuService } from '../../../core/services/menu.service';
+import { TemplateService } from '../../../core/services/template.service';
 import { IconComponent } from '../icon/icon';
 
 @Component({
@@ -13,9 +14,15 @@ import { IconComponent } from '../icon/icon';
 })
 export class FooterComponent {
   private readonly menu = inject(MenuService);
+  readonly tpl = inject(TemplateService);
+  readonly brand = this.tpl.effectiveBranding;
   readonly cuisines = this.menu.cuisines;
   readonly info = RESTAURANT;
-  readonly telLink = `tel:${this.info.phone.replace(/\s+/g, '')}`;
+  readonly telLink = computed(() => `tel:${this.brand().footerPhone.replace(/\s+/g, '')}`);
+  readonly copyrightLine = computed(() => {
+    const custom = this.brand().footerCopyright.trim();
+    return custom || `© ${this.year} ${this.brand().brandName}. All rights reserved.`;
+  });
   readonly year = new Date().getFullYear();
 
   hasSocial(): boolean {

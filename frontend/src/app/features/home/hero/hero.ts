@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, OnInit, OnDestroy, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, OnDestroy, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { TemplateService } from '../../../core/services/template.service';
 
 export interface HeroSlide {
   image: string;
@@ -15,6 +16,8 @@ export interface HeroSlide {
   styleUrl: './hero.scss',
 })
 export class HeroComponent implements OnInit, OnDestroy {
+  readonly tpl = inject(TemplateService);
+  readonly brand = this.tpl.effectiveBranding;
   readonly slides: HeroSlide[] = [
     { image: 'images/hero-slide-1.jpg' },
     { image: 'images/hero-slide-2.jpg' },

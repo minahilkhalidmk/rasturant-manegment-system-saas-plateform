@@ -1,10 +1,10 @@
 <footer class="foot">
   <div class="container grid">
     <div class="brand-col">
-      <img src="images/brand-logo.svg" [alt]="info.name" width="72" height="72" />
-      <h3>{{ info.name }}</h3>
-      <p class="eyebrow">{{ info.tagline }}</p>
-      <p class="muted">Multi-branch restaurant ordering, kitchen management, and delivery platform.</p>
+      <img [src]="brand().logoUrl" [alt]="brand().brandName" width="72" height="72" />
+      <h3>{{ brand().brandName }}</h3>
+      <p class="eyebrow">{{ brand().brandTagline }}</p>
+      <p class="muted">{{ brand().footerDescription }}</p>
     </div>
 
     <div>
@@ -22,16 +22,16 @@
 
     <div>
       <h4>Contact</h4>
-      <p><app-icon name="phone" [size]="16" /> <a [href]="telLink">{{ info.phone }}</a></p>
-      <p><app-icon name="mail" [size]="16" /> <a href="mailto:{{ info.email }}">{{ info.email }}</a></p>
-      <p><app-icon name="map" [size]="16" /> {{ info.venue }}</p>
-      <p>{{ info.address }}</p>
+      <p><app-icon name="phone" [size]="16" /> <a [href]="telLink()">{{ brand().footerPhone }}</a></p>
+      <p><app-icon name="mail" [size]="16" /> <a [href]="'mailto:' + brand().footerEmail">{{ brand().footerEmail }}</a></p>
+      <p><app-icon name="map" [size]="16" /> {{ brand().brandName }}</p>
+      <p>{{ brand().footerAddress }}</p>
     </div>
 
     <div>
       <h4>Opening Hours</h4>
       <p>Open daily</p>
-      <p>{{ info.hoursShort }}</p>
+      <p>{{ brand().footerHours }}</p>
       @if (hasSocial()) {
         <div class="social">
           @if (info.social.instagram) {
@@ -47,5 +47,5 @@
       }
     </div>
   </div>
-  <div class="copy">© {{ year }} {{ info.name }}. All rights reserved.</div>
+  <div class="copy">{{ copyrightLine() }}</div>
 </footer>

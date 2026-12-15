@@ -29,9 +29,9 @@
 
   <!-- Glassmorphic Card Container with Warm Neon Aura Glow -->
   <div class="glass-card">
-    <img class="logo" src="images/brand-logo.svg" alt="RestroOS" width="84" height="84" />
-    <p class="eyebrow">Multi-Branch  ·  Online Ordering  ·  Live Kitchen</p>
-    <h1 class="neon-title">RestroOS</h1>
+    <img class="logo" [src]="brand().logoUrl" [alt]="brand().brandName" width="84" height="84" />
+    <p class="eyebrow">{{ brand().brandTagline }}</p>
+    <h1 class="neon-title">{{ brand().brandName }}</h1>
     <p class="tag">Freshly Prepared Dishes, Delivered To Your Door</p>
     <div class="gold-rule center"></div>
     <p class="lede">

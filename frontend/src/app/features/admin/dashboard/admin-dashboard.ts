@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit, OnDestroy, inject, signal, computed, ChangeDetectorRef } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, OnDestroy, inject, signal, computed, effect, ChangeDetectorRef } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -11,7 +11,7 @@ import { ToastService } from '../../../core/services/toast.service';
 import { CartService } from '../../../core/services/cart.service';
 import { PaymentService } from '../../../core/services/payment.service';
 import { ReportPdfService } from '../../../core/services/report-pdf.service';
-import { TemplateId, TemplateService } from '../../../core/services/template.service';
+import { DEFAULT_BRANDING, StoreBranding, TemplateId, TemplateService } from '../../../core/services/template.service';
 import {
   Order,
   OrderStatus,
@@ -96,7 +96,8 @@ export type AdminTab =
   | 'staff'
   | 'riders'
   | 'payroll'
-  | 'coupons';
+  | 'coupons'
+  | 'templates';
 
 function getTodayIsoDate(): string {
   const now = new Date();
@@ -203,6 +204,29 @@ export class AdminDashboardPage implements OnInit, OnDestroy {
   readonly demoIframeUrl = computed<SafeResourceUrl | null>(() => {
     const id = this.demoModalTemplateId();
     return id ? this.sanitizer.bypassSecurityTrustResourceUrl(`/home?demo=${id}`) : null;
+  });
+
+  // One-Time Website Templates Branding & Footer Draft (editable ONLY before lock)
+  readonly brandingForm = signal<StoreBranding>({ ...DEFAULT_BRANDING });
+  readonly brandingDirty = signal<boolean>(false);
+  readonly uploadingBrandLogo = signal<boolean>(false);
+
+  private readonly syncBrandingEffect = effect(() => {
+    const serverBranding = this.tpl.branding();
+    if (!this.brandingDirty()) {
+      this.brandingForm.set({ ...serverBranding });
+    }
+  });
+
+  private readonly autoRemoveTemplatesTabEffect = effect(() => {
+    if (this.tpl.locked()) {
+      if (this.activeTab() === 'templates') {
+        this.activeTab.set('overview');
+      }
+      if (this.demoModalTemplateId()) {
+        this.closeDemoModal();
+      }
+    }
   });
 
   toggleOrderExpanded(orderId: string): void {
@@ -909,6 +933,9 @@ export class AdminDashboardPage implements OnInit, OnDestroy {
   }
 
   canAccessTab(tab: AdminTab): boolean {
+    if (tab === 'templates') {
+      return this.isSuperAdmin() && !this.tpl.locked();
+    }
     if (this.isSuperAdmin()) return true;
     return ['overview', 'orders', 'inventory', 'ingredients', 'staff', 'riders'].includes(tab);
   }
@@ -3542,7 +3569,59 @@ export class AdminDashboardPage implements OnInit, OnDestroy {
     return this.staffPayAdjustments()[empId] || { bonus: 0, deductions: 0 };
   }
 
+  updateBrandingField<K extends keyof StoreBranding>(field: K, value: StoreBranding[K]): void {
+    if (this.tpl.locked()) return;
+    this.brandingDirty.set(true);
+    this.brandingForm.update((f) => ({ ...f, [field]: value }));
+  }
+
+  onBrandLogoSelected(event: Event): void {
+    if (this.tpl.locked()) return;
+    const input = event.target as HTMLInputElement | null;
+    const file = input?.files?.[0];
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+      this.toast.show('Please select a valid image file (PNG, JPG, WebP, or SVG).', 'warning');
+      return;
+    }
+    if (file.size > 4 * 1024 * 1024) {
+      this.toast.show('Logo image must be smaller than 4 MB.', 'warning');
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = typeof reader.result === 'string' ? reader.result : '';
+      if (!dataUrl) return;
+      this.uploadingBrandLogo.set(true);
+      this.adminService.uploadImage(dataUrl, 'brand-logo').subscribe({
+        next: (res) => {
+          this.uploadingBrandLogo.set(false);
+          if (res?.url) {
+            this.updateBrandingField('logoUrl', res.url);
+            this.toast.show('Logo uploaded for your storefront.', 'success');
+          }
+          if (input) input.value = '';
+        },
+        error: () => {
+          this.uploadingBrandLogo.set(false);
+          this.toast.show('Failed to upload logo. You can also paste an image URL.', 'error');
+          if (input) input.value = '';
+        },
+      });
+    };
+    reader.readAsDataURL(file);
+  }
+
+  resetBrandLogo(): void {
+    if (this.tpl.locked()) return;
+    this.updateBrandingField('logoUrl', DEFAULT_BRANDING.logoUrl);
+  }
+
   previewStorefrontTheme(id: TemplateId): void {
+    if (this.tpl.locked()) return;
+    this.tpl.setDemoBrandingDraft(this.brandingForm());
     this.demoViewport.set('desktop');
     this.demoModalTemplateId.set(id);
     this.lockBodyScroll();
@@ -3550,22 +3629,28 @@ export class AdminDashboardPage implements OnInit, OnDestroy {
 
   closeDemoModal(): void {
     this.demoModalTemplateId.set(null);
+    this.tpl.setDemoBrandingDraft(null);
     this.unlockBodyScroll();
   }
 
   requestLockTemplate(id: TemplateId): void {
     if (this.tpl.locked()) return;
+    const draft = this.tpl.normalizeBranding(this.brandingForm());
     const name = this.tpl.templates.find((t) => t.id === id)?.name ?? id;
     this.openConfirmDialog(
-      `Lock "${name}" Permanently?`,
-      `Once you confirm "${name}", your customer storefront design is permanently locked and cannot be changed back to any other template.`,
+      `Lock "${name}" & Branding Permanently?`,
+      `You are permanently selecting "${name}" with brand name "${draft.brandName}", your chosen logo, and your footer details. Once confirmed, none of these can ever be changed and the Website Templates option will be automatically removed from the Admin Dashboard.`,
       async () => {
-        const res = await this.tpl.lockTemplate(id);
+        const res = await this.tpl.lockTemplate(id, draft);
+        if (res.ok) {
+          this.closeDemoModal();
+          this.activeTab.set('overview');
+        }
         this.toast.show(res.message, res.ok ? 'success' : 'error');
       },
       'Yes, Lock Permanently',
       'warning',
-      'This one-time selection cannot be undone',
+      'One-time setup — unchangeable once locked',
       'Cancel',
       'btn-accept'
     );

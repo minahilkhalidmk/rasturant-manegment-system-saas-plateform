@@ -4,10 +4,10 @@
     <div class="visual-veil"></div>
     <div class="visual-copy">
       <div class="brand-lockup">
-        <img class="visual-logo" src="images/brand-logo.svg" alt="" />
+        <img class="visual-logo" [src]="brand().logoUrl" [alt]="brand().brandName" />
         <div>
-          <p class="brand-name">RestroOS</p>
-          <p class="eyebrow">Multi-Branch Platform</p>
+          <p class="brand-name">{{ brand().brandName }}</p>
+          <p class="eyebrow">{{ brand().brandTagline }}</p>
         </div>
       </div>
       <h2>A table waiting for you.</h2>
