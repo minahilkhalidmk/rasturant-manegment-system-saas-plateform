@@ -362,6 +362,42 @@
   font-weight: 800;
 }
 
+.auth-switch-sep {
+  margin: 0 8px;
+  opacity: 0.45;
+}
+
+.auth-mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 5px;
+  margin-bottom: 16px;
+  background: #f4f4f5;
+  border: 1px solid rgba(24, 24, 27, 0.1);
+  border-radius: 12px;
+
+  button {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: #52525b;
+    font: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    padding: 9px 12px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+
+    &.active {
+      background: #ffffff;
+      color: #18181b;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+  }
+}
+
 .is-signup .auth-form {
   gap: 11px;
 }

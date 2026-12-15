@@ -84,7 +84,9 @@
     </div>
 
     <p class="auth-switch">
-      New here? <a routerLink="/signup">Create an account</a>
+      New here? <a routerLink="/signup">Create a customer account</a>
+      <span class="auth-switch-sep">·</span>
+      <a routerLink="/signup" [queryParams]="{ mode: 'restaurant' }">Launch your own Restaurant (Admin)</a>
     </p>
   </div>
 </section>

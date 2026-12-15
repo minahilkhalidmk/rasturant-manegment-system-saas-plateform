@@ -1,5 +1,6 @@
 import { Injectable, computed, signal, inject } from '@angular/core';
 import { CatalogService } from './catalog.service';
+import { DEFAULT_TENANT_SLUG, TenantService } from './tenant.service';
 import { Cuisine, CuisineInfo, FoodCategory, FoodItem } from '../models/food.model';
 import { PublicCuisineNode, PublicCategoryNode, PublicItemNode } from '../models/backend-api.model';
 import { MENU_ITEMS } from '../data/menu.data';
@@ -7,6 +8,7 @@ import { MENU_ITEMS } from '../data/menu.data';
 @Injectable({ providedIn: 'root' })
 export class MenuService {
   private readonly catalogService = inject(CatalogService);
+  private readonly tenant = inject(TenantService);
 
   readonly publicTree = signal<PublicCuisineNode[]>([]);
   readonly loading = signal(false);
@@ -62,19 +64,14 @@ export class MenuService {
 
     this.catalogService.getPublicMenuTree().subscribe({
       next: (tree) => {
-        if (tree && tree.length > 0 && tree.some((c) => c.categories?.some((cat) => cat.items?.length > 0))) {
-          this.publicTree.set(tree);
-        } else if (this.allowDemoFallback()) {
-          this.publicTree.set(this.getFallbackTree());
-        } else {
-          this.publicTree.set(tree || []);
-        }
+        // Respect each restaurant's real database menu (new restaurants start clean and separate!)
+        this.publicTree.set(Array.isArray(tree) ? tree : []);
         this.loading.set(false);
       },
       error: () => {
-        if (this.allowDemoFallback()) {
+        if (this.allowDemoFallback() && this.tenant.tenantSlug() === DEFAULT_TENANT_SLUG) {
           this.publicTree.set(this.getFallbackTree());
-        } else if (!this.publicTree().length) {
+        } else {
           this.publicTree.set([]);
         }
         this.loading.set(false);

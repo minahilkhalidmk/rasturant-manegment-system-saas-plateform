@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, computed, effect, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { API_CONFIG } from '../config/api.config';
+import { DEFAULT_TENANT_SLUG, TenantService } from './tenant.service';
 
 export type TemplateId = 'editorial' | 'bistro' | 'modern';
 
@@ -100,6 +101,7 @@ const DEMO_BRANDING_KEY = 'restro.demoBranding';
 export class TemplateService {
   private readonly http = inject(HttpClient);
   private readonly doc = inject(DOCUMENT);
+  private readonly tenant = inject(TenantService);
 
   readonly templates = STORE_TEMPLATES;
   readonly activeTemplate = signal<TemplateId>(this.readStoredTemplate());
@@ -132,11 +134,23 @@ export class TemplateService {
     void this.syncFromServer();
   }
 
+  async reloadForTenant(slug?: string): Promise<void> {
+    if (slug) {
+      this.tenant.setTenant(slug);
+    }
+    this.activeTemplate.set(this.readStoredTemplate());
+    this.locked.set(this.readStoredLocked());
+    this.branding.set(this.readStoredBranding());
+    await this.syncFromServer();
+  }
+
   async syncFromServer(): Promise<void> {
     try {
       const res = await firstValueFrom(
         this.http.get<{
           data?: {
+            tenantId?: string;
+            tenantSlug?: string;
             template?: TemplateId;
             locked?: boolean;
             branding?: Partial<StoreBranding>;
@@ -144,12 +158,15 @@ export class TemplateService {
         }>(`${API_CONFIG.baseUrl}/settings/template`)
       );
       const data = res?.data;
+      if (data?.tenantSlug || data?.tenantId) {
+        this.tenant.setTenant(data.tenantSlug, data.tenantId);
+      }
       const nextTemplate =
         data?.template && this.isValidTemplate(data.template)
           ? data.template
-          : this.activeTemplate();
-      const nextLocked = typeof data?.locked === 'boolean' ? data.locked : this.locked();
-      const nextBranding = data?.branding ? this.normalizeBranding(data.branding) : this.branding();
+          : 'editorial';
+      const nextLocked = typeof data?.locked === 'boolean' ? data.locked : false;
+      const nextBranding = data?.branding ? this.normalizeBranding(data.branding) : { ...DEFAULT_BRANDING };
 
       this.activeTemplate.set(nextTemplate);
       this.locked.set(nextLocked);
@@ -240,9 +257,13 @@ export class TemplateService {
     return val === 'editorial' || val === 'bistro' || val === 'modern';
   }
 
+  private storageSuffix(): string {
+    return this.tenant?.tenantSlug() || DEFAULT_TENANT_SLUG;
+  }
+
   private readStoredTemplate(): TemplateId {
     try {
-      const v = localStorage.getItem(TEMPLATE_KEY) || '';
+      const v = localStorage.getItem(`${TEMPLATE_KEY}.${this.storageSuffix()}`) || '';
       return this.isValidTemplate(v) ? v : 'editorial';
     } catch {
       return 'editorial';
@@ -251,7 +272,7 @@ export class TemplateService {
 
   private readStoredLocked(): boolean {
     try {
-      return localStorage.getItem(LOCKED_KEY) === 'true';
+      return localStorage.getItem(`${LOCKED_KEY}.${this.storageSuffix()}`) === 'true';
     } catch {
       return false;
     }
@@ -259,7 +280,7 @@ export class TemplateService {
 
   private readStoredBranding(): StoreBranding {
     try {
-      const raw = localStorage.getItem(BRANDING_KEY);
+      const raw = localStorage.getItem(`${BRANDING_KEY}.${this.storageSuffix()}`);
       if (!raw) return { ...DEFAULT_BRANDING };
       return this.normalizeBranding(JSON.parse(raw));
     } catch {
@@ -309,9 +330,10 @@ export class TemplateService {
 
   private persistLocal(template: TemplateId, locked: boolean, branding: StoreBranding): void {
     try {
-      localStorage.setItem(TEMPLATE_KEY, template);
-      localStorage.setItem(LOCKED_KEY, String(locked));
-      localStorage.setItem(BRANDING_KEY, JSON.stringify(branding));
+      const suffix = this.storageSuffix();
+      localStorage.setItem(`${TEMPLATE_KEY}.${suffix}`, template);
+      localStorage.setItem(`${LOCKED_KEY}.${suffix}`, String(locked));
+      localStorage.setItem(`${BRANDING_KEY}.${suffix}`, JSON.stringify(branding));
     } catch {
       // Ignore storage errors
     }

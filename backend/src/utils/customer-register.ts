@@ -74,14 +74,37 @@ function normalizeUkPhone(phone?: string): string {
 
 export async function createCustomerUser(
   prisma: any,
-  data: { name: string; email: string; phone: string; passwordHash: string }
-): Promise<{ id: string; name: string; email: string; phone: string; role: string; branchId: string | null }> {
+  data: {
+    name: string;
+    email: string;
+    phone: string;
+    passwordHash: string;
+    role?: string;
+    branchId?: string | null;
+    tenantId?: string;
+  }
+): Promise<{
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  role: string;
+  branchId: string | null;
+  tenantId: string;
+}> {
   const tableSql = await quoteUserTable(prisma);
   await repairRoleColumn(prisma, tableSql);
   try {
     await prisma.$executeRawUnsafe(`ALTER TABLE ${tableSql} MODIFY COLUMN \`password\` VARCHAR(255) NOT NULL`);
   } catch {
     // ignore
+  }
+  try {
+    await prisma.$executeRawUnsafe(
+      `ALTER TABLE ${tableSql} ADD COLUMN \`tenantId\` VARCHAR(191) NOT NULL DEFAULT 'tenant-default'`
+    );
+  } catch {
+    // already exists
   }
 
   const existing: any[] = await prisma.$queryRawUnsafe(
@@ -94,15 +117,20 @@ export async function createCustomerUser(
   }
 
   const id = randomUUID();
+  const role = data.role || 'CUSTOMER';
+  const tenantId = data.tenantId || 'tenant-default';
+  const branchId = data.branchId || null;
   const columns = await userColumns(prisma, tableSql);
   const normalizedPhone = normalizeUkPhone(data.phone) || data.phone;
   const values: Record<string, string> = {
     id: sqlString(id),
+    tenantId: sqlString(tenantId),
     name: sqlString(data.name),
     email: sqlString(data.email),
     phone: sqlString(normalizedPhone.slice(0, 20)),
     password: sqlString(data.passwordHash),
-    role: sqlString('CUSTOMER'),
+    role: sqlString(role),
+    ...(branchId ? { branchId: sqlString(branchId) } : {}),
     createdAt: 'NOW(3)',
     updatedAt: 'NOW(3)',
   };
@@ -124,8 +152,9 @@ export async function createCustomerUser(
     name: data.name,
     email: data.email,
     phone: normalizedPhone.slice(0, 20),
-    role: 'CUSTOMER',
-    branchId: null,
+    role,
+    branchId,
+    tenantId,
   };
 }
 

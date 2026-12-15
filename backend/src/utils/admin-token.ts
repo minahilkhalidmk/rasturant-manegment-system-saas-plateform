@@ -8,6 +8,8 @@ export interface AuthTokenPayload {
   role: AuthRole;
   name?: string;
   branchId?: string;
+  tenantId?: string;
+  tenantSlug?: string;
   exp: number;
 }
 
@@ -20,7 +22,15 @@ function secret(): string {
 }
 
 export function signAuthToken(
-  payload: { sub: string; email: string; role: AuthRole; name?: string; branchId?: string },
+  payload: {
+    sub: string;
+    email: string;
+    role: AuthRole;
+    name?: string;
+    branchId?: string;
+    tenantId?: string;
+    tenantSlug?: string;
+  },
   ttlMs = 7 * 24 * 60 * 60 * 1000
 ): string {
   const body = Buffer.from(
@@ -58,6 +68,8 @@ export function verifyAuthToken(token: string): Omit<AuthTokenPayload, 'exp'> | 
       role: payload.role,
       name: payload.name,
       branchId: payload.branchId,
+      tenantId: payload.tenantId,
+      tenantSlug: payload.tenantSlug,
     };
   } catch {
     return null;

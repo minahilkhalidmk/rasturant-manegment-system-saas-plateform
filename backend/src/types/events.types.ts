@@ -32,8 +32,8 @@ export interface ServerToClientEvents {
  * Socket.IO Client to Server Events
  */
 export interface ClientToServerEvents {
-  'join:admin': () => void;
-  'leave:admin': () => void;
+  'join:admin': (tenantId?: string) => void;
+  'leave:admin': (tenantId?: string) => void;
   'subscribe:order': (orderId: string) => void;
   'unsubscribe:order': (orderId: string) => void;
 }

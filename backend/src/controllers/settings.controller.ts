@@ -1,8 +1,13 @@
 import { Request, Response, NextFunction } from 'express';
 import { getActiveSettingsRepository } from '../repositories/repository.factory.js';
-import { getPrismaClient } from '../config/database.js';
+import { getRawPrismaClient } from '../config/database.js';
 import { ApiResponse } from '../utils/ApiResponse.js';
 import { saveBase64Image } from '../utils/image.util.js';
+import {
+  getCurrentTenantId,
+  getCurrentTenantSlug,
+  getSettingsIdForTenant,
+} from '../utils/tenant-context.js';
 
 const VALID_TEMPLATES = ['editorial', 'bistro', 'modern'] as const;
 type StoreTemplateId = (typeof VALID_TEMPLATES)[number];
@@ -32,16 +37,26 @@ const DEFAULT_BRANDING: StoreBranding = {
 };
 
 interface TemplateStatePayload {
+  tenantId: string;
+  tenantSlug: string;
   template: StoreTemplateId;
   locked: boolean;
   branding: StoreBranding;
 }
 
-let inMemoryTemplateState: TemplateStatePayload = {
-  template: 'editorial',
-  locked: false,
-  branding: { ...DEFAULT_BRANDING },
-};
+const inMemoryTemplateStates = new Map<string, TemplateStatePayload>();
+
+function defaultStateFor(tenantId: string, tenantSlug: string): TemplateStatePayload {
+  return (
+    inMemoryTemplateStates.get(tenantId) ?? {
+      tenantId,
+      tenantSlug,
+      template: 'editorial',
+      locked: false,
+      branding: { ...DEFAULT_BRANDING },
+    }
+  );
+}
 
 function cleanText(val: unknown, fallback: string, maxLen = 255): string {
   if (typeof val !== 'string') return fallback;
@@ -86,6 +101,7 @@ async function ensureBrandingColumns(prisma: any): Promise<void> {
     'ALTER TABLE StoreSettings ADD COLUMN footerAddress VARCHAR(255) NULL',
     'ALTER TABLE StoreSettings ADD COLUMN footerHours VARCHAR(120) NULL',
     'ALTER TABLE StoreSettings ADD COLUMN footerCopyright VARCHAR(191) NULL',
+    "ALTER TABLE StoreSettings ADD COLUMN tenantId VARCHAR(191) NOT NULL DEFAULT 'tenant-default'",
   ];
   for (const sql of alters) {
     try {
@@ -98,20 +114,27 @@ async function ensureBrandingColumns(prisma: any): Promise<void> {
 }
 
 async function readTemplateState(): Promise<TemplateStatePayload> {
-  const prisma = getPrismaClient() as any;
-  if (!prisma) return inMemoryTemplateState;
+  const tenantId = getCurrentTenantId();
+  const tenantSlug = getCurrentTenantSlug();
+  const settingsId = getSettingsIdForTenant(tenantId);
+  const prisma = getRawPrismaClient();
+  if (!prisma) return defaultStateFor(tenantId, tenantSlug);
 
   try {
     await ensureBrandingColumns(prisma);
     const rows = await prisma.$queryRawUnsafe(
       `SELECT storeTemplate, templateLocked, brandName, brandTagline, logoUrl,
               footerDescription, footerPhone, footerEmail, footerAddress, footerHours, footerCopyright
-       FROM StoreSettings WHERE id = 'default-settings' LIMIT 1`
+       FROM StoreSettings WHERE tenantId = ? OR id = ? LIMIT 1`,
+      tenantId,
+      settingsId
     );
     if (Array.isArray(rows) && rows[0]) {
       const row = rows[0];
       const tpl = String(row.storeTemplate || 'editorial') as StoreTemplateId;
       return {
+        tenantId,
+        tenantSlug,
         template: VALID_TEMPLATES.includes(tpl) ? tpl : 'editorial',
         locked: Boolean(row.templateLocked),
         branding: normalizeBranding(row),
@@ -120,7 +143,7 @@ async function readTemplateState(): Promise<TemplateStatePayload> {
   } catch {
     // Fallback to in-memory state if query fails
   }
-  return inMemoryTemplateState;
+  return defaultStateFor(tenantId, tenantSlug);
 }
 
 export class SettingsController {
@@ -194,7 +217,10 @@ export class SettingsController {
 
       const branding = normalizeBranding(rawBranding);
 
-      const prisma = getPrismaClient() as any;
+      const tenantId = getCurrentTenantId();
+      const tenantSlug = getCurrentTenantSlug();
+      const settingsId = getSettingsIdForTenant(tenantId);
+      const prisma = getRawPrismaClient();
       if (prisma) {
         await ensureBrandingColumns(prisma);
         await getActiveSettingsRepository().getSettings();
@@ -204,7 +230,7 @@ export class SettingsController {
                brandName = ?, brandTagline = ?, logoUrl = ?,
                footerDescription = ?, footerPhone = ?, footerEmail = ?,
                footerAddress = ?, footerHours = ?, footerCopyright = ?
-           WHERE id = 'default-settings'`,
+           WHERE tenantId = ? OR id = ?`,
           requested,
           branding.brandName,
           branding.brandTagline,
@@ -214,14 +240,23 @@ export class SettingsController {
           branding.footerEmail,
           branding.footerAddress,
           branding.footerHours,
-          branding.footerCopyright
+          branding.footerCopyright,
+          tenantId,
+          settingsId
         );
       }
 
-      inMemoryTemplateState = { template: requested, locked: true, branding };
+      const nextState: TemplateStatePayload = {
+        tenantId,
+        tenantSlug,
+        template: requested,
+        locked: true,
+        branding,
+      };
+      inMemoryTemplateStates.set(tenantId, nextState);
       ApiResponse.success(
         res,
-        inMemoryTemplateState,
+        nextState,
         `Template "${requested}" and branding for "${branding.brandName}" have been permanently locked.`
       );
     } catch (error) {

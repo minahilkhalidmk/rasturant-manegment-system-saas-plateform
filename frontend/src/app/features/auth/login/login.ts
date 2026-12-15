@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@ang
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../../core/services/auth.service';
+import { MenuService } from '../../../core/services/menu.service';
 import { TemplateService } from '../../../core/services/template.service';
 import { ToastService } from '../../../core/services/toast.service';
 import { IconComponent } from '../../../shared/components/icon/icon';
@@ -19,6 +20,7 @@ export class LoginPage implements OnInit {
   private readonly auth = inject(AuthService);
   private readonly toast = inject(ToastService);
   private readonly router = inject(Router);
+  private readonly menu = inject(MenuService);
   readonly tpl = inject(TemplateService);
   readonly brand = this.tpl.effectiveBranding;
 
@@ -45,8 +47,10 @@ export class LoginPage implements OnInit {
 
     this.submitting.set(true);
     this.auth.login(this.email().trim(), this.password()).subscribe({
-      next: (data) => {
+      next: async (data) => {
         this.submitting.set(false);
+        await this.tpl.reloadForTenant(data.user?.tenantSlug);
+        this.menu.refreshFromBackend();
         this.toast.show(`Welcome back${data.user?.name ? ', ' + data.user.name.split(' ')[0] : ''}.`, 'success');
         void this.router.navigate([this.auth.isAdmin() ? '/admin/dashboard' : '/account']);
       },

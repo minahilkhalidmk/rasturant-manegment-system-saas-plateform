@@ -45,41 +45,59 @@ enum Role {
   BRANCH_ADMIN
 }
 
+model Tenant {
+  id         String   @id @default(uuid())
+  name       String
+  slug       String   @unique
+  ownerEmail String
+  isActive   Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
 model User {
-  id        String   @id @default(uuid())
-  name      String
-  email     String   @unique
-  phone     String?
-  password  String
-  role      Role     @default(CUSTOMER)
-  branchId  String?
-  branch    Branch?  @relation(fields: [branchId], references: [id], onDelete: SetNull)
-  savedAddresses String? @db.LongText
-  savedCards     String? @db.LongText
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id             String   @id @default(uuid())
+  tenantId       String   @default("tenant-default")
+  name           String
+  email          String   @unique
+  phone          String?
+  password       String
+  role           Role     @default(CUSTOMER)
+  branchId       String?
+  branch         Branch?  @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  savedAddresses String?  @db.LongText
+  savedCards     String?  @db.LongText
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([tenantId])
 }
 
 model Branch {
-  id        String      @id @default(uuid())
-  name      String
-  slug      String      @unique
-  address   String      @db.Text
-  phone     String
-  city      String
-  hours     String      @default("Daily 4:00 PM – 10:00 PM")
-  isActive  Boolean     @default(true)
-  createdAt DateTime    @default(now())
-  updatedAt DateTime    @updatedAt
-  users     User[]
-  orders    Order[]
-  employees Employee[]
-  riders    Rider[]
+  id          String       @id @default(uuid())
+  tenantId    String       @default("tenant-default")
+  name        String
+  slug        String
+  address     String       @db.Text
+  phone       String
+  city        String
+  hours       String       @default("Daily 4:00 PM – 10:00 PM")
+  isActive    Boolean      @default(true)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  users       User[]
+  orders      Order[]
+  employees   Employee[]
+  riders      Rider[]
   ingredients Ingredient[]
+
+  @@unique([tenantId, slug])
+  @@index([tenantId])
 }
 
 model Rider {
   id          String   @id @default(uuid())
+  tenantId    String   @default("tenant-default")
   branchId    String
   branch      Branch   @relation(fields: [branchId], references: [id], onDelete: Cascade)
   fullName    String
@@ -89,12 +107,15 @@ model Rider {
   notes       String?  @db.Text
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+
+  @@index([tenantId])
 }
 
 model Cuisine {
   id           String     @id @default(uuid())
+  tenantId     String     @default("tenant-default")
   name         String
-  slug         String     @unique
+  slug         String
   imageUrl     String?    @db.LongText
   displayOrder Int        @default(0)
   isActive     Boolean    @default(true)
@@ -102,14 +123,18 @@ model Cuisine {
   updatedAt    DateTime   @updatedAt
   categories   Category[]
   products     Product[]
+
+  @@unique([tenantId, slug])
+  @@index([tenantId])
 }
 
 model Category {
   id           String    @id @default(uuid())
+  tenantId     String    @default("tenant-default")
   cuisineId    String
   cuisine      Cuisine   @relation(fields: [cuisineId], references: [id], onDelete: Cascade)
   name         String
-  slug         String    @unique
+  slug         String
   description  String?   @db.Text
   imageUrl     String?   @db.LongText
   displayOrder Int       @default(0)
@@ -117,16 +142,20 @@ model Category {
   createdAt    DateTime  @default(now())
   updatedAt    DateTime  @updatedAt
   products     Product[]
+
+  @@unique([tenantId, slug])
+  @@index([tenantId])
 }
 
 model Product {
   id                String      @id @default(uuid())
+  tenantId          String      @default("tenant-default")
   cuisineId         String
   cuisineRef        Cuisine     @relation(fields: [cuisineId], references: [id], onDelete: Cascade)
   categoryId        String
   category          Category    @relation(fields: [categoryId], references: [id], onDelete: Cascade)
   name              String
-  slug              String      @unique
+  slug              String
   description       String      @db.Text
   price             Float
   cuisine           String      @default("korean")
@@ -144,10 +173,14 @@ model Product {
   createdAt         DateTime    @default(now())
   updatedAt         DateTime    @updatedAt
   orderItems        OrderItem[]
+
+  @@unique([tenantId, slug])
+  @@index([tenantId])
 }
 
 model Ingredient {
   id                String   @id @default(uuid())
+  tenantId          String   @default("tenant-default")
   branchId          String?
   branch            Branch?  @relation(fields: [branchId], references: [id], onDelete: SetNull)
   name              String
@@ -158,11 +191,14 @@ model Ingredient {
   costPerUnit       Float    @default(0)
   createdAt         DateTime @default(now())
   updatedAt         DateTime @updatedAt
+
+  @@index([tenantId])
 }
 
 model Order {
   id              String        @id @default(uuid())
-  orderNumber     String        @unique
+  tenantId        String        @default("tenant-default")
+  orderNumber     String
   branchId        String?
   branch          Branch?       @relation(fields: [branchId], references: [id], onDelete: SetNull)
   customerId      String?
@@ -186,16 +222,23 @@ model Order {
   createdAt       DateTime      @default(now())
   updatedAt       DateTime      @updatedAt
   items           OrderItem[]
+
+  @@unique([tenantId, orderNumber])
+  @@index([tenantId])
 }
 
 model Coupon {
   id              String   @id @default(uuid())
-  code            String   @unique
+  tenantId        String   @default("tenant-default")
+  code            String
   discountPercent Float
   isActive        Boolean  @default(true)
   minOrderAmount  Float?   @default(0)
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
+
+  @@unique([tenantId, code])
+  @@index([tenantId])
 }
 
 
@@ -216,16 +259,21 @@ model OrderItem {
 
 model StaffRole {
   id                String     @id @default(uuid())
-  title             String     @unique
+  tenantId          String     @default("tenant-default")
+  title             String
   defaultHourlyRate Float      @default(15.0)
   description       String?    @db.Text
   createdAt         DateTime   @default(now())
   updatedAt         DateTime   @updatedAt
   employees         Employee[]
+
+  @@unique([tenantId, title])
+  @@index([tenantId])
 }
 
 model Employee {
   id                 String          @id @default(uuid())
+  tenantId           String          @default("tenant-default")
   branchId           String?
   branch             Branch?         @relation(fields: [branchId], references: [id], onDelete: SetNull)
   roleId             String
@@ -239,10 +287,13 @@ model Employee {
   createdAt          DateTime        @default(now())
   updatedAt          DateTime        @updatedAt
   payrollRecords     PayrollRecord[]
+
+  @@index([tenantId])
 }
 
 model PayrollRecord {
   id                    String    @id @default(uuid())
+  tenantId              String    @default("tenant-default")
   employeeId            String
   employee              Employee  @relation(fields: [employeeId], references: [id], onDelete: Cascade)
   date                  DateTime  @default(now())
@@ -259,10 +310,13 @@ model PayrollRecord {
   notes                 String?   @db.Text
   createdAt             DateTime  @default(now())
   updatedAt             DateTime  @updatedAt
+
+  @@index([tenantId])
 }
 
 model StoreSettings {
   id                    String   @id @default("default-settings")
+  tenantId              String   @unique @default("tenant-default")
   deliveryFee           Float    @default(2.50)
   freeDeliveryThreshold Float    @default(25.00)
   currency              String   @default("GBP")

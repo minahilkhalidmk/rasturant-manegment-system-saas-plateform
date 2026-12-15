@@ -1,9 +1,10 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { map, tap } from 'rxjs/operators';
 import { API_CONFIG } from '../config/api.config';
 import { ApiResponse } from '../models/backend-api.model';
+import { TenantService } from './tenant.service';
 
 export interface SavedAddress {
   id: string;
@@ -29,8 +30,27 @@ export interface AuthUser {
   phone?: string;
   role: 'ADMIN' | 'SUPER_ADMIN' | 'BRANCH_ADMIN' | 'CUSTOMER' | string;
   branchId?: string;
+  tenantId?: string;
+  tenantSlug?: string;
   savedAddresses?: SavedAddress[];
   savedCards?: SavedCard[];
+}
+
+export interface RegisterRestaurantPayload {
+  restaurantName: string;
+  slug?: string;
+  ownerName: string;
+  email: string;
+  phone: string;
+  password: string;
+  address?: string;
+  city?: string;
+}
+
+export interface TenantSummary {
+  id: string;
+  name: string;
+  slug: string;
 }
 
 const TOKEN_KEY = 'restro_auth_token';
@@ -46,6 +66,7 @@ const SUPER_ROLES = new Set(['ADMIN', 'SUPER_ADMIN']);
 })
 export class AuthService {
   private readonly baseUrl = `${API_CONFIG.baseUrl}/auth`;
+  private readonly tenant = inject(TenantService);
 
   readonly currentUser = signal<AuthUser | null>(this.readStoredUser());
   readonly isLoggedIn = computed(() => !!this.currentUser());
@@ -73,6 +94,20 @@ export class AuthService {
   }): Observable<{ user: AuthUser; token: string }> {
     return this.http
       .post<ApiResponse<{ user: AuthUser; token: string }>>(`${this.baseUrl}/register`, payload)
+      .pipe(
+        map((response) => response.data!),
+        tap((data) => this.persistSession(data))
+      );
+  }
+
+  public registerRestaurant(
+    payload: RegisterRestaurantPayload
+  ): Observable<{ user: AuthUser; tenant: TenantSummary; token: string }> {
+    return this.http
+      .post<ApiResponse<{ user: AuthUser; tenant: TenantSummary; token: string }>>(
+        `${this.baseUrl}/register-restaurant`,
+        payload
+      )
       .pipe(
         map((response) => response.data!),
         tap((data) => this.persistSession(data))
@@ -134,6 +169,9 @@ export class AuthService {
     } catch {
       // localStorage may be unavailable
     }
+    if (data.user.tenantSlug || data.user.tenantId) {
+      this.tenant.setTenant(data.user.tenantSlug, data.user.tenantId);
+    }
     this.currentUser.set(data.user);
   }
 
@@ -142,6 +180,9 @@ export class AuthService {
       localStorage.setItem(USER_KEY, JSON.stringify(user));
     } catch {
       // localStorage may be unavailable
+    }
+    if (user.tenantSlug || user.tenantId) {
+      this.tenant.setTenant(user.tenantSlug, user.tenantId);
     }
     this.currentUser.set(user);
   }

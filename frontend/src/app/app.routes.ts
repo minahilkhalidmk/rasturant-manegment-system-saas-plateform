@@ -4,6 +4,16 @@ import { adminGuard, customerGuard } from './core/guards/admin.guard';
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'home' },
   {
+    path: 'r/:slug',
+    loadComponent: () => import('./features/tenant/tenant-entry').then((m) => m.TenantEntryPage),
+    title: 'Loading Storefront | RestroOS',
+  },
+  {
+    path: 'register-restaurant',
+    redirectTo: 'signup',
+    pathMatch: 'full',
+  },
+  {
     path: 'home',
     loadComponent: () => import('./features/home/home').then((m) => m.HomePage),
     title: 'RestroOS | Restaurant Management & Ordering',

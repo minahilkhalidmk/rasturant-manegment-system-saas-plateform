@@ -8,18 +8,24 @@ import { verifyAuthToken, AuthRole } from '../utils/admin-token.js';
 import { isStaffRole, isSuperAdmin } from '../utils/branch-scope.js';
 
 export interface AuthedRequest extends Request {
+  tenantId?: string;
+  tenantSlug?: string;
   auth?: {
     sub: string;
     email: string;
     role: AuthRole;
     name?: string;
     branchId?: string;
+    tenantId?: string;
+    tenantSlug?: string;
   };
   admin?: {
     sub: string;
     email: string;
     role: string;
     branchId?: string;
+    tenantId?: string;
+    tenantSlug?: string;
   };
 }
 

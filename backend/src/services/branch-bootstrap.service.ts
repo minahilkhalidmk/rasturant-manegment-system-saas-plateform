@@ -195,11 +195,70 @@ async function ensureLiveSchema(prisma: any): Promise<void> {
     ['StoreSettings.footerAddress', 'ALTER TABLE StoreSettings ADD COLUMN footerAddress VARCHAR(255) NULL'],
     ['StoreSettings.footerHours', 'ALTER TABLE StoreSettings ADD COLUMN footerHours VARCHAR(120) NULL'],
     ['StoreSettings.footerCopyright', 'ALTER TABLE StoreSettings ADD COLUMN footerCopyright VARCHAR(191) NULL'],
+    ['User.tenantId', "ALTER TABLE `User` ADD COLUMN tenantId VARCHAR(191) NOT NULL DEFAULT 'tenant-default'"],
+    ['Branch.tenantId', "ALTER TABLE Branch ADD COLUMN tenantId VARCHAR(191) NOT NULL DEFAULT 'tenant-default'"],
+    ['Rider.tenantId', "ALTER TABLE Rider ADD COLUMN tenantId VARCHAR(191) NOT NULL DEFAULT 'tenant-default'"],
+    ['Cuisine.tenantId', "ALTER TABLE Cuisine ADD COLUMN tenantId VARCHAR(191) NOT NULL DEFAULT 'tenant-default'"],
+    ['Category.tenantId', "ALTER TABLE Category ADD COLUMN tenantId VARCHAR(191) NOT NULL DEFAULT 'tenant-default'"],
+    ['Product.tenantId', "ALTER TABLE Product ADD COLUMN tenantId VARCHAR(191) NOT NULL DEFAULT 'tenant-default'"],
+    ['Ingredient.tenantId', "ALTER TABLE Ingredient ADD COLUMN tenantId VARCHAR(191) NOT NULL DEFAULT 'tenant-default'"],
+    ['Order.tenantId', "ALTER TABLE `Order` ADD COLUMN tenantId VARCHAR(191) NOT NULL DEFAULT 'tenant-default'"],
+    ['Coupon.tenantId', "ALTER TABLE Coupon ADD COLUMN tenantId VARCHAR(191) NOT NULL DEFAULT 'tenant-default'"],
+    ['StaffRole.tenantId', "ALTER TABLE StaffRole ADD COLUMN tenantId VARCHAR(191) NOT NULL DEFAULT 'tenant-default'"],
+    ['Employee.tenantId', "ALTER TABLE Employee ADD COLUMN tenantId VARCHAR(191) NOT NULL DEFAULT 'tenant-default'"],
+    ['PayrollRecord.tenantId', "ALTER TABLE PayrollRecord ADD COLUMN tenantId VARCHAR(191) NOT NULL DEFAULT 'tenant-default'"],
+    ['StoreSettings.tenantId', "ALTER TABLE StoreSettings ADD COLUMN tenantId VARCHAR(191) NOT NULL DEFAULT 'tenant-default'"],
   ];
+
+  await runSql(
+    prisma,
+    `CREATE TABLE IF NOT EXISTS Tenant (
+      id VARCHAR(191) NOT NULL,
+      name VARCHAR(191) NOT NULL,
+      slug VARCHAR(191) NOT NULL,
+      ownerEmail VARCHAR(191) NOT NULL,
+      isActive BOOLEAN NOT NULL DEFAULT true,
+      createdAt DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+      updatedAt DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+      PRIMARY KEY (id),
+      UNIQUE INDEX Tenant_slug_key (slug)
+    ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`,
+    'create Tenant table',
+  );
 
   for (const [label, sql] of alters) {
     await runSql(prisma, sql, `add ${label}`);
   }
+
+  // Convert single-column unique keys to per-tenant composite unique keys so separate restaurants can share slugs/codes/titles
+  const tenantIndexMigrations: [string, string][] = [
+    ['drop Branch_slug_key', 'ALTER TABLE Branch DROP INDEX Branch_slug_key'],
+    ['add Branch_tenantId_slug_key', 'ALTER TABLE Branch ADD UNIQUE INDEX Branch_tenantId_slug_key (tenantId, slug)'],
+    ['drop Cuisine_slug_key', 'ALTER TABLE Cuisine DROP INDEX Cuisine_slug_key'],
+    ['add Cuisine_tenantId_slug_key', 'ALTER TABLE Cuisine ADD UNIQUE INDEX Cuisine_tenantId_slug_key (tenantId, slug)'],
+    ['drop Category_slug_key', 'ALTER TABLE Category DROP INDEX Category_slug_key'],
+    ['add Category_tenantId_slug_key', 'ALTER TABLE Category ADD UNIQUE INDEX Category_tenantId_slug_key (tenantId, slug)'],
+    ['drop Product_slug_key', 'ALTER TABLE Product DROP INDEX Product_slug_key'],
+    ['add Product_tenantId_slug_key', 'ALTER TABLE Product ADD UNIQUE INDEX Product_tenantId_slug_key (tenantId, slug)'],
+    ['drop Order_orderNumber_key', 'ALTER TABLE `Order` DROP INDEX Order_orderNumber_key'],
+    ['add Order_tenantId_orderNumber_key', 'ALTER TABLE `Order` ADD UNIQUE INDEX Order_tenantId_orderNumber_key (tenantId, orderNumber)'],
+    ['drop Coupon_code_key', 'ALTER TABLE Coupon DROP INDEX Coupon_code_key'],
+    ['add Coupon_tenantId_code_key', 'ALTER TABLE Coupon ADD UNIQUE INDEX Coupon_tenantId_code_key (tenantId, code)'],
+    ['drop StaffRole_title_key', 'ALTER TABLE StaffRole DROP INDEX StaffRole_title_key'],
+    ['add StaffRole_tenantId_title_key', 'ALTER TABLE StaffRole ADD UNIQUE INDEX StaffRole_tenantId_title_key (tenantId, title)'],
+    ['add StoreSettings_tenantId_key', 'ALTER TABLE StoreSettings ADD UNIQUE INDEX StoreSettings_tenantId_key (tenantId)'],
+  ];
+  for (const [label, sql] of tenantIndexMigrations) {
+    await runSql(prisma, sql, label);
+  }
+
+  await runSql(
+    prisma,
+    `INSERT INTO Tenant (id, name, slug, ownerEmail, isActive, createdAt, updatedAt)
+     VALUES ('tenant-default', 'RestroOS', 'default', 'admin@restaurant.local', 1, NOW(3), NOW(3))
+     ON DUPLICATE KEY UPDATE isActive=1`,
+    'seed default tenant',
+  );
 }
 
 async function seedBranchesAndStaff(prisma: any): Promise<void> {

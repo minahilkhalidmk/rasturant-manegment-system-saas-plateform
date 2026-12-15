@@ -74,18 +74,18 @@ export class WebSocketService {
   }
 
   /**
-   * Join Admin Dashboard Real-Time Room
+   * Join Admin Dashboard Real-Time Room (isolated per restaurant tenant)
    */
-  public joinAdminRoom(): void {
-    console.log('Joining admin-room feed...');
-    this.socket.emit('join:admin');
+  public joinAdminRoom(tenantId?: string): void {
+    console.log('Joining admin-room feed...', tenantId || 'default');
+    this.socket.emit('join:admin', tenantId);
   }
 
   /**
    * Leave Admin Room
    */
-  public leaveAdminRoom(): void {
-    this.socket.emit('leave:admin');
+  public leaveAdminRoom(tenantId?: string): void {
+    this.socket.emit('leave:admin', tenantId);
   }
 
   /**

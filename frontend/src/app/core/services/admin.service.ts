@@ -304,10 +304,10 @@ export class AdminService {
   }
 
   /**
-   * Join Admin WebSocket Feed
+   * Join Admin WebSocket Feed (isolated per restaurant tenant)
    */
-  public connectAdminFeed(): void {
-    this.wsService.joinAdminRoom();
+  public connectAdminFeed(tenantId?: string): void {
+    this.wsService.joinAdminRoom(tenantId);
   }
 
   /**

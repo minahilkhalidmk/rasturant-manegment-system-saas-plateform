@@ -3,6 +3,7 @@ import { Coupon } from '../../types/entity.types.js';
 import { IRepository } from '../base/IRepository.js';
 import { QueryOptions, PaginatedResult } from '../../types/api.types.js';
 import { getPrismaClient } from '../../config/database.js';
+import { getCurrentTenantId } from '../../utils/tenant-context.js';
 
 export class CouponMysqlRepository implements IRepository<Coupon> {
   private get prisma(): PrismaClient {
@@ -34,8 +35,9 @@ export class CouponMysqlRepository implements IRepository<Coupon> {
     }
     try {
       const escaped = normalized.replace(/\\/g, '\\\\').replace(/'/g, "''");
+      const escapedTenant = getCurrentTenantId().replace(/\\/g, '\\\\').replace(/'/g, "''");
       const rows: any[] = await this.prisma.$queryRawUnsafe(
-        `SELECT * FROM Coupon WHERE UPPER(code) = '${escaped}' LIMIT 1`
+        `SELECT * FROM Coupon WHERE tenantId = '${escapedTenant}' AND UPPER(code) = '${escaped}' LIMIT 1`
       );
       if (Array.isArray(rows) && rows[0]) return this.mapToCoupon(rows[0]);
     } catch (err) {

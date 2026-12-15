@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, OnInit, OnDestroy, inject, signal, computed, effect, ChangeDetectorRef } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
@@ -12,6 +12,7 @@ import { CartService } from '../../../core/services/cart.service';
 import { PaymentService } from '../../../core/services/payment.service';
 import { ReportPdfService } from '../../../core/services/report-pdf.service';
 import { DEFAULT_BRANDING, StoreBranding, TemplateId, TemplateService } from '../../../core/services/template.service';
+import { TenantService } from '../../../core/services/tenant.service';
 import {
   Order,
   OrderStatus,
@@ -196,6 +197,8 @@ export class AdminDashboardPage implements OnInit, OnDestroy {
 
   // Isolated Admin Template Demo Modal (never alters live customer storefront)
   private readonly sanitizer = inject(DomSanitizer);
+  private readonly route = inject(ActivatedRoute);
+  readonly tenant = inject(TenantService);
   readonly demoModalTemplateId = signal<TemplateId | null>(null);
   readonly demoViewport = signal<'desktop' | 'mobile'>('desktop');
   readonly demoMeta = computed(() =>
@@ -203,7 +206,9 @@ export class AdminDashboardPage implements OnInit, OnDestroy {
   );
   readonly demoIframeUrl = computed<SafeResourceUrl | null>(() => {
     const id = this.demoModalTemplateId();
-    return id ? this.sanitizer.bypassSecurityTrustResourceUrl(`/home?demo=${id}`) : null;
+    if (!id) return null;
+    const slug = encodeURIComponent(this.auth.currentUser()?.tenantSlug || this.tenant.tenantSlug());
+    return this.sanitizer.bypassSecurityTrustResourceUrl(`/home?demo=${id}&tenant=${slug}`);
   });
 
   // One-Time Website Templates Branding & Footer Draft (editable ONLY before lock)
@@ -823,8 +828,19 @@ export class AdminDashboardPage implements OnInit, OnDestroy {
       return;
     }
 
+    const user = this.auth.currentUser();
+    if (user?.tenantSlug || user?.tenantId) {
+      this.tenant.setTenant(user.tenantSlug, user.tenantId);
+    }
+    void this.tpl.reloadForTenant(user?.tenantSlug);
+
+    const requestedTab = this.route.snapshot.queryParamMap.get('tab') as AdminTab | null;
+    if (requestedTab && this.canAccessTab(requestedTab)) {
+      this.activeTab.set(requestedTab);
+    }
+
     this.autoPrintEnabled.set(this.readAutoPrintPref());
-    this.adminService.connectAdminFeed();
+    this.adminService.connectAdminFeed(user?.tenantId);
     this.loadBranches();
     this.refreshAllData();
 
@@ -3617,6 +3633,26 @@ export class AdminDashboardPage implements OnInit, OnDestroy {
   resetBrandLogo(): void {
     if (this.tpl.locked()) return;
     this.updateBrandingField('logoUrl', DEFAULT_BRANDING.logoUrl);
+  }
+
+  storefrontLink(): string {
+    const slug = this.auth.currentUser()?.tenantSlug || this.tenant.tenantSlug();
+    return this.tenant.storefrontFullUrl(slug);
+  }
+
+  openStorefront(): void {
+    const slug = this.auth.currentUser()?.tenantSlug || this.tenant.tenantSlug();
+    window.open(this.tenant.storefrontPath(slug), '_blank', 'noopener');
+  }
+
+  async copyStorefrontLink(): Promise<void> {
+    const url = this.storefrontLink();
+    try {
+      await navigator.clipboard.writeText(url);
+      this.toast.show(`Storefront URL copied: ${url}`, 'success');
+    } catch {
+      this.toast.show(`Your storefront URL: ${url}`, 'info');
+    }
   }
 
   previewStorefrontTheme(id: TemplateId): void {

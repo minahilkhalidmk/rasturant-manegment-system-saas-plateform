@@ -30,6 +30,7 @@ export function scopedBranchId(req: AuthedRequest, preferBody = false): string |
 export function requireWriteBranchId(req: AuthedRequest): string {
   const id = scopedBranchId(req, true);
   if (id) return id;
+  if (req.auth?.branchId) return req.auth.branchId;
   if (isSuperAdmin(req.auth?.role)) return DEFAULT_BRANCH_ID;
   throw ApiError.badRequest('Your account is not assigned to a branch.');
 }

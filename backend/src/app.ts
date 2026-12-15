@@ -10,6 +10,7 @@ import apiRouter from './routes/index.js';
 import { errorHandlerMiddleware } from './middlewares/errorHandler.middleware.js';
 import { notFoundMiddleware } from './middlewares/notFound.middleware.js';
 import { requestIdMiddleware } from './middlewares/requestId.middleware.js';
+import { tenantContextMiddleware } from './middlewares/tenant.middleware.js';
 
 import { paymentController } from './controllers/payment.controller.js';
 
@@ -70,7 +71,7 @@ app.use(
     },
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'X-Request-ID'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'X-Request-ID', 'X-Tenant-Slug', 'X-Tenant-Id'],
     exposedHeaders: ['X-Request-ID'],
   })
 );
@@ -146,9 +147,9 @@ app.post('/api/revolut-webhook', paymentController.handleWebhook);
 app.post('/revolut-webhook', paymentController.handleWebhook);
 
 const apiPrefix = process.env.API_PREFIX || '/api/v1';
-app.use(apiPrefix, apiRouter);
-app.use('/v1', apiRouter);
-app.use('/api', apiRouter);
+app.use(apiPrefix, tenantContextMiddleware, apiRouter);
+app.use('/v1', tenantContextMiddleware, apiRouter);
+app.use('/api', tenantContextMiddleware, apiRouter);
 
 const baseDir = path.resolve(__dirname, '..');
 const uploadsDir = fs.existsSync(path.join(baseDir, 'uploads'))

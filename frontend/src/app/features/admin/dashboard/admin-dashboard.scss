@@ -5499,3 +5499,49 @@
     color: #18181b;
   }
 }
+
+.storefront-link-group {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 10px;
+  border: 1px solid rgba(24, 24, 27, 0.14);
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.btn-storefront-link,
+.btn-copy-link {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: #18181b;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.btn-storefront-link {
+  padding: 0 12px;
+
+  &:hover {
+    background: #fef3c7;
+    color: #92400e;
+  }
+}
+
+.btn-copy-link {
+  padding: 0 10px;
+  border-left: 1px solid rgba(24, 24, 27, 0.1);
+  color: #52525b;
+
+  &:hover {
+    background: #f4f4f5;
+    color: #18181b;
+  }
+}
