@@ -27,6 +27,11 @@ export function cacheTenantRecord(record: TenantRecord): void {
   idCache.set(record.id, entry);
 }
 
+export function invalidateTenantCache(id?: string, slug?: string): void {
+  if (id) idCache.delete(id);
+  if (slug) slugCache.delete(slug.toLowerCase());
+}
+
 export async function findTenantBySlug(slug: string): Promise<TenantRecord | null> {
   const normalized = slugifyTenant(slug);
   if (!normalized || normalized === DEFAULT_TENANT_SLUG) {
@@ -115,6 +120,13 @@ export function tenantContextMiddleware(req: Request, res: Response, next: NextF
   void (async () => {
     try {
       const url = String(req.originalUrl || req.url || '');
+      if (/\/developer(?:\/|$)/.test(url)) {
+        runWithTenant({ tenantId: DEFAULT_TENANT_ID, tenantSlug: DEFAULT_TENANT_SLUG, bypass: true }, () => {
+          next();
+        });
+        return;
+      }
+
       const authHeader = String(req.headers.authorization || '');
       const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
       const payload = token ? verifyAuthToken(token) : null;

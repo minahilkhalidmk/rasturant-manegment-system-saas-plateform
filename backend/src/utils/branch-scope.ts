@@ -3,6 +3,10 @@ import { AuthRole } from '../utils/admin-token.js';
 import { ApiError } from './ApiError.js';
 import { DEFAULT_BRANCH_ID } from '../config/branches.js';
 
+export function isPlatformAdmin(role?: string | null): boolean {
+  return role === 'PLATFORM_ADMIN';
+}
+
 export function isSuperAdmin(role?: string | null): boolean {
   return role === 'SUPER_ADMIN' || role === 'ADMIN';
 }

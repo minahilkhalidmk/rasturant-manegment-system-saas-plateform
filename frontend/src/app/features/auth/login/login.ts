@@ -32,7 +32,7 @@ export class LoginPage implements OnInit {
 
   ngOnInit(): void {
     if (this.auth.isLoggedIn()) {
-      void this.router.navigate([this.auth.isAdmin() ? '/admin/dashboard' : '/account']);
+      void this.router.navigate([this.auth.defaultLandingRoute()]);
     }
   }
 
@@ -49,10 +49,12 @@ export class LoginPage implements OnInit {
     this.auth.login(this.email().trim(), this.password()).subscribe({
       next: async (data) => {
         this.submitting.set(false);
-        await this.tpl.reloadForTenant(data.user?.tenantSlug);
-        this.menu.refreshFromBackend();
+        if (!this.auth.isPlatformAdmin()) {
+          await this.tpl.reloadForTenant(data.user?.tenantSlug);
+          this.menu.refreshFromBackend();
+        }
         this.toast.show(`Welcome back${data.user?.name ? ', ' + data.user.name.split(' ')[0] : ''}.`, 'success');
-        void this.router.navigate([this.auth.isAdmin() ? '/admin/dashboard' : '/account']);
+        void this.router.navigate([this.auth.defaultLandingRoute()]);
       },
       error: (err) => {
         this.submitting.set(false);

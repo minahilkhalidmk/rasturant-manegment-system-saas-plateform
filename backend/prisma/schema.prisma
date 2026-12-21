@@ -43,6 +43,7 @@ enum Role {
   ADMIN
   SUPER_ADMIN
   BRANCH_ADMIN
+  PLATFORM_ADMIN
 }
 
 model Tenant {

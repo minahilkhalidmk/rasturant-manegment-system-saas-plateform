@@ -29,7 +29,7 @@
       <div class="auth-copy">
         <p class="eyebrow">Welcome back</p>
         <h1>Sign in</h1>
-        <p class="lede">Use the email and password for your account. Customers and staff sign in here.</p>
+        <p class="lede">Enter your email and password to continue.</p>
       </div>
 
       <form (ngSubmit)="onLogin()" class="auth-form" novalidate>
@@ -84,9 +84,7 @@
     </div>
 
     <p class="auth-switch">
-      New here? <a routerLink="/signup">Create a customer account</a>
-      <span class="auth-switch-sep">·</span>
-      <a routerLink="/signup" [queryParams]="{ mode: 'restaurant' }">Launch your own Restaurant (Admin)</a>
+      New here? <a routerLink="/signup">Create an account</a>
     </p>
   </div>
 </section>

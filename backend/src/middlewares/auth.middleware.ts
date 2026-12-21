@@ -5,7 +5,7 @@
 import { Request, Response, NextFunction } from 'express';
 import { ApiError } from '../utils/ApiError.js';
 import { verifyAuthToken, AuthRole } from '../utils/admin-token.js';
-import { isStaffRole, isSuperAdmin } from '../utils/branch-scope.js';
+import { isPlatformAdmin, isStaffRole, isSuperAdmin } from '../utils/branch-scope.js';
 
 export interface AuthedRequest extends Request {
   tenantId?: string;
@@ -98,5 +98,22 @@ export function requireSuperAdmin(req: AuthedRequest, _res: Response, next: Next
   }
 
   attach(req, payload);
+  next();
+}
+
+export function requirePlatformAdmin(req: AuthedRequest, _res: Response, next: NextFunction): void {
+  const token = readBearer(req);
+  if (!token) {
+    next(ApiError.unauthorized('Please sign in to continue.'));
+    return;
+  }
+
+  const payload = verifyAuthToken(token);
+  if (!payload || !isPlatformAdmin(payload.role)) {
+    next(ApiError.forbidden('Access denied.'));
+    return;
+  }
+
+  req.auth = payload;
   next();
 }

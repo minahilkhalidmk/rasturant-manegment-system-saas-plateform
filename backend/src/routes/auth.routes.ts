@@ -6,7 +6,7 @@ import { ApiResponse } from '../utils/ApiResponse.js';
 import { ApiError } from '../utils/ApiError.js';
 import { catchAsync } from '../controllers/base.controller.js';
 import { validateRequest } from '../middlewares/validateRequest.middleware.js';
-import { requireAuth, AuthedRequest } from '../middlewares/auth.middleware.js';
+import { requireAuth, requirePlatformAdmin, AuthedRequest } from '../middlewares/auth.middleware.js';
 import { signAuthToken, passwordsMatch, hashPassword, AuthRole } from '../utils/admin-token.js';
 import { getPrismaClient, getRawPrismaClient } from '../config/database.js';
 import {
@@ -50,6 +50,8 @@ const authLimiter = rateLimit({
 });
 router.use(authLimiter);
 
+const DEVELOPER_EMAIL = (process.env.DEVELOPER_ADMIN_EMAIL || 'developer@restroos.dev').toLowerCase().trim();
+const DEVELOPER_PASSWORD = process.env.DEVELOPER_ADMIN_PASSWORD || 'devadmin123';
 const FALLBACK_EMAIL = process.env.DEFAULT_ADMIN_EMAIL || 'admin@restaurant.local';
 const FALLBACK_PASSWORD = process.env.DEFAULT_ADMIN_PASSWORD || 'admin123';
 const STAFF_FALLBACKS: { email: string; password: string; name: string; role: AuthRole; branchId: string }[] = [
@@ -165,6 +167,7 @@ router.get(
  */
 router.post(
   '/register-restaurant',
+  requirePlatformAdmin,
   validateRequest(registerRestaurantSchema),
   catchAsync(async (req: Request, res: Response) => {
     const prisma = getRawPrismaClient();
@@ -384,12 +387,30 @@ router.post(
           }
           const recTenantId = String(record.tenantId || DEFAULT_TENANT_ID);
           const tenantRec = await findTenantById(recTenantId);
+          if (record.role !== 'PLATFORM_ADMIN' && tenantRec && !tenantRec.isActive) {
+            throw ApiError.forbidden('This restaurant account is currently suspended.');
+          }
           user = publicUser(record, tenantRec?.slug || DEFAULT_TENANT_SLUG) as typeof user;
           authenticated = true;
         }
-      } catch {
+      } catch (err) {
+        if (err instanceof ApiError) throw err;
         // Fall through to seeded credentials if the user table is unavailable
       }
+    }
+
+    if (!authenticated && email === DEVELOPER_EMAIL && passwordsMatch(DEVELOPER_PASSWORD, password)) {
+      user = {
+        id: 'user-developer-001',
+        name: 'Platform Developer',
+        email: DEVELOPER_EMAIL,
+        phone: '',
+        role: 'PLATFORM_ADMIN',
+        branchId: '',
+        tenantId: DEFAULT_TENANT_ID,
+        tenantSlug: DEFAULT_TENANT_SLUG,
+      };
+      authenticated = true;
     }
 
     if (!authenticated && email === FALLBACK_EMAIL && passwordsMatch(FALLBACK_PASSWORD, password)) {

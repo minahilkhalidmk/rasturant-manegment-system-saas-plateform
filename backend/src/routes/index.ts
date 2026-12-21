@@ -11,6 +11,7 @@ import couponRoutes from './coupon.routes.js';
 import settingsRoutes from './settings.routes.js';
 import paymentRoutes from './payment.routes.js';
 import branchRoutes from './branch.routes.js';
+import developerRoutes from './developer.routes.js';
 import { paymentController } from '../controllers/payment.controller.js';
 
 const router = Router();
@@ -41,5 +42,6 @@ router.use('/coupons', couponRoutes);
 router.use('/settings', settingsRoutes);
 router.use('/payments', paymentRoutes);
 router.use('/branches', branchRoutes);
+router.use('/developer', developerRoutes);
 
 export default router;

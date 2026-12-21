@@ -26,37 +26,10 @@
     <a routerLink="/home" class="auth-home">← Back to menu</a>
 
     <div class="auth-body">
-      <div class="auth-mode-tabs" role="tablist" aria-label="Account type">
-        <button
-          type="button"
-          role="tab"
-          [class.active]="accountMode() === 'customer'"
-          [attr.aria-selected]="accountMode() === 'customer'"
-          (click)="accountMode.set('customer'); errorMessage.set(null)"
-        >
-          Customer Account
-        </button>
-        <button
-          type="button"
-          role="tab"
-          [class.active]="accountMode() === 'restaurant'"
-          [attr.aria-selected]="accountMode() === 'restaurant'"
-          (click)="accountMode.set('restaurant'); errorMessage.set(null)"
-        >
-          Launch Restaurant (Admin)
-        </button>
-      </div>
-
       <div class="auth-copy">
-        @if (accountMode() === 'restaurant') {
-          <p class="eyebrow">Multi-Tenant SaaS Onboarding</p>
-          <h1>Create Your Restaurant</h1>
-          <p class="lede">Get your own completely separate Admin Dashboard, private menu, orders, staff, and unique storefront website.</p>
-        } @else {
-          <p class="eyebrow">Create account</p>
-          <h1>Create Account</h1>
-          <p class="lede">A few details now. Quicker ordering next time across any branch.</p>
-        }
+        <p class="eyebrow">Create account</p>
+        <h1>Create Account</h1>
+        <p class="lede">A few details now. Quicker ordering next time across any branch.</p>
       </div>
 
       <form (ngSubmit)="onSignup()" class="auth-form" novalidate>
@@ -64,54 +37,8 @@
           <div class="form-error-banner" role="alert">{{ errorMessage() }}</div>
         }
 
-        @if (accountMode() === 'restaurant') {
-          <label class="field">
-            <span>Restaurant name</span>
-            <div class="input-wrap">
-              <app-icon name="store" [size]="16" />
-              <input
-                type="text"
-                name="restaurantName"
-                placeholder="e.g. Saffron Bistro"
-                [ngModel]="restaurantName()"
-                (ngModelChange)="restaurantName.set($event)"
-                required
-              />
-            </div>
-            <p class="field-hint">Your private storefront URL: <strong>/r/{{ previewSlug() }}</strong></p>
-          </label>
-
-          <div class="field-row">
-            <label class="field">
-              <span>Main branch address</span>
-              <div class="input-wrap">
-                <app-icon name="map" [size]="16" />
-                <input
-                  type="text"
-                  name="address"
-                  placeholder="100 Main Street"
-                  [ngModel]="address()"
-                  (ngModelChange)="address.set($event)"
-                />
-              </div>
-            </label>
-            <label class="field">
-              <span>City</span>
-              <div class="input-wrap">
-                <input
-                  type="text"
-                  name="city"
-                  placeholder="London"
-                  [ngModel]="city()"
-                  (ngModelChange)="city.set($event)"
-                />
-              </div>
-            </label>
-          </div>
-        }
-
         <label class="field">
-          <span>{{ accountMode() === 'restaurant' ? 'Admin / Owner full name' : 'Full name' }}</span>
+          <span>Full name</span>
           <div class="input-wrap">
             <app-icon name="user" [size]="16" />
             <input
@@ -233,11 +160,7 @@
         </label>
 
         <button type="submit" class="btn btn-gold btn-full" [disabled]="submitting()">
-          @if (accountMode() === 'restaurant') {
-            {{ submitting() ? 'Creating restaurant workspace…' : 'Create Restaurant & Admin Dashboard' }}
-          } @else {
-            {{ submitting() ? 'Creating account…' : 'Create account' }}
-          }
+          {{ submitting() ? 'Creating account…' : 'Create account' }}
         </button>
       </form>
     </div>

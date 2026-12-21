@@ -43,6 +43,6 @@ export class HeaderComponent {
   }
 
   profileHref(): string {
-    return this.auth.isAdmin() ? '/admin/dashboard' : '/account';
+    return this.auth.defaultLandingRoute();
   }
 }

@@ -1,0 +1,349 @@
+<div class="dev-shell">
+  <header class="dev-topbar">
+    <div class="dev-brand">
+      <div class="dev-logo-mark">DEV</div>
+      <div>
+        <h1>Developer Console</h1>
+        <p>Restaurant Account Provisioning &amp; Tenant Isolation</p>
+      </div>
+    </div>
+
+    <div class="dev-topbar-actions">
+      <span class="dev-user-chip">{{ auth.currentUser()?.email }}</span>
+      <button type="button" class="dev-btn dev-btn-secondary" (click)="loadRestaurants()" [disabled]="loading()">
+        Refresh
+      </button>
+      <button type="button" class="dev-btn dev-btn-danger" (click)="logout()">
+        Sign Out
+      </button>
+    </div>
+  </header>
+
+  <main class="dev-main">
+    <!-- Summary KPIs -->
+    <section class="dev-kpi-grid">
+      <div class="dev-kpi-card">
+        <span class="kpi-label">Total Restaurants</span>
+        <strong class="kpi-value">{{ restaurants().length }}</strong>
+      </div>
+      <div class="dev-kpi-card">
+        <span class="kpi-label">Active Tenants</span>
+        <strong class="kpi-value kpi-green">{{ activeCount() }}</strong>
+      </div>
+      <div class="dev-kpi-card">
+        <span class="kpi-label">Suspended</span>
+        <strong class="kpi-value kpi-red">{{ suspendedCount() }}</strong>
+      </div>
+    </section>
+
+    <!-- Newly Created Credentials Summary -->
+    @if (lastCreated(); as created) {
+      <section class="dev-created-banner">
+        <div class="created-head">
+          <div>
+            <span class="created-pill">New Isolated Restaurant Created</span>
+            <h3>{{ created.name }}</h3>
+          </div>
+          <div class="created-actions">
+            <button type="button" class="dev-btn dev-btn-primary" (click)="copyLastCredentials()">
+              Copy All Credentials
+            </button>
+            <button type="button" class="dev-btn dev-btn-secondary" (click)="openStorefront(created.slug)">
+              Open Storefront
+            </button>
+            <button type="button" class="dev-btn dev-btn-ghost" (click)="lastCreated.set(null)">
+              Dismiss
+            </button>
+          </div>
+        </div>
+        <div class="created-grid">
+          <div>
+            <span>Admin Login Email</span>
+            <strong>{{ created.email }}</strong>
+          </div>
+          <div>
+            <span>Initial Password</span>
+            <strong>{{ created.password }}</strong>
+          </div>
+          <div>
+            <span>Customer Storefront URL</span>
+            <strong>{{ created.storefrontUrl }}</strong>
+          </div>
+        </div>
+      </section>
+    }
+
+    <div class="dev-content-grid">
+      <!-- Create New Restaurant Account -->
+      <section class="dev-card dev-create-card">
+        <div class="dev-card-head">
+          <h2>Create Restaurant Account</h2>
+          <p>Each restaurant receives a separate database tenant, isolated admin panel, and unique customer URL.</p>
+        </div>
+
+        @if (formError()) {
+          <div class="dev-error-banner" role="alert">{{ formError() }}</div>
+        }
+
+        <form (ngSubmit)="onCreateRestaurant()" class="dev-form" novalidate>
+          <div class="dev-field">
+            <label for="dev-rest-name">Restaurant Name *</label>
+            <input
+              id="dev-rest-name"
+              type="text"
+              name="restaurantName"
+              placeholder="e.g. Spice Garden"
+              [ngModel]="restaurantName()"
+              (ngModelChange)="restaurantName.set($event)"
+              required
+            />
+            <small>Storefront URL: <code>/r/{{ previewSlug() }}</code></small>
+          </div>
+
+          <div class="dev-field">
+            <label for="dev-slug">Custom URL Slug (optional)</label>
+            <input
+              id="dev-slug"
+              type="text"
+              name="customSlug"
+              placeholder="Auto-generated from restaurant name"
+              [ngModel]="customSlug()"
+              (ngModelChange)="customSlug.set($event)"
+            />
+          </div>
+
+          <div class="dev-field-row">
+            <div class="dev-field">
+              <label for="dev-owner-name">Admin Full Name *</label>
+              <input
+                id="dev-owner-name"
+                type="text"
+                name="ownerName"
+                placeholder="e.g. Ali Khan"
+                [ngModel]="ownerName()"
+                (ngModelChange)="ownerName.set($event)"
+                required
+              />
+            </div>
+
+            <div class="dev-field">
+              <label for="dev-phone">Contact Phone *</label>
+              <input
+                id="dev-phone"
+                type="tel"
+                name="phone"
+                placeholder="+44 7123 456789"
+                [ngModel]="phone()"
+                (ngModelChange)="phone.set($event)"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="dev-field">
+            <label for="dev-email">Admin Login Email *</label>
+            <input
+              id="dev-email"
+              type="email"
+              name="email"
+              placeholder="owner@restaurant.com"
+              [ngModel]="email()"
+              (ngModelChange)="email.set($event)"
+              required
+            />
+          </div>
+
+          <div class="dev-field">
+            <div class="dev-label-row">
+              <label for="dev-password">Admin Login Password *</label>
+              <button type="button" class="dev-link-btn" (click)="generatePassword()">
+                Generate Strong Password
+              </button>
+            </div>
+            <div class="dev-password-wrap">
+              <input
+                id="dev-password"
+                [type]="showPassword() ? 'text' : 'password'"
+                name="password"
+                placeholder="Minimum 8 characters"
+                [ngModel]="password()"
+                (ngModelChange)="password.set($event)"
+                required
+              />
+              <button
+                type="button"
+                class="dev-toggle-pw"
+                (click)="showPassword.set(!showPassword())"
+              >
+                {{ showPassword() ? 'Hide' : 'Show' }}
+              </button>
+            </div>
+          </div>
+
+          <div class="dev-field-row">
+            <div class="dev-field">
+              <label for="dev-address">Main Branch Address</label>
+              <input
+                id="dev-address"
+                type="text"
+                name="address"
+                placeholder="100 Main Street"
+                [ngModel]="address()"
+                (ngModelChange)="address.set($event)"
+              />
+            </div>
+
+            <div class="dev-field">
+              <label for="dev-city">City</label>
+              <input
+                id="dev-city"
+                type="text"
+                name="city"
+                placeholder="London"
+                [ngModel]="city()"
+                (ngModelChange)="city.set($event)"
+              />
+            </div>
+          </div>
+
+          <button type="submit" class="dev-btn dev-btn-primary dev-btn-full" [disabled]="creating()">
+            {{ creating() ? 'Provisioning Restaurant...' : 'Create Restaurant Account' }}
+          </button>
+        </form>
+      </section>
+
+      <!-- Registered Restaurants List -->
+      <section class="dev-card dev-list-card">
+        <div class="dev-list-head">
+          <div>
+            <h2>Registered Restaurants</h2>
+            <p>All restaurant tenants are isolated from one another.</p>
+          </div>
+          <input
+            type="search"
+            class="dev-search"
+            placeholder="Search by name, slug, or email..."
+            [ngModel]="searchQuery()"
+            (ngModelChange)="searchQuery.set($event)"
+          />
+        </div>
+
+        @if (loading()) {
+          <div class="dev-empty">Loading restaurants...</div>
+        } @else if (filteredRestaurants().length === 0) {
+          <div class="dev-empty">No matching restaurants found.</div>
+        } @else {
+          <div class="dev-table-wrap">
+            <table class="dev-table">
+              <thead>
+                <tr>
+                  <th>Restaurant &amp; Storefront</th>
+                  <th>Admin Account</th>
+                  <th>Template</th>
+                  <th>Isolated Data</th>
+                  <th>Status</th>
+                  <th class="align-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (item of filteredRestaurants(); track item.id) {
+                  <tr>
+                    <td>
+                      <strong class="row-title">{{ item.brandName || item.name }}</strong>
+                      <span class="row-sub">/r/{{ item.slug }}</span>
+                    </td>
+                    <td>
+                      <span class="row-main">{{ item.ownerEmail }}</span>
+                      @if (item.adminName) {
+                        <span class="row-sub">{{ item.adminName }}</span>
+                      }
+                    </td>
+                    <td>
+                      @if (item.templateLocked) {
+                        <span class="badge badge-locked">Locked · {{ item.storeTemplate }}</span>
+                      } @else {
+                        <span class="badge badge-open">Unlocked</span>
+                      }
+                    </td>
+                    <td>
+                      <span class="row-stats">
+                        {{ item.branchCount }} branch{{ item.branchCount === 1 ? '' : 'es' }} ·
+                        {{ item.productCount }} items ·
+                        {{ item.orderCount }} orders
+                      </span>
+                    </td>
+                    <td>
+                      <span class="badge" [class.badge-active]="item.isActive" [class.badge-suspended]="!item.isActive">
+                        {{ item.isActive ? 'Active' : 'Suspended' }}
+                      </span>
+                    </td>
+                    <td class="align-right">
+                      <div class="row-actions">
+                        <button type="button" class="dev-mini-btn" (click)="openStorefront(item.slug)">
+                          Open
+                        </button>
+                        <button type="button" class="dev-mini-btn" (click)="copyText(storefrontUrl(item.slug), 'Storefront URL')">
+                          Copy URL
+                        </button>
+                        <button type="button" class="dev-mini-btn" (click)="openResetModal(item)">
+                          Reset PW
+                        </button>
+                        <button
+                          type="button"
+                          class="dev-mini-btn"
+                          [class.mini-danger]="item.isActive"
+                          [class.mini-success]="!item.isActive"
+                          (click)="toggleStatus(item)"
+                        >
+                          {{ item.isActive ? 'Suspend' : 'Activate' }}
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- Reset Admin Password Modal -->
+@if (resetTarget(); as target) {
+  <div class="dev-modal-backdrop" (click)="closeResetModal()">
+    <div class="dev-modal" (click)="$event.stopPropagation()">
+      <div class="dev-modal-head">
+        <h3>Reset Admin Password</h3>
+        <button type="button" class="dev-modal-close" (click)="closeResetModal()">×</button>
+      </div>
+      <div class="dev-modal-body">
+        <p class="dev-modal-note">
+          Set a new admin login password for <strong>{{ target.name }}</strong> ({{ target.ownerEmail }}).
+        </p>
+        <div class="dev-field">
+          <label for="reset-pw-input">New Password (min 8 characters)</label>
+          <input
+            id="reset-pw-input"
+            type="text"
+            placeholder="Enter new password"
+            [ngModel]="resetPasswordVal()"
+            (ngModelChange)="resetPasswordVal.set($event)"
+          />
+        </div>
+      </div>
+      <div class="dev-modal-foot">
+        <button type="button" class="dev-btn dev-btn-secondary" (click)="closeResetModal()">Cancel</button>
+        <button
+          type="button"
+          class="dev-btn dev-btn-primary"
+          [disabled]="resettingPassword()"
+          (click)="confirmResetPassword()"
+        >
+          {{ resettingPassword() ? 'Updating...' : 'Update Password' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}

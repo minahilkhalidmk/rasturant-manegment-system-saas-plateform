@@ -61,7 +61,7 @@ export class App implements OnInit {
 
   private isChromeHidden(url: string): boolean {
     const path = url.split('?')[0];
-    return path.startsWith('/admin') || this.isAuthPath(path);
+    return path.startsWith('/admin') || path.startsWith('/developer') || this.isAuthPath(path);
   }
 
   @HostListener('document:keydown.escape')

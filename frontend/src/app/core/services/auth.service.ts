@@ -28,7 +28,7 @@ export interface AuthUser {
   name: string;
   email: string;
   phone?: string;
-  role: 'ADMIN' | 'SUPER_ADMIN' | 'BRANCH_ADMIN' | 'CUSTOMER' | string;
+  role: 'ADMIN' | 'SUPER_ADMIN' | 'BRANCH_ADMIN' | 'PLATFORM_ADMIN' | 'CUSTOMER' | string;
   branchId?: string;
   tenantId?: string;
   tenantSlug?: string;
@@ -70,10 +70,17 @@ export class AuthService {
 
   readonly currentUser = signal<AuthUser | null>(this.readStoredUser());
   readonly isLoggedIn = computed(() => !!this.currentUser());
+  readonly isPlatformAdmin = computed(() => this.currentUser()?.role === 'PLATFORM_ADMIN');
   readonly isAdmin = computed(() => STAFF_ROLES.has(this.currentUser()?.role || ''));
   readonly isSuperAdmin = computed(() => SUPER_ROLES.has(this.currentUser()?.role || ''));
   readonly isBranchAdmin = computed(() => this.currentUser()?.role === 'BRANCH_ADMIN');
   readonly isCustomer = computed(() => this.currentUser()?.role === 'CUSTOMER');
+
+  public defaultLandingRoute(): string {
+    if (this.isPlatformAdmin()) return '/developer';
+    if (this.isAdmin()) return '/admin/dashboard';
+    return '/account';
+  }
 
   constructor(private http: HttpClient) {}
 

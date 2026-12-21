@@ -288,9 +288,23 @@ async function seedBranchesAndStaff(prisma: any): Promise<void> {
 
   await runSql(
     prisma,
+    "ALTER TABLE `User` MODIFY COLUMN `role` VARCHAR(32) NOT NULL DEFAULT 'CUSTOMER'",
+    'widen User.role column',
+  );
+
+  await runSql(
+    prisma,
     `UPDATE \`User\` SET role='SUPER_ADMIN', branchId=NULL WHERE role='ADMIN'`,
     'promote ADMIN to SUPER_ADMIN',
   );
+
+  await upsertStaffUser(prisma, {
+    email: process.env.DEVELOPER_ADMIN_EMAIL || 'developer@restroos.dev',
+    name: 'Platform Developer',
+    role: 'PLATFORM_ADMIN',
+    branchId: null,
+    password: process.env.DEVELOPER_ADMIN_PASSWORD || 'devadmin123',
+  });
 
   await upsertStaffUser(prisma, {
     email: process.env.DEFAULT_ADMIN_EMAIL || 'admin@restaurant.local',

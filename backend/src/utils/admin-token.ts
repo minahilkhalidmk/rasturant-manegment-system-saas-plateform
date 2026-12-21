@@ -1,6 +1,6 @@
 import crypto from 'crypto';
 
-export type AuthRole = 'ADMIN' | 'SUPER_ADMIN' | 'BRANCH_ADMIN' | 'CUSTOMER';
+export type AuthRole = 'ADMIN' | 'SUPER_ADMIN' | 'BRANCH_ADMIN' | 'PLATFORM_ADMIN' | 'CUSTOMER';
 
 export interface AuthTokenPayload {
   sub: string;
@@ -60,7 +60,7 @@ export function verifyAuthToken(token: string): Omit<AuthTokenPayload, 'exp'> | 
     const payload = JSON.parse(Buffer.from(body, 'base64url').toString()) as AuthTokenPayload;
     if (!payload?.exp || payload.exp < Date.now()) return null;
     if (!payload.sub || !payload.email) return null;
-    const allowed: AuthRole[] = ['ADMIN', 'SUPER_ADMIN', 'BRANCH_ADMIN', 'CUSTOMER'];
+    const allowed: AuthRole[] = ['ADMIN', 'SUPER_ADMIN', 'BRANCH_ADMIN', 'PLATFORM_ADMIN', 'CUSTOMER'];
     if (!allowed.includes(payload.role)) return null;
     return {
       sub: payload.sub,

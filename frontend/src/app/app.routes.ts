@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { adminGuard, customerGuard } from './core/guards/admin.guard';
+import { adminGuard, customerGuard, platformAdminGuard } from './core/guards/admin.guard';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'home' },
@@ -7,11 +7,6 @@ export const routes: Routes = [
     path: 'r/:slug',
     loadComponent: () => import('./features/tenant/tenant-entry').then((m) => m.TenantEntryPage),
     title: 'Loading Storefront | RestroOS',
-  },
-  {
-    path: 'register-restaurant',
-    redirectTo: 'signup',
-    pathMatch: 'full',
   },
   {
     path: 'home',
@@ -89,6 +84,12 @@ export const routes: Routes = [
     canActivate: [adminGuard],
     loadComponent: () => import('./features/admin/dashboard/admin-dashboard').then((m) => m.AdminDashboardPage),
     title: 'Admin Dashboard | RestroOS',
+  },
+  {
+    path: 'developer',
+    canActivate: [platformAdminGuard],
+    loadComponent: () => import('./features/developer/developer-dashboard').then((m) => m.DeveloperDashboardPage),
+    title: 'Developer Console | RestroOS',
   },
   {
     path: '**',
