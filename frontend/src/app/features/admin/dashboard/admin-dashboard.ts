@@ -84,6 +84,18 @@ export interface IngredientFormState {
   costPerUnit: number;
 }
 
+export interface BranchFormState {
+  name: string;
+  address: string;
+  phone: string;
+  city: string;
+  hours: string;
+  isActive: boolean;
+  adminName: string;
+  adminEmail: string;
+  adminPassword: string;
+}
+
 export type AdminTab =
   | 'overview'
   | 'cuisines'
@@ -98,6 +110,7 @@ export type AdminTab =
   | 'riders'
   | 'payroll'
   | 'coupons'
+  | 'branches'
   | 'templates';
 
 function getTodayIsoDate(): string {
@@ -137,7 +150,25 @@ export class AdminDashboardPage implements OnInit, OnDestroy {
   readonly selectedRiderReport = signal<RiderPerformance | null>(null);
   readonly showRiderOrdersModal = signal<boolean>(false);
   readonly branches = signal<Branch[]>([]);
+  readonly adminBranches = signal<Branch[]>([]);
   readonly selectedBranchId = signal<string>('all');
+  readonly showBranchModal = signal<boolean>(false);
+  readonly editingBranch = signal<Branch | null>(null);
+  readonly savingBranch = signal<boolean>(false);
+  readonly branchForm = signal<BranchFormState>({
+    name: '',
+    address: '',
+    phone: '',
+    city: '',
+    hours: '11:00 AM - 11:00 PM',
+    isActive: true,
+    adminName: '',
+    adminEmail: '',
+    adminPassword: '',
+  });
+  readonly activeBranchesCount = computed(() =>
+    this.adminBranches().filter((b) => b.isActive !== false).length
+  );
   readonly payrollRecords = signal<PayrollRecord[]>([]);
   readonly coupons = signal<Coupon[]>([]);
   readonly loading = signal<boolean>(true);
@@ -849,7 +880,7 @@ export class AdminDashboardPage implements OnInit, OnDestroy {
       if (this.isBranchAdmin() && !newOrder.branchId) {
         return;
       }
-      if (branchId && newOrder.branchId && newOrder.branchId !== branchId) {
+      if (branchId && newOrder.branchId !== branchId) {
         return;
       }
       const alreadyListed = this.orders().some((order) => order.id === newOrder.id);
@@ -945,6 +976,8 @@ export class AdminDashboardPage implements OnInit, OnDestroy {
     this.mobileSidebarOpen.set(false);
     if (tab === 'staff' || tab === 'payroll') {
       this.loadPayrollRecords();
+    } else if (tab === 'branches') {
+      this.loadBranches();
     }
   }
 
@@ -964,7 +997,11 @@ export class AdminDashboardPage implements OnInit, OnDestroy {
 
   branchName(id?: string | null): string {
     if (!id) return '';
-    return this.branches().find((b) => b.id === id)?.name || '';
+    return (
+      this.adminBranches().find((b) => b.id === id)?.name ||
+      this.branches().find((b) => b.id === id)?.name ||
+      ''
+    );
   }
 
   onBranchChange(id: string): void {
@@ -975,6 +1012,30 @@ export class AdminDashboardPage implements OnInit, OnDestroy {
   }
 
   loadBranches(): void {
+    if (this.isSuperAdmin()) {
+      this.adminService.getAdminBranches().subscribe({
+        next: (list) => {
+          this.adminBranches.set(list);
+          this.branches.set(list);
+          const currentSelected = this.selectedBranchId();
+          if (currentSelected !== 'all' && !list.some((b) => b.id === currentSelected)) {
+            this.selectedBranchId.set('all');
+            this.adminService.setSelectedBranch('all');
+          }
+        },
+        error: () => {
+          this.adminService.getBranches().subscribe({
+            next: (list) => {
+              this.branches.set(list);
+              this.adminBranches.set(list);
+            },
+            error: (err) => console.error('Failed to load branches:', err),
+          });
+        },
+      });
+      return;
+    }
+
     this.adminService.getBranches().subscribe({
       next: (list) => {
         this.branches.set(list);
@@ -990,6 +1051,7 @@ export class AdminDashboardPage implements OnInit, OnDestroy {
 
   refreshAllData(): void {
     this.loading.set(true);
+    this.loadBranches();
     this.refreshStats();
     this.loadOrders();
     this.loadProducts();
@@ -3690,6 +3752,191 @@ export class AdminDashboardPage implements OnInit, OnDestroy {
       'Cancel',
       'btn-accept'
     );
+  }
+
+  openAddBranchModal(): void {
+    this.editingBranch.set(null);
+    this.branchForm.set({
+      name: '',
+      address: '',
+      phone: '',
+      city: '',
+      hours: '11:00 AM - 11:00 PM',
+      isActive: true,
+      adminName: '',
+      adminEmail: '',
+      adminPassword: '',
+    });
+    this.showBranchModal.set(true);
+    this.lockBodyScroll();
+  }
+
+  openEditBranchModal(branch: Branch): void {
+    this.editingBranch.set(branch);
+    this.branchForm.set({
+      name: branch.name || '',
+      address: branch.address || '',
+      phone: branch.phone || '',
+      city: branch.city || '',
+      hours: branch.hours || '11:00 AM - 11:00 PM',
+      isActive: branch.isActive !== false,
+      adminName: branch.adminName || '',
+      adminEmail: branch.adminEmail || '',
+      adminPassword: '',
+    });
+    this.showBranchModal.set(true);
+    this.lockBodyScroll();
+  }
+
+  closeBranchModal(): void {
+    this.showBranchModal.set(false);
+    this.editingBranch.set(null);
+    this.unlockBodyScroll();
+  }
+
+  updateBranchForm<K extends keyof BranchFormState>(field: K, value: BranchFormState[K]): void {
+    this.branchForm.update((f) => ({ ...f, [field]: value }));
+  }
+
+  saveBranch(): void {
+    const form = this.branchForm();
+    const editing = this.editingBranch();
+    const name = form.name.trim();
+    const address = form.address.trim();
+
+    if (!name) {
+      this.toast.show('Branch name is required.', 'warning');
+      return;
+    }
+    if (!address) {
+      this.toast.show('Branch address is required.', 'warning');
+      return;
+    }
+
+    const adminEmail = form.adminEmail.trim().toLowerCase();
+    const adminPassword = form.adminPassword.trim();
+    const adminName = form.adminName.trim();
+
+    if (!editing?.adminId && (adminEmail || adminPassword)) {
+      if (!adminEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(adminEmail)) {
+        this.toast.show('Enter a valid email address for the Branch Admin login.', 'warning');
+        return;
+      }
+      if (adminPassword.length < 8) {
+        this.toast.show('Branch Admin password must be at least 8 characters.', 'warning');
+        return;
+      }
+    }
+
+    if (editing?.adminId && adminPassword && adminPassword.length < 8) {
+      this.toast.show('New Branch Admin password must be at least 8 characters.', 'warning');
+      return;
+    }
+
+    const payload: any = {
+      name,
+      address,
+      phone: form.phone.trim(),
+      city: form.city.trim(),
+      hours: form.hours.trim() || '11:00 AM - 11:00 PM',
+      isActive: form.isActive,
+    };
+
+    if (!editing?.adminId && adminEmail) {
+      payload.adminName = adminName || `${name} Manager`;
+      payload.adminEmail = adminEmail;
+      payload.adminPassword = adminPassword;
+    } else if (editing?.adminId && adminPassword) {
+      payload.adminPassword = adminPassword;
+    }
+
+    this.savingBranch.set(true);
+    const req$ = editing
+      ? this.adminService.updateBranch(editing.id, payload)
+      : this.adminService.createBranch(payload);
+
+    req$.subscribe({
+      next: (saved) => {
+        this.savingBranch.set(false);
+        this.closeBranchModal();
+        this.loadBranches();
+        if (!editing && saved.adminEmail) {
+          this.toast.show(
+            `Branch "${saved.name}" created with separate login ${saved.adminEmail}.`,
+            'success'
+          );
+        } else if (editing && payload.adminEmail && !editing.adminId) {
+          this.toast.show(
+            `Branch "${saved.name}" updated & login ${saved.adminEmail} created.`,
+            'success'
+          );
+        } else if (editing && payload.adminPassword) {
+          this.toast.show(`Branch "${saved.name}" and its admin password were updated.`, 'success');
+        } else {
+          this.toast.show(
+            editing ? `Branch "${saved.name}" updated.` : `Branch "${saved.name}" created.`,
+            'success'
+          );
+        }
+      },
+      error: (err) => {
+        this.savingBranch.set(false);
+        this.toast.show(
+          userFacingError(err, editing ? 'Failed to update branch.' : 'Failed to create branch.'),
+          'error'
+        );
+      },
+    });
+  }
+
+  toggleBranchActive(branch: Branch): void {
+    const nextActive = branch.isActive === false;
+    this.adminService.updateBranch(branch.id, { isActive: nextActive }).subscribe({
+      next: () => {
+        this.loadBranches();
+        this.toast.show(
+          nextActive
+            ? `"${branch.name}" is now shown to customers at checkout.`
+            : `"${branch.name}" is now hidden from customer checkout.`,
+          'info'
+        );
+      },
+      error: (err) => {
+        this.toast.show(userFacingError(err, 'Could not update branch visibility.'), 'error');
+      },
+    });
+  }
+
+  confirmDeleteBranch(branch: Branch): void {
+    this.openConfirmDialog(
+      `Delete Branch "${branch.name}"?`,
+      `Are you sure you want to permanently delete "${branch.name}"? Its dedicated branch login (if any) will also be removed, and past orders will remain safely archived.`,
+      () => {
+        this.adminService.deleteBranch(branch.id).subscribe({
+          next: () => {
+            this.closeConfirmModal();
+            if (this.selectedBranchId() === branch.id) {
+              this.onBranchChange('all');
+            }
+            this.loadBranches();
+            this.toast.show(`Branch "${branch.name}" deleted.`, 'success');
+          },
+          error: (err) => {
+            this.closeConfirmModal();
+            this.toast.show(userFacingError(err, 'Failed to delete branch.'), 'error');
+          },
+        });
+      },
+      'Yes, Delete Branch',
+      'danger',
+      'This removes the branch from admin and checkout'
+    );
+  }
+
+  enterBranchView(branch: Branch): void {
+    this.onBranchChange(branch.id);
+    this.selectTab('orders');
+    this.toast.show(`Switched Admin view to "${branch.name}".`, 'info');
   }
 
   logout(): void {

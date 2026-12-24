@@ -353,6 +353,15 @@ export interface Branch {
   city: string;
   hours?: string;
   isActive?: boolean;
+  adminId?: string | null;
+  adminName?: string | null;
+  adminEmail?: string | null;
+  orderCount?: number;
+  staffCount?: number;
+  riderCount?: number;
+  ingredientCount?: number;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export interface Rider {

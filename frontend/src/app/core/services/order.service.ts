@@ -247,7 +247,7 @@ export class OrderService {
       deliveryFee: payload.deliveryFee || 0,
       discount: payload.discount || 0,
       couponCode: payload.couponCode || undefined,
-      branchId: payload.branchId || undefined,
+      branchId: payload.branchId || payload.customer?.branchId || undefined,
     };
   }
 

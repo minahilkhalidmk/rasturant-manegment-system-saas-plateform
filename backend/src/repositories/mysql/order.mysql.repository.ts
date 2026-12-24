@@ -248,11 +248,7 @@ export class OrderMysqlRepository implements IRepository<Order> {
     const where: any = {};
 
     if (filters.branchId) {
-      if (filters.includeUnassigned) {
-        where.AND = [{ OR: [{ branchId: filters.branchId }, { branchId: null }] }];
-      } else {
-        where.branchId = filters.branchId;
-      }
+      where.branchId = filters.branchId;
     }
     if (filters.status) where.status = filters.status;
     if (filters.orderType) where.orderType = filters.orderType;

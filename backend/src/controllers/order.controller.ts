@@ -6,6 +6,7 @@ import { catchAsync } from './base.controller.js';
 import { OrderStatus, OrderType, PaymentStatus } from '../types/entity.types.js';
 import { AuthedRequest } from '../middlewares/auth.middleware.js';
 import { denyIfWrongBranch, isStaffRole, isSuperAdmin, scopedBranchId } from '../utils/branch-scope.js';
+import { getPrismaClient } from '../config/database.js';
 import { logger } from '../utils/logger.js';
 
 export class OrderController {
@@ -27,8 +28,8 @@ export class OrderController {
         const chosen = String(body.branchId || '').trim();
         body.branchId = chosen || undefined;
       } else {
-        // Branch-admin POS goes to the Super Admin assignment queue.
-        body.branchId = undefined;
+        // Branch-admin POS stays inside their own branch.
+        body.branchId = auth?.branchId || undefined;
       }
       if (body.customer) {
         const tag = 'POS · Manual order';
@@ -37,6 +38,31 @@ export class OrderController {
           ...body.customer,
           notes: existing && !existing.startsWith(tag) ? `${tag}. ${existing}` : existing || tag,
         };
+      }
+    } else {
+      // Customer order: validate selected branch belongs to THIS restaurant's active branches
+      const prisma = getPrismaClient() as any;
+      if (prisma) {
+        const chosen = String(body.branchId || '').trim();
+        if (chosen) {
+          const validBranch = await prisma.branch.findFirst({
+            where: { id: chosen, isActive: true },
+            select: { id: true },
+          });
+          if (!validBranch) {
+            throw ApiError.badRequest('Selected branch is not available. Please choose an active branch.');
+          }
+          body.branchId = validBranch.id;
+        } else {
+          const activeBranches = await prisma.branch.findMany({
+            where: { isActive: true },
+            select: { id: true },
+            take: 2,
+          });
+          if (activeBranches?.length === 1) {
+            body.branchId = activeBranches[0].id;
+          }
+        }
       }
     }
     const order = await this.orderService.createOrder(body);

@@ -219,6 +219,15 @@ router.patch('/coupons/:id/toggle', requireSuperAdmin, couponController.toggleCo
 router.delete('/coupons/:id', requireSuperAdmin, couponController.deleteCoupon);
 
 /**
+ * Admin Branch Management Routes (Super Admin)
+ */
+import { branchController } from '../controllers/branch.controller.js';
+router.get('/branches', requireSuperAdmin, (req, res, next) => branchController.getAdminBranches(req, res, next));
+router.post('/branches', requireSuperAdmin, (req, res, next) => branchController.createBranch(req, res, next));
+router.put('/branches/:id', requireSuperAdmin, (req, res, next) => branchController.updateBranch(req, res, next));
+router.delete('/branches/:id', requireSuperAdmin, (req, res, next) => branchController.deleteBranch(req, res, next));
+
+/**
  * Admin Store Settings Routes
  */
 import { settingsController } from '../controllers/settings.controller.js';

@@ -12,6 +12,8 @@ import { paymentRepository } from '../repositories/payment.repository.js';
 import { paymentVerificationService } from '../services/payment-verification.service.js';
 import { RevolutConfig } from '../config/revolut.config.js';
 import { ApiResponse } from '../utils/ApiResponse.js';
+import { ApiError } from '../utils/ApiError.js';
+import { getPrismaClient } from '../config/database.js';
 import { catchAsync } from './base.controller.js';
 import { logger } from '../utils/logger.js';
 import { getActiveSettingsRepository } from '../repositories/repository.factory.js';
@@ -49,6 +51,32 @@ export class PaymentController {
       validatedCouponCode = couponCode.trim();
     }
 
+    let resolvedBranchId: string | undefined = typeof branchId === 'string' && branchId.trim() ? branchId.trim() : undefined;
+    if (!isStaffRole(auth?.role)) {
+      const prisma = getPrismaClient() as any;
+      if (prisma) {
+        if (resolvedBranchId) {
+          const validBranch = await prisma.branch.findFirst({
+            where: { id: resolvedBranchId, isActive: true },
+            select: { id: true },
+          });
+          if (!validBranch) {
+            throw ApiError.badRequest('Selected branch is not available. Please choose an active branch.');
+          }
+          resolvedBranchId = validBranch.id;
+        } else {
+          const activeBranches = await prisma.branch.findMany({
+            where: { isActive: true },
+            select: { id: true },
+            take: 2,
+          });
+          if (activeBranches?.length === 1) {
+            resolvedBranchId = activeBranches[0].id;
+          }
+        }
+      }
+    }
+
     const order = await orderService.createOrder({
       customerId,
       customer,
@@ -58,7 +86,7 @@ export class PaymentController {
       deliveryFee,
       discount: 0,
       couponCode: validatedCouponCode,
-      branchId,
+      branchId: resolvedBranchId,
     });
 
     const amountMinor = Math.round(order.totalAmount * 100);

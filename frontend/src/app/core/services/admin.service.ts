@@ -72,6 +72,53 @@ export class AdminService {
       .pipe(map((response) => response.data || []));
   }
 
+  public getAdminBranches(): Observable<Branch[]> {
+    return this.http
+      .get<ApiResponse<Branch[]>>(`${this.baseUrl}/branches`)
+      .pipe(map((response) => response.data || []));
+  }
+
+  public createBranch(data: {
+    name: string;
+    address: string;
+    phone?: string;
+    city?: string;
+    hours?: string;
+    isActive?: boolean;
+    adminName?: string;
+    adminEmail?: string;
+    adminPassword?: string;
+  }): Observable<Branch> {
+    return this.http
+      .post<ApiResponse<Branch>>(`${this.baseUrl}/branches`, data)
+      .pipe(map((response) => response.data!));
+  }
+
+  public updateBranch(
+    id: string,
+    data: Partial<{
+      name: string;
+      address: string;
+      phone: string;
+      city: string;
+      hours: string;
+      isActive: boolean;
+      adminName: string;
+      adminEmail: string;
+      adminPassword: string;
+    }>
+  ): Observable<Branch> {
+    return this.http
+      .put<ApiResponse<Branch>>(`${this.baseUrl}/branches/${id}`, data)
+      .pipe(map((response) => response.data!));
+  }
+
+  public deleteBranch(id: string): Observable<boolean> {
+    return this.http
+      .delete<ApiResponse<null>>(`${this.baseUrl}/branches/${id}`)
+      .pipe(map((response) => response.success));
+  }
+
   /**
    * Fetch Dashboard KPI Statistics: GET /api/v1/admin/dashboard/stats
    */

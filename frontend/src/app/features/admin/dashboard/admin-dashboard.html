@@ -125,6 +125,14 @@
         </button>
 
         @if (isSuperAdmin()) {
+        <button [class.active]="activeTab() === 'branches'" (click)="selectTab('branches')" title="Branches">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          @if (!sidebarCollapsed()) {
+            <span class="nav-text">Branches</span>
+            <span class="badge-count">{{ adminBranches().length }}</span>
+          }
+        </button>
+
         <!-- New Module 2: Shift Hours Logging & Payroll Calculator -->
         <button [class.active]="activeTab() === 'payroll'" (click)="selectTab('payroll')" title="Payroll & Hours Logging">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
@@ -217,6 +225,7 @@
               activeTab() === 'riders' ? 'Riders Management' :
               activeTab() === 'payroll' ? 'Time Sheet & Payroll Calculator' :
               activeTab() === 'coupons' ? 'Discount Coupons' :
+              activeTab() === 'branches' ? 'Branches Management' :
               activeTab() === 'templates' ? 'Website Templates & Branding' : 'Sales Analytics & Visual Charts'
             }}
           </span>
@@ -2153,6 +2162,142 @@
           }
         </section>
       }
+
+      <!-- TAB: MULTI-BRANCH MANAGEMENT (SUPER ADMIN ONLY) -->
+      @if (activeTab() === 'branches' && isSuperAdmin()) {
+        <section class="panel-section">
+          <div class="section-header-flex">
+            <div>
+              <h2>Restaurant Branches</h2>
+              <p class="section-sub">
+                Create and manage separate branches for your restaurant. Each branch has its own isolated orders, staff, riders, supplies, and optional branch manager login.
+              </p>
+            </div>
+            <button type="button" class="btn-add-primary" (click)="openAddBranchModal()">
+              + Add New Branch
+            </button>
+          </div>
+
+          <div class="branches-info-banner">
+            <div class="branches-banner-copy">
+              <strong>
+                @if (activeBranchesCount() > 1) {
+                  {{ activeBranchesCount() }} active branches are shown on your storefront checkout
+                } @else if (activeBranchesCount() === 1) {
+                  1 active branch — automatically selected at checkout
+                } @else {
+                  No active branches visible on checkout
+                }
+              </strong>
+              <span>
+                @if (activeBranchesCount() > 1) {
+                  Customers keep the exact same storefront and choose their preferred branch when placing an order.
+                } @else {
+                  Add another active branch to let customers pick their branch when placing an order.
+                }
+              </span>
+            </div>
+            <button type="button" class="btn-branch-secondary" (click)="onBranchChange('all')">
+              View All Branches ({{ selectedBranchId() === 'all' ? 'Active' : 'Reset' }})
+            </button>
+          </div>
+
+          @if (adminBranches().length === 0) {
+            <div class="empty-state-box">
+              <h3>No Branches Configured Yet</h3>
+              <p>Create your first branch to start receiving branch-specific orders and managing branch teams.</p>
+              <button type="button" class="btn-add-primary" (click)="openAddBranchModal()">+ Add First Branch</button>
+            </div>
+          } @else {
+            <div class="branches-grid">
+              @for (branch of adminBranches(); track branch.id) {
+                <article class="branch-card" [class.is-hidden-branch]="branch.isActive === false" [class.is-selected-scope]="selectedBranchId() === branch.id">
+                  <div class="branch-card-top">
+                    <div class="branch-title-block">
+                      <h3>{{ branch.name }}</h3>
+                      <span class="branch-slug-tag">{{ branch.slug }}</span>
+                    </div>
+                    <span class="branch-status-pill" [class.is-active]="branch.isActive !== false">
+                      {{ branch.isActive !== false ? 'Shown at Checkout' : 'Hidden' }}
+                    </span>
+                  </div>
+
+                  <div class="branch-meta-list">
+                    <div class="branch-meta-row">
+                      <span class="meta-label">Address</span>
+                      <span class="meta-val">{{ branch.address }}@if (branch.city) { , {{ branch.city }} }</span>
+                    </div>
+                    @if (branch.phone) {
+                      <div class="branch-meta-row">
+                        <span class="meta-label">Phone</span>
+                        <span class="meta-val">{{ branch.phone }}</span>
+                      </div>
+                    }
+                    @if (branch.hours) {
+                      <div class="branch-meta-row">
+                        <span class="meta-label">Hours</span>
+                        <span class="meta-val">{{ branch.hours }}</span>
+                      </div>
+                    }
+                  </div>
+
+                  <div class="branch-stats-row">
+                    <div class="branch-stat-cell">
+                      <strong>{{ branch.orderCount ?? 0 }}</strong>
+                      <span>Orders</span>
+                    </div>
+                    <div class="branch-stat-cell">
+                      <strong>{{ branch.staffCount ?? 0 }}</strong>
+                      <span>Staff</span>
+                    </div>
+                    <div class="branch-stat-cell">
+                      <strong>{{ branch.riderCount ?? 0 }}</strong>
+                      <span>Riders</span>
+                    </div>
+                    <div class="branch-stat-cell">
+                      <strong>{{ branch.ingredientCount ?? 0 }}</strong>
+                      <span>Supplies</span>
+                    </div>
+                  </div>
+
+                  <div class="branch-admin-box" [class.has-admin]="!!branch.adminEmail">
+                    @if (branch.adminEmail) {
+                      <div class="branch-admin-info">
+                        <span class="branch-admin-label">Separate Branch Login</span>
+                        <strong>{{ branch.adminName || 'Branch Admin' }}</strong>
+                        <small>{{ branch.adminEmail }}</small>
+                      </div>
+                      <span class="branch-login-badge">Active</span>
+                    } @else {
+                      <div class="branch-admin-info">
+                        <span class="branch-admin-label">Separate Branch Login</span>
+                        <small>Not created yet — click Edit to add a branch manager login.</small>
+                      </div>
+                    }
+                  </div>
+
+                  <div class="branch-card-actions">
+                    <button type="button" class="btn-branch-open" (click)="enterBranchView(branch)">
+                      Open Branch View
+                    </button>
+                    <button type="button" class="btn-branch-secondary" (click)="openEditBranchModal(branch)">
+                      Edit
+                    </button>
+                    <button type="button" class="btn-branch-secondary" (click)="toggleBranchActive(branch)">
+                      {{ branch.isActive !== false ? 'Hide' : 'Show' }}
+                    </button>
+                    @if (adminBranches().length > 1) {
+                      <button type="button" class="btn-branch-danger" (click)="confirmDeleteBranch(branch)">
+                        Delete
+                      </button>
+                    }
+                  </div>
+                </article>
+              }
+            </div>
+          }
+        </section>
+      }
     </div>
   </main>
 </div>
@@ -3627,6 +3772,152 @@
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-ghost" (click)="closeRiderOrders()">Close</button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- CREATE / EDIT BRANCH MODAL -->
+@if (showBranchModal()) {
+  <div class="modal-backdrop" (click)="closeBranchModal()">
+    <div class="modal-card" (click)="$event.stopPropagation()" style="max-width: 580px;">
+      <div class="modal-header">
+        <div>
+          <h3>{{ editingBranch() ? 'Edit Branch' : 'Add New Branch' }}</h3>
+          <p class="modal-subtitle">
+            {{ editingBranch() ? 'Update branch location details or manage its separate branch login.' : 'Create an independent branch with its own orders, team, and optional login.' }}
+          </p>
+        </div>
+        <button type="button" class="btn-close" (click)="closeBranchModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Branch Name *</label>
+            <input
+              type="text"
+              [ngModel]="branchForm().name"
+              (ngModelChange)="updateBranchForm('name', $event)"
+              placeholder="e.g. Downtown Branch"
+            />
+          </div>
+          <div class="form-group">
+            <label>City</label>
+            <input
+              type="text"
+              [ngModel]="branchForm().city"
+              (ngModelChange)="updateBranchForm('city', $event)"
+              placeholder="e.g. London"
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Full Address *</label>
+          <input
+            type="text"
+            [ngModel]="branchForm().address"
+            (ngModelChange)="updateBranchForm('address', $event)"
+            placeholder="e.g. 42 High Street, Central Square"
+          />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Contact Phone</label>
+            <input
+              type="text"
+              [ngModel]="branchForm().phone"
+              (ngModelChange)="updateBranchForm('phone', $event)"
+              placeholder="e.g. +44 1252 000000"
+            />
+          </div>
+          <div class="form-group">
+            <label>Opening Hours</label>
+            <input
+              type="text"
+              [ngModel]="branchForm().hours"
+              (ngModelChange)="updateBranchForm('hours', $event)"
+              placeholder="e.g. 11:00 AM - 11:00 PM"
+            />
+          </div>
+        </div>
+
+        <label class="branch-checkbox-row">
+          <input
+            type="checkbox"
+            [ngModel]="branchForm().isActive"
+            (ngModelChange)="updateBranchForm('isActive', $event)"
+          />
+          <span>
+            <strong>Show this branch on customer checkout</strong>
+            <small>When multiple active branches exist, customers pick which branch handles their order.</small>
+          </span>
+        </label>
+
+        <div class="branch-admin-section">
+          <div class="branch-admin-section-head">
+            <h4>Separate Branch Admin Login {{ editingBranch()?.adminId ? '(Assigned)' : '(Optional)' }}</h4>
+            <p>
+              @if (editingBranch()?.adminId) {
+                This branch has a dedicated manager login (<strong>{{ editingBranch()?.adminEmail }}</strong>). They sign in on the normal login page and only see this branch.
+              } @else {
+                Create a separate login so this branch's manager only sees and processes this branch's orders, staff, riders, and supplies.
+              }
+            </p>
+          </div>
+
+          @if (editingBranch()?.adminId) {
+            <div class="form-group">
+              <label>Reset Branch Admin Password (optional)</label>
+              <input
+                type="password"
+                [ngModel]="branchForm().adminPassword"
+                (ngModelChange)="updateBranchForm('adminPassword', $event)"
+                placeholder="Leave blank to keep current password (min 8 chars)"
+                autocomplete="new-password"
+              />
+            </div>
+          } @else {
+            <div class="form-row">
+              <div class="form-group">
+                <label>Manager Full Name</label>
+                <input
+                  type="text"
+                  [ngModel]="branchForm().adminName"
+                  (ngModelChange)="updateBranchForm('adminName', $event)"
+                  placeholder="e.g. Sarah Khan"
+                />
+              </div>
+              <div class="form-group">
+                <label>Manager Login Email</label>
+                <input
+                  type="email"
+                  [ngModel]="branchForm().adminEmail"
+                  (ngModelChange)="updateBranchForm('adminEmail', $event)"
+                  placeholder="e.g. downtown@myrestaurant.com"
+                  autocomplete="off"
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Manager Login Password</label>
+              <input
+                type="password"
+                [ngModel]="branchForm().adminPassword"
+                (ngModelChange)="updateBranchForm('adminPassword', $event)"
+                placeholder="Min 8 characters (required if email is entered)"
+                autocomplete="new-password"
+              />
+            </div>
+          }
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel" (click)="closeBranchModal()">Cancel</button>
+        <button type="button" class="btn-save" [disabled]="savingBranch()" (click)="saveBranch()">
+          {{ savingBranch() ? 'Saving…' : (editingBranch() ? 'Save Branch Changes' : 'Create Branch') }}
+        </button>
       </div>
     </div>
   </div>

@@ -44,12 +44,48 @@ h3 { font-size: 1.8rem; }
   align-items: flex-start;
   text-align: left;
   gap: 4px;
+  cursor: pointer;
 }
 .types.branch-picks small {
   font-size: 0.78rem;
   color: var(--tw-muted);
   text-transform: none;
   letter-spacing: 0;
+}
+.branch-selector-section {
+  display: grid;
+  gap: 10px;
+}
+.branch-selector-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.branch-label {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--tw-cream-dim);
+}
+.branch-pick-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.94rem;
+}
+.branch-pick-hours {
+  opacity: 0.85;
+}
+.single-branch-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(180, 83, 9, 0.22);
+  background: rgba(180, 83, 9, 0.06);
+  font-size: 0.88rem;
 }
 .grid {
   display: grid;

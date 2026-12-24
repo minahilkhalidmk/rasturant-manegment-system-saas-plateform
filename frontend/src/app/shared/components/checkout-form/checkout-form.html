@@ -21,6 +21,46 @@
     </button>
   </div>
 
+  @if (branches().length > 1) {
+    <div class="branch-selector-section">
+      <div class="branch-selector-head">
+        <span class="branch-label">Select Branch *</span>
+        <small>Choose which branch should prepare your order</small>
+      </div>
+      <div class="types branch-picks">
+        @for (branch of branches(); track branch.id) {
+          <button
+            type="button"
+            [class.on]="selectedBranchId() === branch.id"
+            (click)="selectBranch(branch.id)"
+          >
+            <span class="branch-pick-title">
+              <app-icon name="store" />
+              <strong>{{ branch.name }}</strong>
+            </span>
+            <small>{{ branch.address }}@if (branch.city) { · {{ branch.city }} }</small>
+            @if (branch.hours) {
+              <small class="branch-pick-hours">{{ branch.hours }}</small>
+            }
+          </button>
+        }
+      </div>
+      @if (invalid('branchId')) {
+        <span class="error">Please select a branch for your order.</span>
+      }
+    </div>
+  } @else if (branches().length === 1) {
+    <div class="single-branch-strip">
+      <app-icon name="store" />
+      <span>
+        <strong>{{ branches()[0].name }}</strong>
+        @if (branches()[0].address) {
+          · {{ branches()[0].address }}
+        }
+      </span>
+    </div>
+  }
+
   <div class="grid">
     <label class="field">
       <span>Full Name</span>
@@ -74,13 +114,23 @@
     </div>
   } @else {
     <div class="pickup glass-card">
-      <p><strong>Pickup</strong></p>
-      <p>Our team will confirm which branch will prepare your order after it is received.</p>
-      @for (branch of branches(); track branch.id) {
-        <p>{{ branch.name }} · {{ branch.address }}</p>
+      @if (selectedBranch(); as picked) {
+        <p><strong>Pickup from {{ picked.name }}</strong></p>
+        <p>{{ picked.address }}@if (picked.city) { , {{ picked.city }} }</p>
+        @if (picked.phone) {
+          <p>Phone: {{ picked.phone }}</p>
+        }
+        <p>Hours: {{ picked.hours || restaurant.hours }}</p>
+        <p>Estimated pickup time: {{ restaurant.pickupTime }}</p>
+      } @else if (branches().length > 1) {
+        <p><strong>Pickup</strong></p>
+        <p>Please select a branch above to view its pickup address and opening hours.</p>
+        <p>Estimated pickup time: {{ restaurant.pickupTime }}</p>
+      } @else {
+        <p><strong>Pickup</strong></p>
+        <p>Hours: {{ restaurant.hours }}</p>
+        <p>Estimated pickup time: {{ restaurant.pickupTime }}</p>
       }
-      <p>Hours: {{ restaurant.hours }}</p>
-      <p>Estimated pickup time: {{ restaurant.pickupTime }}</p>
     </div>
   }
 </form>

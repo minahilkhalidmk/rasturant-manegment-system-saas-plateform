@@ -102,6 +102,7 @@ export class CheckoutPage {
           orderType,
           deliverySpeed: this.cart.deliverySpeed(),
           couponCode: this.cart.appliedCoupon()?.code,
+          branchId: customer.branchId,
         });
 
         if (res.verificationToken) {
@@ -120,6 +121,7 @@ export class CheckoutPage {
       if (this.payment() === 'cod') {
         const order = await this.orders.createOrder({
           customer,
+          branchId: customer.branchId,
           items: this.cart.items(),
           orderType: this.cart.orderType(),
           deliverySpeed: this.cart.deliverySpeed(),
