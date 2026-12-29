@@ -133,18 +133,19 @@ h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); margin: 8px 0; }
 .pay-status {
   display: inline-block;
   margin-top: 4px;
-  padding: 2px 8px;
-  border-radius: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 800;
   text-transform: uppercase;
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--tw-gold-soft);
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid rgba(180, 83, 9, 0.25);
 
   &.paid {
-    background: rgba(46, 204, 113, 0.18);
-    color: #2ecc71;
-    border: 1px solid rgba(46, 204, 113, 0.3);
+    background: #ecfdf5;
+    color: #15803d;
+    border: 1px solid #86efac;
   }
 }
 

@@ -30,14 +30,20 @@ import { IconComponent, IconName } from '../icon/icon';
       gap: 12px;
       align-items: center;
       text-align: left;
-      padding: 14px;
+      padding: 15px 16px;
       border-radius: 16px;
-      border: 1px solid rgba(24,24,27,.14);
+      border: 1.5px solid rgba(24,24,27,.14);
       background: #ffffff;
       color: inherit;
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .method:hover {
+      border-color: rgba(198, 146, 20, 0.55);
+      background: #fffdf7;
     }
     .method.on {
       border-color: var(--tw-gold);
+      background: #fffbeb;
       box-shadow: 0 0 0 1px rgba(198,146,20,.35), 0 8px 24px rgba(198,146,20,.12);
     }
     small { display: block; color: var(--tw-muted); }

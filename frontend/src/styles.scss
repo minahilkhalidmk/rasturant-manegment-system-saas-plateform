@@ -507,8 +507,9 @@ button:focus-visible {
 }
 
 .btn-icon-close:hover {
-  background: rgba(209, 18, 29, 0.45);
-  border-color: rgba(255, 255, 255, 0.4);
+  background: #fef2f2;
+  border-color: #fca5a5;
+  color: #b91c1c;
   transform: scale(1.04);
 }
 
@@ -647,30 +648,31 @@ app-icon svg {
 .qty {
   display: inline-flex;
   align-items: center;
-  border: 1.5px solid rgba(229, 184, 57, 0.4);
-  border-radius: 16px;
+  border: 1.5px solid rgba(24, 24, 27, 0.16);
+  border-radius: 14px;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(12px);
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
 }
 
 .qty button {
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   border: 0;
   background: transparent;
   color: var(--tw-cream);
   font-weight: 800;
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   line-height: 0;
-  transition: background 0.2s ease;
+  transition: background 0.18s ease, color 0.18s ease;
 }
 
 .qty button:hover {
-  background: rgba(229, 184, 57, 0.25);
+  background: #fef3c7;
+  color: #92400e;
 }
 
 .qty span {
@@ -730,10 +732,10 @@ select.ng-invalid.ng-touched {
   display: flex;
   align-items: center;
   gap: 6px;
-  color: #ff6b6b;
-  font-size: 0.85rem;
+  color: #dc2626;
+  font-size: 0.84rem;
   font-weight: 700;
-  margin-top: 5px;
+  margin-top: 4px;
 }
 
 .form-error-banner {

@@ -69,30 +69,32 @@ import { IconComponent } from '../icon/icon';
       right: auto;
       width: fit-content;
       max-width: calc(100% - 48px);
-      padding: 24px 28px;
+      padding: 22px 26px;
       border-radius: 22px;
-      background: rgba(16, 12, 12, 0.55);
-      backdrop-filter: blur(16px) saturate(180%);
-      -webkit-backdrop-filter: blur(16px) saturate(180%);
-      border: 1px solid rgba(212, 175, 55, 0.3);
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), inset 0 0 15px rgba(212, 175, 55, 0.15);
-      transition: border-color 1.5s ease, background 1.5s ease;
+      background: rgba(15, 12, 10, 0.68);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border: 1px solid rgba(253, 230, 138, 0.3);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+      transition: border-color 0.35s ease, background 0.35s ease;
     }
     .c-card:hover .copy {
-      border-color: rgba(212, 175, 55, 0.55);
-      background: rgba(16, 12, 12, 0.7);
+      border-color: rgba(253, 230, 138, 0.6);
+      background: rgba(15, 12, 10, 0.8);
     }
-    h3 { font-size: 2.8rem; font-weight: 500; margin: 8px 0 10px; }
-    p { color: rgba(255,248,238,.82); max-width: 34ch; }
+    .copy .eyebrow { color: #fde68a; }
+    h3 { font-size: 2.6rem; font-weight: 600; margin: 8px 0 10px; color: #ffffff; }
+    p { color: rgba(255, 248, 238, 0.88); max-width: 34ch; }
     .cta {
-      margin-top: 18px;
+      margin-top: 16px;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      color: var(--tw-gold-soft);
+      color: #fde68a;
+      font-weight: 800;
       letter-spacing: .14em;
       text-transform: uppercase;
-      font-size: .72rem;
+      font-size: .74rem;
     }
     @media (max-width: 800px) { .c-card { min-height: 360px; } }
   `,

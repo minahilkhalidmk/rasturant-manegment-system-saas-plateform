@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { RESTAURANT } from '../../core/config/restaurant.config';
+import { TemplateService } from '../../core/services/template.service';
 
 @Component({
   selector: 'app-terms',
@@ -16,7 +17,7 @@ import { RESTAURANT } from '../../core/config/restaurant.config';
 
         <article class="glass-card pad">
           <p>
-            These terms apply to online orders placed with {{ info.name }} through this website. By placing
+            These terms apply to online orders placed with {{ tpl.branding().brandName || info.name }} through this website. By placing
             an order you agree to them.
           </p>
 
@@ -44,7 +45,7 @@ import { RESTAURANT } from '../../core/config/restaurant.config';
           <h2>Delivery and collection</h2>
           <p>
             Delivery times are estimates. Please ensure someone is available at the delivery
-            address. Collection orders should be collected from {{ info.address }} within a
+            address. Collection orders should be collected from {{ tpl.branding().footerAddress || info.address }} within a
             reasonable time once marked ready.
           </p>
 
@@ -56,7 +57,7 @@ import { RESTAURANT } from '../../core/config/restaurant.config';
 
           <h2>Contact</h2>
           <p>
-            {{ info.venue }} · {{ info.phone }} · {{ info.email }}
+            {{ tpl.branding().brandName || info.venue }} · {{ tpl.branding().footerPhone || info.phone }} · {{ tpl.branding().footerEmail || info.email }}
           </p>
         </article>
 
@@ -73,5 +74,6 @@ import { RESTAURANT } from '../../core/config/restaurant.config';
   `,
 })
 export class TermsPage {
+  readonly tpl = inject(TemplateService);
   readonly info = RESTAURANT;
 }

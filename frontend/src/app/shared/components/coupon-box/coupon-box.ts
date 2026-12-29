@@ -77,17 +77,18 @@ import { PkrPipe } from '../../pipes/pkr.pipe';
   `,
   styles: [`
     .coupon-box-card {
-      padding: 16px 20px;
+      padding: 18px 20px;
       margin-bottom: 20px;
-      border-radius: 14px;
-      background: rgba(20, 20, 20, 0.7);
-      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid rgba(24, 24, 27, 0.12);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
     }
     .coupon-header {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 0.95rem;
       color: var(--tw-cream);
       margin-bottom: 12px;
@@ -98,38 +99,54 @@ import { PkrPipe } from '../../pipes/pkr.pipe';
     }
     .coupon-input {
       flex: 1;
-      background: rgba(0, 0, 0, 0.5);
-      border: 1px solid rgba(212, 175, 55, 0.3);
-      border-radius: 8px;
+      min-width: 0;
+      background: #faf9f6;
+      border: 1.5px solid rgba(24, 24, 27, 0.15);
+      border-radius: 12px;
       padding: 10px 14px;
-      color: var(--tw-cream);
-      font-family: monospace;
-      font-size: 1rem;
+      color: #18181b;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.98rem;
+      font-weight: 700;
       letter-spacing: 1px;
       text-transform: uppercase;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .coupon-input::placeholder {
+      color: #71717a;
+      font-family: var(--tw-sans);
+      text-transform: none;
+      letter-spacing: 0;
+      font-weight: 500;
     }
     .coupon-input:focus {
       outline: none;
+      background: #ffffff;
       border-color: var(--tw-gold);
-      box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+      box-shadow: 0 0 0 3px rgba(198, 146, 20, 0.16);
     }
     .apply-btn {
       white-space: nowrap;
-      min-width: 90px;
+      min-width: 96px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.9rem;
     }
     .error-msg {
       color: #dc2626;
-      font-size: 0.82rem;
-      margin-top: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-top: 8px;
     }
     .applied-coupon-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(212, 175, 55, 0.12);
-      border: 1px solid rgba(212, 175, 55, 0.4);
-      border-radius: 10px;
-      padding: 10px 14px;
+      gap: 12px;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 12px;
+      padding: 12px 14px;
     }
     .coupon-info {
       display: flex;
@@ -137,58 +154,63 @@ import { PkrPipe } from '../../pipes/pkr.pipe';
       gap: 2px;
     }
     .coupon-code-badge {
-      font-family: monospace;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-weight: 800;
       font-size: 1rem;
-      color: var(--tw-gold-soft);
+      color: #15803d;
       letter-spacing: 1.5px;
     }
     .coupon-desc {
-      font-size: 0.82rem;
-      color: var(--tw-cream-dim);
+      font-size: 0.84rem;
+      color: #166534;
+      font-weight: 600;
     }
     .btn-remove-coupon {
       background: #fef2f2;
       border: 1px solid #fca5a5;
       color: #b91c1c;
-      border-radius: 6px;
-      padding: 4px 10px;
+      border-radius: 8px;
+      padding: 6px 12px;
       font-size: 0.8rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
+      white-space: nowrap;
+      transition: background 0.2s ease;
     }
     .btn-remove-coupon:hover {
-      background: rgba(239, 68, 68, 0.3);
+      background: #fee2e2;
     }
     .available-coupons-section {
       margin-top: 12px;
       padding-top: 10px;
-      border-top: 1px dashed rgba(212, 175, 55, 0.2);
+      border-top: 1px dashed rgba(24, 24, 27, 0.14);
     }
     .available-label {
       font-size: 0.78rem;
       color: var(--tw-muted);
+      font-weight: 600;
       display: block;
       margin-bottom: 6px;
     }
     .coupon-pills-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 8px;
     }
     .coupon-pill-btn {
-      background: rgba(212, 175, 55, 0.08);
-      border: 1px solid rgba(212, 175, 55, 0.25);
-      color: var(--tw-gold-soft);
-      border-radius: 20px;
-      padding: 4px 12px;
-      font-size: 0.78rem;
+      background: #fffbeb;
+      border: 1px solid rgba(180, 83, 9, 0.28);
+      color: #92400e;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: background 0.2s ease, border-color 0.2s ease;
     }
     .coupon-pill-btn:hover {
-      background: rgba(212, 175, 55, 0.2);
-      border-color: var(--tw-gold);
+      background: #fef3c7;
+      border-color: #b45309;
     }
   `],
 })

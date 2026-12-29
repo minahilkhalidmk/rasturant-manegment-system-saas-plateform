@@ -25,11 +25,16 @@ h3 { font-size: 1.8rem; }
   flex-direction: column;
   align-items: flex-start;
   gap: 6px;
-  padding: 14px;
+  padding: 14px 16px;
   border-radius: 16px;
-  border: 1px solid rgba(24,24,27,.14);
+  border: 1.5px solid rgba(24,24,27,.14);
   background: #ffffff;
   color: inherit;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.types button:hover, .speeds button:hover {
+  border-color: rgba(198, 146, 20, 0.6);
+  background: #fffdf7;
 }
 .types button {
   flex-direction: row;
@@ -37,7 +42,8 @@ h3 { font-size: 1.8rem; }
 }
 .types .on, .speeds .on {
   border-color: var(--tw-gold);
-  box-shadow: 0 0 0 1px rgba(212,175,55,.28);
+  background: #fffbeb;
+  box-shadow: 0 0 0 1px rgba(198,146,20,.32), 0 8px 20px rgba(198,146,20,.1);
 }
 .types.branch-picks button {
   flex-direction: column;

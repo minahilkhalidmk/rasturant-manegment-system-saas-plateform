@@ -113,13 +113,14 @@ import { ToastService } from '../../../core/services/toast.service';
       background: #f0fdf4;
       border-color: #86efac;
       box-shadow: 0 14px 36px rgba(22, 163, 74, 0.14);
-      .toast-title { color: #4ade80; }
+      .toast-title { color: #15803d; }
     }
     .info {
-      background: rgba(10, 20, 30, 0.96);
-      border-color: rgba(56, 189, 248, 0.65);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 25px rgba(56, 189, 248, 0.2);
-      .toast-title { color: #38bdf8; }
+      background: #eff6ff;
+      border-color: #93c5fd;
+      box-shadow: 0 14px 36px rgba(37, 99, 235, 0.12);
+      .toast-title { color: #1d4ed8; }
+      .toast-message { color: #1e293b; }
     }
     @keyframes toast-slide-in {
       from { opacity: 0; transform: translateX(20px) scale(0.95); }

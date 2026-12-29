@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { RESTAURANT } from '../../core/config/restaurant.config';
+import { TemplateService } from '../../core/services/template.service';
 
 @Component({
   selector: 'app-privacy',
@@ -16,8 +17,8 @@ import { RESTAURANT } from '../../core/config/restaurant.config';
 
         <article class="glass-card pad">
           <p>
-            {{ info.name }} (“we”, “us”) operates the online ordering website for our restaurant at
-            {{ info.address }}. This policy explains how we handle personal information when you
+            {{ tpl.branding().brandName || info.name }} (“we”, “us”) operates the online ordering website for our restaurant at
+            {{ tpl.branding().footerAddress || info.address }}. This policy explains how we handle personal information when you
             place an order or contact us.
           </p>
 
@@ -57,10 +58,10 @@ import { RESTAURANT } from '../../core/config/restaurant.config';
 
           <h2>Contact</h2>
           <p>
-            {{ info.venue }}<br />
-            {{ info.address }}<br />
-            Telephone: {{ info.phone }}<br />
-            Email: {{ info.email }}
+            {{ tpl.branding().brandName || info.venue }}<br />
+            {{ tpl.branding().footerAddress || info.address }}<br />
+            Telephone: {{ tpl.branding().footerPhone || info.phone }}<br />
+            Email: {{ tpl.branding().footerEmail || info.email }}
           </p>
         </article>
 
@@ -78,5 +79,6 @@ import { RESTAURANT } from '../../core/config/restaurant.config';
   `,
 })
 export class PrivacyPage {
+  readonly tpl = inject(TemplateService);
   readonly info = RESTAURANT;
 }

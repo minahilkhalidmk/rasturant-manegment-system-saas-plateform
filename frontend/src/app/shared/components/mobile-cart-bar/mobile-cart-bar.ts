@@ -32,15 +32,18 @@ import { IconComponent } from '../icon/icon';
         z-index: 35;
         align-items: center;
         justify-content: space-between;
+        gap: 12px;
         padding: 12px 12px 12px 18px;
         border-radius: 18px;
-        background: rgba(16,12,12,.82);
-        border: 1px solid rgba(212,175,55,.28);
+        background: rgba(255, 255, 255, 0.97);
+        color: #18181b;
+        border: 1px solid rgba(24, 24, 27, 0.12);
         backdrop-filter: blur(16px);
-        box-shadow: 0 16px 40px rgba(0,0,0,.35);
+        box-shadow: 0 14px 36px rgba(15, 23, 42, 0.18);
       }
       .bar.hidden { display: none; }
-      span { display: block; color: var(--tw-gold-soft); font-size: .9rem; }
+      strong { color: #18181b; font-size: 0.95rem; }
+      span { display: block; color: var(--tw-gold-soft); font-size: .92rem; font-weight: 800; }
     }
   `,
 })
